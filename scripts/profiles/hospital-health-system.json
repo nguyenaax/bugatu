@@ -1,0 +1,14 @@
+{
+  "_comment": "An EXAMPLE team profile, not any real organization's requirements: a hospital or health system with clinical systems, remote access for staff and vendors, and medical devices; ransomware is the main threat. 'Epic' is written 'Epic Systems' because 'epic' is an ordinary word, so a headline that says only 'Epic' will not match. Use with --profile scripts/profiles/hospital-health-system.json.",
+  "name": "Hospital or health system (example)",
+  "requirements": [
+    {"label": "Clinical systems", "terms": ["Epic Systems", "Oracle Health", "Cerner", "MEDITECH", "athenahealth"]},
+    {"label": "Remote access and edge",
+     "terms": ["Citrix", "NetScaler", "FortiGate", "FortiOS", "Ivanti Connect Secure", "Cisco ASA", "Secure Firewall",
+               "SonicWall"]},
+    {"label": "Medical devices and imaging", "terms": ["Philips", "GE HealthCare", "Baxter", "Medtronic", "DICOM"]},
+    {"label": "File transfer", "terms": ["MOVEit", "GoAnywhere", "Cleo"]},
+    {"label": "Hypervisors", "terms": ["VMware ESX", "ESXi", "vCenter"]},
+    {"label": "Actors of interest", "terms": ["Qilin", "Rhysida", "ALPHV", "Scattered Spider"]}
+  ]
+}

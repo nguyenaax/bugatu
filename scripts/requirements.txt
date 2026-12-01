@@ -1,0 +1,12 @@
+# What Bugatu needs beyond the Python standard library (tested on Python 3.14).
+# For an install that checks every file's hash, use requirements-lock.txt instead:
+#     pip install --require-hashes -r scripts/requirements-lock.txt
+#
+# tzdata: the IANA time zone database. Windows has none of its own, and the digest reads
+# Eastern time through zoneinfo. The tests and the page render need only this.
+tzdata==2026.6
+#
+# Optional, not installed by this file: google-genai, only for live AI drafting (the
+# grouping, the card summaries and the week in brief) with a Gemini API key. The tests,
+# a replay of saved issues and the page render never call it:
+#     pip install google-genai

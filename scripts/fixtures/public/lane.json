@@ -1,0 +1,72 @@
+{
+  "_comment": "A made-up daily lane in the shape of the saved issues of Nov 17 to 28, 2026, for test_public_mode.py: an AI-grouped card with six headlines, a cited summary, a learned line and posts; a link card; single items and a patch roll-up, each with notes. Outlet names are real, every headline, link and post is invented.",
+  "key": "exploited",
+  "name": "Reported exploitation",
+  "cards": [
+    {
+      "id": "ai-example-router",
+      "title": "Example Router",
+      "status": "new",
+      "kev": "KEV, added Nov 20",
+      "ids": ["CVE-2026-900001", "CVE-2026-900002"],
+      "aliases": [],
+      "counts": "6 items · 5 sources · Nov 20 to 21 · 2 social posts",
+      "since": "",
+      "ai_terms": ["Example Router"],
+      "link_how": null,
+      "evidence": [
+        "Reported as exploited by The Hacker News and BleepingComputer.",
+        "Listed in CISA's KEV catalog on Nov 20.",
+        "Grouped by AI on shared terms: Example Router. Read the headlines."
+      ],
+      "learned": ["RouterRot linked to this story by The Hacker News on Nov 20, naming CVE-2026-900001."],
+      "summary": {
+        "sentences": [
+          {"text": "Attackers are exploiting a flaw in Example Router firmware.", "source": "The Hacker News", "date": "Nov 20", "link": "https://example.com/thn-1"},
+          {"text": "The vendor shipped a fix on Nov 19.", "source": "BleepingComputer", "date": "Nov 21", "link": "https://example.com/bc-1"}
+        ],
+        "dropped": 1
+      },
+      "items": [
+        {"source": "The Hacker News", "date": "Nov 20", "title": "Example Router flaw exploited", "link": "https://example.com/thn-1", "notes": ["CVE-2026-900001 in the summary", "Read as a report of attacks: 'exploited' in the headline"]},
+        {"source": "BleepingComputer", "date": "Nov 21", "title": "Example Router patch out", "link": "https://example.com/bc-1", "notes": ["Matched on the product name Example Router"]},
+        {"source": "SecurityWeek", "date": "Nov 21", "title": "Router attacks spread", "link": "https://example.com/sw-1", "notes": ["AI second read: kept in the lane"]},
+        {"source": "The Register", "date": "Nov 21", "title": "Routers again", "link": "https://example.com/reg-1", "notes": []},
+        {"source": "Dark Reading", "date": "Nov 21", "title": "Example Router botnet", "link": "https://example.com/dr-1", "notes": ["Loosely matched on Example"]},
+        {"source": "SecurityWeek", "date": "Nov 21", "title": "Sixth headline on routers", "link": "https://example.com/sw-2", "notes": ["Also in CVE-2026-900003"]}
+      ],
+      "social": [
+        {"source": "Jane Researcher, Bluesky", "date": "Nov 20", "text": "Seeing Example Router exploitation in our honeypots.", "link": "https://example.com/post-1", "notes": ["Read as a report of attacks: 'exploitation' in the post"]},
+        {"source": "Sam Analyst, Mastodon", "date": "Nov 21", "text": "Patch your Example Router.", "link": "https://example.com/post-2"}
+      ]
+    },
+    {
+      "id": "link-example-report",
+      "title": "Example Labs report on a loader",
+      "status": "updated",
+      "kev": "",
+      "ids": [],
+      "aliases": ["LoadRunner"],
+      "counts": "2 items · 2 sources · Nov 21",
+      "since": "In coverage since Nov 18",
+      "ai_terms": [],
+      "link_how": "link",
+      "evidence": [
+        "Covered as research by Example Labs and SecurityWeek.",
+        "Linked: SecurityWeek's article links to this report."
+      ],
+      "learned": [],
+      "items": [
+        {"source": "Example Labs", "date": "Nov 18", "title": "A new loader", "link": "https://example.com/lab-1", "notes": ["Original report"]},
+        {"source": "SecurityWeek", "date": "Nov 21", "title": "Loader found", "link": "https://example.com/sw-3", "notes": ["Read as research: 'researchers' in the headline"]}
+      ]
+    }
+  ],
+  "compact": [
+    {"source": "SecurityWeek", "date": "Nov 21", "title": "Example Camera servers targeted", "link": "https://example.com/sw-4", "notes": ["CVE-2026-900004 in the summary", "Read as a report of attacks: 'targeted' in the headline"], "meta": "In coverage since Nov 19 · CVE-2026-900004", "story": "cve-2026-900004", "name": "Example Camera", "ids": ["CVE-2026-900004"], "kev": ""},
+    {"source": "The Register", "date": "Nov 21", "title": "No-id incident", "link": "https://example.com/reg-2", "notes": [], "meta": "No CVE id in this item", "story": "item-no-id", "name": "", "ids": [], "kev": ""}
+  ],
+  "rollups": [
+    {"source": "BleepingComputer", "date": "Nov 21", "title": "Example vendor patches 12 flaws", "link": "https://example.com/bc-2", "notes": ["Read as a patch roll-up: '12 flaws' in the headline"], "meta": "Patch roll-up"}
+  ]
+}

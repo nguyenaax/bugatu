@@ -1,0 +1,24 @@
+{
+  "_comment": "An EXAMPLE map of product and platform names to NIST's 11 EO 14028 critical software categories (preliminary list, nist.gov/itl/executive-order-improving-nations-cybersecurity/critical-software-definition-explanatory; CISA now owns the authoritative list, not found as of 2026-11-03). Read by the scorecard (scorecard.py, shadow mode) as reach for a CVE: it can lift an attacked story that changed to 'Investigate today' and never lifts a story with no attack reports. Unlike a team profile match it needs a CVE id (the analyst, 2026-11-09): a story with no id still needs an agency or research item or a profile match, since Plex2Shell, a QNAP NAS campaign with no id and news coverage only, reached Investigate on Nov 7 and Watch on Nov 9 on the 'QNAP' term alone. OpenSSH added 2026-11-09 under Remote access, after SSHole (CVE-2026-123158) went three days without reach while three outlets covered it. Names only, never generic words such as 'firewall' or 'VPN' (keys.json generic_products rule). Matching is whole-word and case-insensitive against the story's title, its own headlines and its KEV vendor and product. The first category in file order that matches wins, so Network control sits above the operating systems: case-insensitive 'iOS' (Apple's) also matches 'Cisco IOS', and the 2026-11-06 Cisco IOS XE story was labeled an operating system. Curated by the analyst; add a product when a missed match costs more than its false matches would.",
+  "categories": [
+    {"label": "Identity, credential, and access management",
+     "terms": ["Okta", "Entra ID", "Azure AD", "Active Directory", "Ping Identity", "CyberArk", "BeyondTrust", "Keycloak", "Duo Security"]},
+    {"label": "Network control",
+     "terms": ["Cisco IOS", "IOS XE", "SD-WAN", "Junos", "Arista EOS", "VeloCloud"]},
+    {"label": "Operating systems, hypervisors, container environments",
+     "terms": ["Windows", "Linux Kernel", "macOS", "iOS", "Android", "ESXi", "VMware ESX", "vCenter", "Hyper-V", "Proxmox", "Kubernetes", "Docker", "containerd", "runc"]},
+    {"label": "Web browsers", "terms": ["Chrome", "Chromium", "Firefox", "Safari", "Microsoft Edge", "WebKit"]},
+    {"label": "Endpoint security", "terms": ["CrowdStrike Falcon", "Microsoft Defender", "SentinelOne", "Trend Micro Apex One", "Sophos", "Symantec Endpoint"]},
+    {"label": "Network protection",
+     "terms": ["Cisco ASA", "Cisco FTD", "Secure Firewall", "FortiGate", "FortiOS", "FortiWeb", "FortiMail", "PAN-OS", "GlobalProtect", "SonicWall", "SonicOS", "Check Point", "WatchGuard", "NetScaler", "F5 BIG-IP", "BIG-IP"]},
+    {"label": "Network monitoring and configuration",
+     "terms": ["SolarWinds", "Cisco ISE", "FortiManager", "Panorama", "PRTG", "Zabbix"]},
+    {"label": "Operational monitoring and analysis",
+     "terms": ["Splunk", "Elasticsearch", "Microsoft Sentinel", "QRadar", "FortiSIEM", "Wazuh"]},
+    {"label": "Remote scanning", "terms": ["Nessus", "Qualys", "Rapid7 InsightVM", "OpenVAS"]},
+    {"label": "Remote access and configuration management",
+     "terms": ["Ivanti Connect Secure", "Ivanti EPMM", "Pulse Secure", "ScreenConnect", "ConnectWise", "TeamViewer", "AnyDesk", "Remote Desktop Services", "OpenSSH", "SimpleHelp", "Kaseya", "SCCM", "Intune", "Ansible", "Citrix Gateway"]},
+    {"label": "Backup/recovery and remote storage",
+     "terms": ["Veeam", "Commvault", "Veritas", "NetBackup", "Synology", "QNAP", "NetApp"]}
+  ]
+}

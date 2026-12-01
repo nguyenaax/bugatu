@@ -1,0 +1,12 @@
+# requirements-lock.txt: what Bugatu's digest needs beyond the standard library, pinned with
+# the SHA-256 of every file PyPI publishes for that version, so `pip install --require-hashes`
+# refuses a file that was swapped or re-uploaded. Written by hand on 2026-11-18 from PyPI's
+# JSON API (pypi.org/pypi/tzdata/2026.6/json), in the style of the stealth reader's locks.
+# Change the pin and its hashes together, after upgrading the package in the skills venv.
+#
+# tzdata: the IANA time zone database. Windows has none of its own, and the digest reads
+# Eastern time through zoneinfo (issue.eastern: the date-flip rule and every ET time).
+# The optional google-genai package is not here: install it as docs/how-it-works.md says.
+tzdata==2026.6 \
+    --hash=sha256:0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec \
+    --hash=sha256:85d2cd9c09f81f0bb29db27759fc83af4f1e620efb814f8c5bf8b4cc4feece6d

@@ -1,0 +1,1965 @@
+{
+ "date": "2026-11-18",
+ "kicker": "WED 18 NOV 2026 · NOV 11 TO 18",
+ "generated": "2026-11-18 14:00 UTC",
+ "window_days": 7,
+ "lanes": [
+  {
+   "key": "exploited",
+   "name": "Reported exploitation",
+   "rule": "An outlet, vendor, agency or social post reports attacks using the flaw, today or on an earlier day. Supply chain attacks are grouped below.",
+   "cards": [
+    {
+     "id": "cve-2026-7003",
+     "title": "SonicWall SonicOS",
+     "status": "new",
+     "kev": "",
+     "ids": [
+      "CVE-2026-7003"
+     ],
+     "aliases": [],
+     "counts": "3 items · 3 sources · Nov 18",
+     "since": "",
+     "evidence": [
+      "Reported as exploited by SecurityWeek."
+     ],
+     "learned": [],
+     "items": [
+      {
+       "source": "BleepingComputer",
+       "date": "Nov 18",
+       "title": "SonicWall warns of new SSL-VPN MFA bypass flaw exploited in attacks",
+       "link": "https://bc.test/sonicwall-mfa",
+       "notes": [
+        "Matched on the vendor SonicWall: no id, reports attackers at work, and this is SonicWall's only attacked story"
+       ],
+       "meta": "",
+       "summary": "SonicWall has released security updates to fix an SSL-VPN authentication bypass flaw in SonicOS firewalls exploited in attacks.",
+       "published": "2026-11-18T11:30:00+00:00"
+      },
+      {
+       "source": "SecurityWeek",
+       "date": "Nov 18",
+       "title": "SonicWall SonicOS CVE-2026-7003 exploited in attacks",
+       "link": "https://sw.test/sonicos-exploited",
+       "notes": [
+        "Read as a report of attacks: 'exploited' in the headline"
+       ],
+       "meta": "",
+       "summary": "SonicWall SonicOS firewalls were hit by attackers.",
+       "published": "2026-11-18T11:00:00+00:00"
+      },
+      {
+       "source": "The Hacker News",
+       "date": "Nov 18",
+       "title": "SonicWall SonicOS CVE-2026-7003 attacks spread to more firewalls",
+       "link": "https://thn.test/sonicos-spread",
+       "notes": [],
+       "meta": "",
+       "summary": "Attacks on SonicWall SonicOS firewalls spread.",
+       "published": "2026-11-18T10:30:00+00:00"
+      }
+     ],
+     "social": []
+    },
+    {
+     "id": "cve-2026-7011",
+     "title": "Microsoft Exchange",
+     "status": "new",
+     "kev": "",
+     "ids": [
+      "CVE-2026-7011"
+     ],
+     "aliases": [],
+     "counts": "2 items · 2 sources · Nov 18",
+     "since": "",
+     "evidence": [
+      "Reported as exploited by Dark Reading."
+     ],
+     "learned": [],
+     "items": [
+      {
+       "source": "The Record",
+       "date": "Nov 18",
+       "title": "Microsoft Exchange CVE-2026-7011 attacks hit agencies",
+       "link": "https://rec.test/exchange",
+       "notes": [],
+       "meta": "",
+       "summary": "Microsoft Exchange servers at agencies were hit.",
+       "published": "2026-11-18T07:30:00+00:00"
+      },
+      {
+       "source": "Dark Reading",
+       "date": "Nov 18",
+       "title": "Microsoft Exchange CVE-2026-7011 exploited in attacks",
+       "link": "https://dr.test/exchange",
+       "notes": [
+        "Read as a report of attacks: 'exploited' in the headline"
+       ],
+       "meta": "",
+       "summary": "Attackers exploited Microsoft Exchange servers.",
+       "published": "2026-11-18T07:00:00+00:00"
+      }
+     ],
+     "social": []
+    }
+   ],
+   "compact": [
+    {
+     "source": "Dark Reading",
+     "date": "Nov 18",
+     "title": "Acme Widget marketplace compromise exploited in attacks",
+     "link": "https://dr.test/widget-market",
+     "notes": [
+      "Read as a report of attacks: 'exploited' in the headline"
+     ],
+     "meta": "No CVE id in this item, not linked to a story",
+     "story": null,
+     "ids": [],
+     "kev": ""
+    },
+    {
+     "source": "Dark Reading",
+     "date": "Nov 18",
+     "title": "Beta Plugin backdoor exploited in attacks on sites",
+     "link": "https://dr.test/beta-backdoor",
+     "notes": [
+      "Read as a report of attacks: 'exploited' in the headline"
+     ],
+     "meta": "No CVE id in this item, not linked to a story",
+     "story": null,
+     "ids": [],
+     "kev": ""
+    },
+    {
+     "source": "The Record",
+     "date": "Nov 18",
+     "title": "Beta Plugin compromise exploited against site owners",
+     "link": "https://rec.test/beta-compromise",
+     "notes": [
+      "Read as a report of attacks: 'exploited' in the headline"
+     ],
+     "meta": "No CVE id in this item, not linked to a story",
+     "story": null,
+     "ids": [],
+     "kev": ""
+    },
+    {
+     "source": "The Register",
+     "date": "Nov 18",
+     "title": "Delta crew campaign exploited home routers",
+     "link": "https://reg.test/delta-routers",
+     "notes": [
+      "Read as a report of attacks: 'exploited' in the headline"
+     ],
+     "meta": "No CVE id in this item, not linked to a story",
+     "story": null,
+     "ids": [],
+     "kev": ""
+    },
+    {
+     "source": "Cybersecurity Dive",
+     "date": "Nov 18",
+     "title": "Delta crew exploited Zyxel devices in attacks",
+     "link": "https://csd.test/delta-zyxel",
+     "notes": [
+      "Read as a report of attacks: 'exploited' in the headline"
+     ],
+     "meta": "No CVE id in this item, not linked to a story",
+     "story": null,
+     "ids": [],
+     "kev": ""
+    },
+    {
+     "source": "The Record",
+     "date": "Nov 18",
+     "title": "Gamma Portal breach exploited by attackers",
+     "link": "https://rec.test/gamma-breach",
+     "notes": [
+      "Read as a report of attacks: 'exploited' in the headline"
+     ],
+     "meta": "No CVE id in this item, not linked to a story",
+     "story": null,
+     "ids": [],
+     "kev": ""
+    }
+   ],
+   "rollups": []
+  },
+  {
+   "key": "supply",
+   "name": "Supply chain",
+   "rule": "Attacks through packages, extensions, repositories, build pipelines or stolen tokens, reported by an outlet, vendor, agency or social post, today or on an earlier day. These rarely exploit a flaw or get a CVE.",
+   "cards": [],
+   "compact": [
+    {
+     "source": "BleepingComputer",
+     "date": "Nov 18",
+     "title": "Trojanized Acme Widget extension exploited to plant backdoors",
+     "link": "https://bc.test/widget-trojan",
+     "notes": [
+      "Read as a supply chain attack: 'Trojanized' in the headline"
+     ],
+     "meta": "No CVE id in this item, not linked to a story",
+     "story": null,
+     "ids": [],
+     "kev": ""
+    }
+   ],
+   "rollups": [],
+   "group_of": "exploited"
+  },
+  {
+   "key": "probing",
+   "name": "Attackers probing",
+   "rule": "Attackers are scanning, probing or trying to exploit it, or a sensor network or honeypot saw exploitation, and nobody reports a successful attack on a real target yet.",
+   "cards": [],
+   "compact": [],
+   "rollups": []
+  },
+  {
+   "key": "new",
+   "name": "New flaws",
+   "rule": "Disclosed or patched, with no outlet, vendor or agency reporting attacks.",
+   "cards": [
+    {
+     "id": "cve-2026-7001",
+     "title": "Fortinet FortiWeb",
+     "status": "new",
+     "kev": "",
+     "ids": [
+      "CVE-2026-7001"
+     ],
+     "aliases": [],
+     "counts": "2 items · 2 sources · Nov 18",
+     "since": "",
+     "evidence": [],
+     "learned": [],
+     "items": [
+      {
+       "source": "SecurityWeek",
+       "date": "Nov 18",
+       "title": "FortiWeb CVE-2026-7001 fix released for admins",
+       "link": "https://sw.test/fortiweb-fix",
+       "notes": [],
+       "meta": "",
+       "summary": "Admins should apply the FortiWeb update.",
+       "published": "2026-11-18T10:00:00+00:00"
+      },
+      {
+       "source": "BleepingComputer",
+       "date": "Nov 18",
+       "title": "Fortinet patches FortiWeb flaw CVE-2026-7001",
+       "link": "https://bc.test/fortiweb-patch",
+       "notes": [],
+       "meta": "",
+       "summary": "Fortinet released fixes for FortiWeb.",
+       "published": "2026-11-18T09:00:00+00:00"
+      }
+     ],
+     "social": []
+    },
+    {
+     "id": "cve-2026-7012",
+     "title": "VMware vCenter",
+     "status": "new",
+     "kev": "",
+     "ids": [
+      "CVE-2026-7012"
+     ],
+     "aliases": [],
+     "counts": "2 items · 2 sources · Nov 18",
+     "since": "",
+     "evidence": [],
+     "learned": [],
+     "items": [
+      {
+       "source": "Rapid7",
+       "date": "Nov 18",
+       "title": "VMware vCenter CVE-2026-7012 analysis and detection",
+       "link": "https://r7.test/vcenter",
+       "notes": [],
+       "meta": "",
+       "summary": "Rapid7 analysed the VMware vCenter flaw.",
+       "published": "2026-11-18T06:30:00+00:00"
+      },
+      {
+       "source": "Cisco Talos",
+       "date": "Nov 18",
+       "title": "VMware vCenter CVE-2026-7012 flaw analysis",
+       "link": "https://talos.test/vcenter",
+       "notes": [],
+       "meta": "",
+       "summary": "Talos looked at a VMware vCenter flaw.",
+       "published": "2026-11-18T06:00:00+00:00"
+      }
+     ],
+     "social": []
+    }
+   ],
+   "compact": [
+    {
+     "source": "Cybersecurity Dive",
+     "date": "Nov 18",
+     "title": "Citrix patches NetScaler CVE-2026-7006 flaw",
+     "link": "https://csd.test/netscaler-patch",
+     "notes": [],
+     "meta": "CVE-2026-7006",
+     "story": "cve-2026-7006",
+     "name": "Citrix NetScaler",
+     "ids": [
+      "CVE-2026-7006"
+     ],
+     "kev": ""
+    },
+    {
+     "source": "The Register",
+     "date": "Nov 18",
+     "title": "Grafana CVE-2026-7008 flaw patched",
+     "link": "https://reg.test/grafana-patch",
+     "notes": [],
+     "meta": "CVE-2026-7008",
+     "story": "cve-2026-7008",
+     "name": "Grafana CVE-2026-7008",
+     "ids": [
+      "CVE-2026-7008"
+     ],
+     "kev": ""
+    },
+    {
+     "source": "The Hacker News",
+     "date": "Nov 18",
+     "title": "Ivanti EPMM CVE-2026-7002 patch released",
+     "link": "https://thn.test/ivanti-patch",
+     "notes": [],
+     "meta": "CVE-2026-7002",
+     "story": "cve-2026-7002",
+     "name": "Ivanti EPMM",
+     "ids": [
+      "CVE-2026-7002"
+     ],
+     "kev": ""
+    },
+    {
+     "source": "BleepingComputer",
+     "date": "Nov 18",
+     "title": "Openfire CVE-2026-7015 patch released",
+     "link": "https://bc.test/openfire-patch",
+     "notes": [],
+     "meta": "CVE-2026-7015",
+     "story": "cve-2026-7015",
+     "name": "CVE-2026-7015",
+     "ids": [
+      "CVE-2026-7015"
+     ],
+     "kev": ""
+    }
+   ],
+   "rollups": []
+  },
+  {
+   "key": "research",
+   "name": "Research and exploit development",
+   "rule": "Exploit research, exploit modules, competitions, flaws found by researchers or AI tools, and changes to how flaws are disclosed.",
+   "cards": [],
+   "compact": [],
+   "rollups": []
+  }
+ ],
+ "kev": [
+  {
+   "date": "Nov 18",
+   "added": "2026-11-18",
+   "cve": "CVE-2026-109618",
+   "product": "PHP",
+   "name": "Memory Corruption",
+   "covered": false,
+   "via": null,
+   "story": null
+  }
+ ],
+ "triage": [
+  "CVE-2026-109618",
+  "CVE-2026-7001",
+  "CVE-2026-7002",
+  "CVE-2026-7003",
+  "CVE-2026-7006",
+  "CVE-2026-7008",
+  "CVE-2026-7011",
+  "CVE-2026-7012",
+  "CVE-2026-7015"
+ ],
+ "triage_posts": [],
+ "sources": [
+  {
+   "kind": "Agencies",
+   "feeds": [
+    {
+     "name": "CISA KEV",
+     "state": "1 new",
+     "error": ""
+    },
+    {
+     "name": "CERT-EU",
+     "state": "empty feed",
+     "error": ""
+    }
+   ]
+  },
+  {
+   "kind": "News",
+   "feeds": [
+    {
+     "name": "Dark Reading",
+     "state": "3 new",
+     "error": ""
+    },
+    {
+     "name": "BleepingComputer",
+     "state": "4 new",
+     "error": ""
+    },
+    {
+     "name": "The Hacker News",
+     "state": "2 new",
+     "error": ""
+    },
+    {
+     "name": "SecurityWeek",
+     "state": "2 new",
+     "error": ""
+    },
+    {
+     "name": "The Register",
+     "state": "2 new",
+     "error": ""
+    },
+    {
+     "name": "Cybersecurity Dive",
+     "state": "2 new",
+     "error": ""
+    },
+    {
+     "name": "Risky Business News",
+     "state": "empty feed",
+     "error": ""
+    },
+    {
+     "name": "The Record",
+     "state": "4 new",
+     "error": ""
+    }
+   ]
+  },
+  {
+   "kind": "Research and vendor teams",
+   "feeds": [
+    {
+     "name": "SANS Internet Storm Center",
+     "state": "empty feed",
+     "error": ""
+    },
+    {
+     "name": "watchTowr Labs",
+     "state": "empty feed",
+     "error": ""
+    },
+    {
+     "name": "Google Threat Intelligence",
+     "state": "empty feed",
+     "error": ""
+    },
+    {
+     "name": "Volexity",
+     "state": "empty feed",
+     "error": ""
+    },
+    {
+     "name": "GreyNoise",
+     "state": "empty feed",
+     "error": ""
+    },
+    {
+     "name": "Unit 42",
+     "state": "empty feed",
+     "error": ""
+    },
+    {
+     "name": "Cisco Talos",
+     "state": "1 new",
+     "error": ""
+    },
+    {
+     "name": "Rapid7",
+     "state": "1 new",
+     "error": ""
+    }
+   ]
+  },
+  {
+   "kind": "Social",
+   "feeds": [
+    {
+     "name": "GreyNoise, Bluesky",
+     "state": "empty feed",
+     "error": ""
+    },
+    {
+     "name": "Shadowserver, Bluesky",
+     "state": "empty feed",
+     "error": ""
+    },
+    {
+     "name": "Kevin Beaumont, Bluesky",
+     "state": "empty feed",
+     "error": ""
+    },
+    {
+     "name": "Kevin Beaumont, Mastodon",
+     "state": "empty feed",
+     "error": ""
+    },
+    {
+     "name": "Will Dormann, Mastodon",
+     "state": "empty feed",
+     "error": ""
+    },
+    {
+     "name": "Catalin Cimpanu, Bluesky",
+     "state": "empty feed",
+     "error": ""
+    },
+    {
+     "name": "Microsoft Threat Intelligence, Bluesky",
+     "state": "empty feed",
+     "error": ""
+    },
+    {
+     "name": "Dark Web Informer, Mastodon",
+     "state": "empty feed",
+     "error": ""
+    },
+    {
+     "name": "watchTowr, Mastodon",
+     "state": "empty feed",
+     "error": ""
+    },
+    {
+     "name": "Clément Labro, Mastodon",
+     "state": "empty feed",
+     "error": ""
+    },
+    {
+     "name": "MSNightmare2000, X",
+     "state": "quiet since Jan 1, via nitter.one.test, checked against nitter.two.test",
+     "error": ""
+    },
+    {
+     "name": "0xsha, X",
+     "state": "quiet since Jan 1, via nitter.one.test, checked against nitter.two.test",
+     "error": ""
+    },
+    {
+     "name": "jonasLyk, X",
+     "state": "quiet since Jan 1, via nitter.one.test, checked against nitter.two.test",
+     "error": ""
+    }
+   ]
+  }
+ ],
+ "failed": [],
+ "counts": {
+  "feeds": 31,
+  "loaded": 31,
+  "items": 22,
+  "in_stories": 13,
+  "stories": 8,
+  "kev_alone": 1,
+  "kev_module": 0,
+  "kev_rollup": 0,
+  "unkeyed": 7,
+  "rollups": 0,
+  "modules": 0,
+  "left_out": 1,
+  "social": {
+   "posts": 0,
+   "on_cards": 0,
+   "panel": 0,
+   "left_out": 0
+  }
+ },
+ "social": [],
+ "social_left_out": [],
+ "social_left_out_counts": [],
+ "queue": [
+  {
+   "source": "BleepingComputer",
+   "date": "Nov 18",
+   "title": "Trojanized Acme Widget extension exploited to plant backdoors",
+   "link": "https://bc.test/widget-trojan",
+   "notes": [],
+   "meta": ""
+  },
+  {
+   "source": "Cybersecurity Dive",
+   "date": "Nov 18",
+   "title": "Delta crew exploited Zyxel devices in attacks",
+   "link": "https://csd.test/delta-zyxel",
+   "notes": [],
+   "meta": ""
+  },
+  {
+   "source": "Dark Reading",
+   "date": "Nov 18",
+   "title": "Acme Widget marketplace compromise exploited in attacks",
+   "link": "https://dr.test/widget-market",
+   "notes": [],
+   "meta": ""
+  },
+  {
+   "source": "Dark Reading",
+   "date": "Nov 18",
+   "title": "Beta Plugin backdoor exploited in attacks on sites",
+   "link": "https://dr.test/beta-backdoor",
+   "notes": [],
+   "meta": ""
+  },
+  {
+   "source": "The Record",
+   "date": "Nov 18",
+   "title": "Beta Plugin compromise exploited against site owners",
+   "link": "https://rec.test/beta-compromise",
+   "notes": [],
+   "meta": ""
+  },
+  {
+   "source": "The Record",
+   "date": "Nov 18",
+   "title": "Gamma Portal breach exploited by attackers",
+   "link": "https://rec.test/gamma-breach",
+   "notes": [],
+   "meta": ""
+  },
+  {
+   "source": "The Register",
+   "date": "Nov 18",
+   "title": "Delta crew campaign exploited home routers",
+   "link": "https://reg.test/delta-routers",
+   "notes": [],
+   "meta": ""
+  }
+ ],
+ "left_out": [
+  {
+   "reason": "No flaw or exploitation named",
+   "items": [
+    {
+     "source": "The Record",
+     "date": "Nov 18",
+     "title": "Ransom gang leaks hotel guest data",
+     "link": "https://rec.test/hotel-leak",
+     "notes": [],
+     "meta": ""
+    }
+   ]
+  }
+ ],
+ "priority": {
+  "shadow": true,
+  "shown": true,
+  "profile": "US enterprise (example)",
+  "last_issue": null,
+  "counts": {
+   "Investigate today": 2,
+   "Watch for change": 3,
+   "Read only": 11
+  },
+  "stories": [
+   {
+    "id": "cve-2026-109618",
+    "title": "PHP2Shell",
+    "lane": "new",
+    "outcome": "Investigate today",
+    "key": "CVE-2026-109618",
+    "reasons": [
+     "Listed in CISA's KEV catalog (CVE-2026-109618), added Nov 18.",
+     "CISA asks agencies to check for compromise (CVE-2026-109618).",
+     "New story."
+    ],
+    "profile_match": null,
+    "changed": [
+     "New story."
+    ],
+    "baseline": false,
+    "kev_only": true,
+    "keys": {
+     "CVE-2026-109618": {
+      "exploitation": "Reported*",
+      "forensic_triage": true,
+      "module": false
+     }
+    },
+    "v2": {
+     "outcome": "Investigate today",
+     "key": "CVE-2026-109618",
+     "reasons": [
+      "Listed in CISA's KEV catalog (CVE-2026-109618), added Nov 18.",
+      "CISA asks agencies to check for compromise (CVE-2026-109618).",
+      "New story."
+     ],
+     "eo_critical": null,
+     "cards": {
+      "CVE-2026-109618": {
+       "cve": "CVE-2026-109618",
+       "record": "unavailable (OSError: no network in the offline checks)",
+       "history": {
+        "vendor_prior": 0,
+        "product_prior": 0,
+        "product_last": "",
+        "ransomware_prior": false,
+        "vendor_name": "PHP Group",
+        "in_kev": true
+       }
+      }
+     },
+     "lines": {
+      "CVE-2026-109618": [
+       "CVE record unavailable (OSError: no network in the offline checks).",
+       "First KEV entry for PHP Group."
+      ]
+     }
+    }
+   },
+   {
+    "id": "cve-2026-7003",
+    "title": "SonicWall SonicOS",
+    "lane": "exploited",
+    "outcome": "Investigate today",
+    "key": "CVE-2026-7003",
+    "reasons": [
+     "Reported as exploited by SecurityWeek.",
+     "Reported by news outlets only; no vendor or agency item reports the attacks yet.",
+     "The story name, a headline or a KEV record names a team profile entry: Edge, VPN and firewall devices, SonicWall.",
+     "New story."
+    ],
+    "profile_match": "Edge, VPN and firewall devices: SonicWall",
+    "changed": [
+     "New story."
+    ],
+    "baseline": false,
+    "kev_only": false,
+    "keys": {
+     "CVE-2026-7003": {
+      "exploitation": "Reported*",
+      "forensic_triage": false,
+      "module": false
+     }
+    },
+    "v2": {
+     "outcome": "Investigate today",
+     "key": "CVE-2026-7003",
+     "reasons": [
+      "Reported as exploited by SecurityWeek.",
+      "Reported by news outlets only; no vendor or agency item reports the attacks yet.",
+      "The story name, a headline or a KEV record names a team profile entry: Edge, VPN and firewall devices, SonicWall.",
+      "New story."
+     ],
+     "eo_critical": "Network protection: SonicWall",
+     "cards": {
+      "CVE-2026-7003": {
+       "cve": "CVE-2026-7003",
+       "record": "unavailable (OSError: no network in the offline checks)",
+       "eo_critical": "Network protection"
+      }
+     },
+     "lines": {
+      "CVE-2026-7003": [
+       "CVE record unavailable (OSError: no network in the offline checks).",
+       "EO 14028 critical software: Network protection."
+      ]
+     }
+    }
+   },
+   {
+    "id": "cve-2026-7006",
+    "title": "Citrix NetScaler",
+    "lane": "new",
+    "outcome": "Watch for change",
+    "key": "CVE-2026-7006",
+    "reasons": [
+     "Watched because a team profile entry is named; no attacks reported yet.",
+     "The story name, a headline or a KEV record names a team profile entry: Edge, VPN and firewall devices, NetScaler."
+    ],
+    "profile_match": "Edge, VPN and firewall devices: NetScaler",
+    "changed": [
+     "New story."
+    ],
+    "baseline": false,
+    "kev_only": false,
+    "keys": {
+     "CVE-2026-7006": {
+      "exploitation": "No Known*",
+      "forensic_triage": false,
+      "module": false
+     }
+    },
+    "v2": {
+     "outcome": "Watch for change",
+     "key": "CVE-2026-7006",
+     "reasons": [
+      "Watched because a team profile entry is named; no attacks reported yet.",
+      "The story name, a headline or a KEV record names a team profile entry: Edge, VPN and firewall devices, NetScaler."
+     ],
+     "eo_critical": "Network protection: NetScaler",
+     "cards": {
+      "CVE-2026-7006": {
+       "cve": "CVE-2026-7006",
+       "record": "unavailable (OSError: no network in the offline checks)",
+       "eo_critical": "Network protection"
+      }
+     },
+     "lines": {
+      "CVE-2026-7006": [
+       "CVE record unavailable (OSError: no network in the offline checks).",
+       "EO 14028 critical software: Network protection."
+      ]
+     }
+    }
+   },
+   {
+    "id": "cve-2026-7011",
+    "title": "Microsoft Exchange",
+    "lane": "exploited",
+    "outcome": "Watch for change",
+    "key": "CVE-2026-7011",
+    "reasons": [
+     "Reported as exploited by Dark Reading.",
+     "Reported by news outlets only; no vendor or agency item reports the attacks yet.",
+     "No team profile entry matched, and CISA has not asked agencies to check for compromise."
+    ],
+    "profile_match": null,
+    "changed": [
+     "New story."
+    ],
+    "baseline": false,
+    "kev_only": false,
+    "keys": {
+     "CVE-2026-7011": {
+      "exploitation": "Reported*",
+      "forensic_triage": false,
+      "module": false
+     }
+    },
+    "v2": {
+     "outcome": "Watch for change",
+     "key": "CVE-2026-7011",
+     "reasons": [
+      "Reported as exploited by Dark Reading.",
+      "Reported by news outlets only; no vendor or agency item reports the attacks yet.",
+      "No team profile entry matched, and CISA has not asked agencies to check for compromise."
+     ],
+     "eo_critical": null,
+     "cards": {
+      "CVE-2026-7011": {
+       "cve": "CVE-2026-7011",
+       "record": "unavailable (OSError: no network in the offline checks)"
+      }
+     },
+     "lines": {
+      "CVE-2026-7011": [
+       "CVE record unavailable (OSError: no network in the offline checks)."
+      ]
+     }
+    }
+   },
+   {
+    "id": "cve-2026-7012",
+    "title": "VMware vCenter",
+    "lane": "new",
+    "outcome": "Watch for change",
+    "key": "CVE-2026-7012",
+    "reasons": [
+     "Watched because a team profile entry is named; no attacks reported yet.",
+     "The story name, a headline or a KEV record names a team profile entry: Hypervisors, vCenter."
+    ],
+    "profile_match": "Hypervisors: vCenter",
+    "changed": [
+     "New story."
+    ],
+    "baseline": false,
+    "kev_only": false,
+    "keys": {
+     "CVE-2026-7012": {
+      "exploitation": "No Known*",
+      "forensic_triage": false,
+      "module": false
+     }
+    },
+    "v2": {
+     "outcome": "Watch for change",
+     "key": "CVE-2026-7012",
+     "reasons": [
+      "Watched because a team profile entry is named; no attacks reported yet.",
+      "The story name, a headline or a KEV record names a team profile entry: Hypervisors, vCenter."
+     ],
+     "eo_critical": "Operating systems, hypervisors, container environments: vCenter",
+     "cards": {
+      "CVE-2026-7012": {
+       "cve": "CVE-2026-7012",
+       "record": "unavailable (OSError: no network in the offline checks)",
+       "eo_critical": "Operating systems, hypervisors, container environments"
+      }
+     },
+     "lines": {
+      "CVE-2026-7012": [
+       "CVE record unavailable (OSError: no network in the offline checks).",
+       "EO 14028 critical software: Operating systems, hypervisors, container environments."
+      ]
+     }
+    }
+   },
+   {
+    "id": "cve-2026-7015",
+    "title": "CVE-2026-7015",
+    "lane": "new",
+    "outcome": "Read only",
+    "key": "CVE-2026-7015",
+    "reasons": [],
+    "profile_match": null,
+    "changed": [
+     "New story."
+    ],
+    "baseline": false,
+    "kev_only": false,
+    "keys": {
+     "CVE-2026-7015": {
+      "exploitation": "No Known*",
+      "forensic_triage": false,
+      "module": false
+     }
+    },
+    "v2": {
+     "outcome": "Read only",
+     "key": "CVE-2026-7015",
+     "reasons": [],
+     "eo_critical": null,
+     "cards": {
+      "CVE-2026-7015": {
+       "cve": "CVE-2026-7015",
+       "record": "unavailable (OSError: no network in the offline checks)"
+      }
+     },
+     "lines": {
+      "CVE-2026-7015": [
+       "CVE record unavailable (OSError: no network in the offline checks)."
+      ]
+     }
+    }
+   },
+   {
+    "id": "cve-2026-7001",
+    "title": "Fortinet FortiWeb",
+    "lane": "new",
+    "outcome": "Read only",
+    "key": "CVE-2026-7001",
+    "reasons": [],
+    "profile_match": null,
+    "changed": [
+     "New story."
+    ],
+    "baseline": false,
+    "kev_only": false,
+    "keys": {
+     "CVE-2026-7001": {
+      "exploitation": "No Known*",
+      "forensic_triage": false,
+      "module": false
+     }
+    },
+    "v2": {
+     "outcome": "Read only",
+     "key": "CVE-2026-7001",
+     "reasons": [
+      "EO 14028 critical software: Network protection (FortiWeb)."
+     ],
+     "eo_critical": "Network protection: FortiWeb",
+     "cards": {
+      "CVE-2026-7001": {
+       "cve": "CVE-2026-7001",
+       "record": "unavailable (OSError: no network in the offline checks)",
+       "eo_critical": "Network protection"
+      }
+     },
+     "lines": {
+      "CVE-2026-7001": [
+       "CVE record unavailable (OSError: no network in the offline checks).",
+       "EO 14028 critical software: Network protection."
+      ]
+     }
+    }
+   },
+   {
+    "id": "cve-2026-7008",
+    "title": "Grafana CVE-2026-7008",
+    "lane": "new",
+    "outcome": "Read only",
+    "key": "CVE-2026-7008",
+    "reasons": [],
+    "profile_match": null,
+    "changed": [
+     "New story."
+    ],
+    "baseline": false,
+    "kev_only": false,
+    "keys": {
+     "CVE-2026-7008": {
+      "exploitation": "No Known*",
+      "forensic_triage": false,
+      "module": false
+     }
+    },
+    "v2": {
+     "outcome": "Read only",
+     "key": "CVE-2026-7008",
+     "reasons": [],
+     "eo_critical": null,
+     "cards": {
+      "CVE-2026-7008": {
+       "cve": "CVE-2026-7008",
+       "record": "unavailable (OSError: no network in the offline checks)"
+      }
+     },
+     "lines": {
+      "CVE-2026-7008": [
+       "CVE record unavailable (OSError: no network in the offline checks)."
+      ]
+     }
+    }
+   },
+   {
+    "id": "cve-2026-7002",
+    "title": "Ivanti EPMM",
+    "lane": "new",
+    "outcome": "Read only",
+    "key": "CVE-2026-7002",
+    "reasons": [],
+    "profile_match": null,
+    "changed": [
+     "New story."
+    ],
+    "baseline": false,
+    "kev_only": false,
+    "keys": {
+     "CVE-2026-7002": {
+      "exploitation": "No Known*",
+      "forensic_triage": false,
+      "module": false
+     }
+    },
+    "v2": {
+     "outcome": "Read only",
+     "key": "CVE-2026-7002",
+     "reasons": [
+      "EO 14028 critical software: Remote access and configuration management (Ivanti EPMM)."
+     ],
+     "eo_critical": "Remote access and configuration management: Ivanti EPMM",
+     "cards": {
+      "CVE-2026-7002": {
+       "cve": "CVE-2026-7002",
+       "record": "unavailable (OSError: no network in the offline checks)",
+       "eo_critical": "Remote access and configuration management"
+      }
+     },
+     "lines": {
+      "CVE-2026-7002": [
+       "CVE record unavailable (OSError: no network in the offline checks).",
+       "EO 14028 critical software: Remote access and configuration management."
+      ]
+     }
+    }
+   }
+  ],
+  "items": [
+   {
+    "title": "Acme Widget marketplace compromise exploited in attacks",
+    "source": "Dark Reading",
+    "link": "https://dr.test/widget-market",
+    "lane": "exploited",
+    "outcome": "Read only",
+    "reasons": [],
+    "profile_match": null
+   },
+   {
+    "title": "Beta Plugin backdoor exploited in attacks on sites",
+    "source": "Dark Reading",
+    "link": "https://dr.test/beta-backdoor",
+    "lane": "exploited",
+    "outcome": "Read only",
+    "reasons": [],
+    "profile_match": null
+   },
+   {
+    "title": "Beta Plugin compromise exploited against site owners",
+    "source": "The Record",
+    "link": "https://rec.test/beta-compromise",
+    "lane": "exploited",
+    "outcome": "Read only",
+    "reasons": [],
+    "profile_match": null
+   },
+   {
+    "title": "Delta crew campaign exploited home routers",
+    "source": "The Register",
+    "link": "https://reg.test/delta-routers",
+    "lane": "exploited",
+    "outcome": "Read only",
+    "reasons": [],
+    "profile_match": null
+   },
+   {
+    "title": "Delta crew exploited Zyxel devices in attacks",
+    "source": "Cybersecurity Dive",
+    "link": "https://csd.test/delta-zyxel",
+    "lane": "exploited",
+    "outcome": "Read only",
+    "reasons": [],
+    "profile_match": null
+   },
+   {
+    "title": "Gamma Portal breach exploited by attackers",
+    "source": "The Record",
+    "link": "https://rec.test/gamma-breach",
+    "lane": "exploited",
+    "outcome": "Read only",
+    "reasons": [],
+    "profile_match": null
+   },
+   {
+    "title": "Trojanized Acme Widget extension exploited to plant backdoors",
+    "source": "BleepingComputer",
+    "link": "https://bc.test/widget-trojan",
+    "lane": "supply",
+    "outcome": "Read only",
+    "reasons": [],
+    "profile_match": null
+   }
+  ],
+  "scorecard": {
+   "counts": {
+    "Investigate today": 2,
+    "Watch for change": 3,
+    "Read only": 11
+   },
+   "differ": 0,
+   "lookups": {
+    "cves": 9,
+    "plugins": 0,
+    "errors": 9,
+    "wp_current": ""
+   }
+  }
+ },
+ "inputs": {
+  "version": 1,
+  "now": "2026-11-18T14:00:00+00:00",
+  "days": 7,
+  "nfeeds": 31,
+  "items": [
+   {
+    "source_id": "cisa_kev",
+    "source": "CISA KEV",
+    "author": "",
+    "categories": [],
+    "title": "CVE-2026-109618 added to CISA KEV: PHP Memory Corruption Vulnerability",
+    "link": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-109618",
+    "summary": "PHP contains a memory corruption vulnerability.",
+    "published": "2026-11-18T00:00:00+00:00",
+    "kev": {
+     "cve": "CVE-2026-109618",
+     "vendor": "PHP Group",
+     "product": "PHP",
+     "date_added": "2026-11-18",
+     "due": "2026-12-09",
+     "ransomware": "Unknown",
+     "name": "PHP Memory Corruption Vulnerability",
+     "forensic_triage": "Yes",
+     "cwes": []
+    },
+    "kind": "agency",
+    "key": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=cve-2026-109618"
+   },
+   {
+    "source_id": "darkreading",
+    "source": "Dark Reading",
+    "author": "",
+    "categories": [],
+    "title": "Acme Widget marketplace compromise exploited in attacks",
+    "link": "https://dr.test/widget-market",
+    "summary": "Attackers exploited the Acme Widget listing.",
+    "published": "2026-11-18T10:45:00+00:00",
+    "kind": "news",
+    "key": "https://dr.test/widget-market"
+   },
+   {
+    "source_id": "darkreading",
+    "source": "Dark Reading",
+    "author": "",
+    "categories": [],
+    "title": "Microsoft Exchange CVE-2026-7011 exploited in attacks",
+    "link": "https://dr.test/exchange",
+    "summary": "Attackers exploited Microsoft Exchange servers.",
+    "published": "2026-11-18T07:00:00+00:00",
+    "kind": "news",
+    "key": "https://dr.test/exchange"
+   },
+   {
+    "source_id": "darkreading",
+    "source": "Dark Reading",
+    "author": "",
+    "categories": [],
+    "title": "Beta Plugin backdoor exploited in attacks on sites",
+    "link": "https://dr.test/beta-backdoor",
+    "summary": "A Beta Plugin backdoor was used in attacks on developers' sites.",
+    "published": "2026-11-18T09:50:00+00:00",
+    "kind": "news",
+    "key": "https://dr.test/beta-backdoor"
+   },
+   {
+    "source_id": "bleepingcomputer",
+    "source": "BleepingComputer",
+    "author": "",
+    "categories": [],
+    "title": "Fortinet patches FortiWeb flaw CVE-2026-7001",
+    "link": "https://bc.test/fortiweb-patch",
+    "summary": "Fortinet released fixes for FortiWeb.",
+    "published": "2026-11-18T09:00:00+00:00",
+    "kind": "news",
+    "key": "https://bc.test/fortiweb-patch"
+   },
+   {
+    "source_id": "bleepingcomputer",
+    "source": "BleepingComputer",
+    "author": "",
+    "categories": [],
+    "title": "SonicWall warns of new SSL-VPN MFA bypass flaw exploited in attacks",
+    "link": "https://bc.test/sonicwall-mfa",
+    "summary": "SonicWall has released security updates to fix an SSL-VPN authentication bypass flaw in SonicOS firewalls exploited in attacks.",
+    "published": "2026-11-18T11:30:00+00:00",
+    "kind": "news",
+    "key": "https://bc.test/sonicwall-mfa"
+   },
+   {
+    "source_id": "bleepingcomputer",
+    "source": "BleepingComputer",
+    "author": "",
+    "categories": [],
+    "title": "Trojanized Acme Widget extension exploited to plant backdoors",
+    "link": "https://bc.test/widget-trojan",
+    "summary": "A malicious Acme Widget update was exploited against developers.",
+    "published": "2026-11-18T10:15:00+00:00",
+    "kind": "news",
+    "key": "https://bc.test/widget-trojan"
+   },
+   {
+    "source_id": "bleepingcomputer",
+    "source": "BleepingComputer",
+    "author": "",
+    "categories": [],
+    "title": "Openfire CVE-2026-7015 patch released",
+    "link": "https://bc.test/openfire-patch",
+    "summary": "Openfire fixed the flaw.",
+    "published": "2026-11-18T08:45:00+00:00",
+    "kind": "news",
+    "key": "https://bc.test/openfire-patch"
+   },
+   {
+    "source_id": "thehackernews",
+    "source": "The Hacker News",
+    "author": "",
+    "categories": [],
+    "title": "Ivanti EPMM CVE-2026-7002 patch released",
+    "link": "https://thn.test/ivanti-patch",
+    "summary": "Ivanti shipped a fix for Endpoint Manager Mobile.",
+    "published": "2026-11-18T09:30:00+00:00",
+    "kind": "news",
+    "key": "https://thn.test/ivanti-patch"
+   },
+   {
+    "source_id": "thehackernews",
+    "source": "The Hacker News",
+    "author": "",
+    "categories": [],
+    "title": "SonicWall SonicOS CVE-2026-7003 attacks spread to more firewalls",
+    "link": "https://thn.test/sonicos-spread",
+    "summary": "Attacks on SonicWall SonicOS firewalls spread.",
+    "published": "2026-11-18T10:30:00+00:00",
+    "kind": "news",
+    "key": "https://thn.test/sonicos-spread"
+   },
+   {
+    "source_id": "securityweek",
+    "source": "SecurityWeek",
+    "author": "",
+    "categories": [],
+    "title": "FortiWeb CVE-2026-7001 fix released for admins",
+    "link": "https://sw.test/fortiweb-fix",
+    "summary": "Admins should apply the FortiWeb update.",
+    "published": "2026-11-18T10:00:00+00:00",
+    "kind": "news",
+    "key": "https://sw.test/fortiweb-fix"
+   },
+   {
+    "source_id": "securityweek",
+    "source": "SecurityWeek",
+    "author": "",
+    "categories": [],
+    "title": "SonicWall SonicOS CVE-2026-7003 exploited in attacks",
+    "link": "https://sw.test/sonicos-exploited",
+    "summary": "SonicWall SonicOS firewalls were hit by attackers.",
+    "published": "2026-11-18T11:00:00+00:00",
+    "kind": "news",
+    "key": "https://sw.test/sonicos-exploited"
+   },
+   {
+    "source_id": "theregister",
+    "source": "The Register",
+    "author": "",
+    "categories": [],
+    "title": "Grafana CVE-2026-7008 flaw patched",
+    "link": "https://reg.test/grafana-patch",
+    "summary": "Grafana Labs fixed a flaw.",
+    "published": "2026-11-18T08:30:00+00:00",
+    "kind": "news",
+    "key": "https://reg.test/grafana-patch"
+   },
+   {
+    "source_id": "theregister",
+    "source": "The Register",
+    "author": "",
+    "categories": [],
+    "title": "Delta crew campaign exploited home routers",
+    "link": "https://reg.test/delta-routers",
+    "summary": "The Delta crew campaign exploited home routers.",
+    "published": "2026-11-18T09:40:00+00:00",
+    "kind": "news",
+    "key": "https://reg.test/delta-routers"
+   },
+   {
+    "source_id": "cybersecuritydive",
+    "source": "Cybersecurity Dive",
+    "author": "",
+    "categories": [],
+    "title": "Citrix patches NetScaler CVE-2026-7006 flaw",
+    "link": "https://csd.test/netscaler-patch",
+    "summary": "Citrix released fixes for NetScaler ADC.",
+    "published": "2026-11-18T08:00:00+00:00",
+    "kind": "news",
+    "key": "https://csd.test/netscaler-patch"
+   },
+   {
+    "source_id": "cybersecuritydive",
+    "source": "Cybersecurity Dive",
+    "author": "",
+    "categories": [],
+    "title": "Delta crew exploited Zyxel devices in attacks",
+    "link": "https://csd.test/delta-zyxel",
+    "summary": "The Delta crew hit Zyxel NAS boxes.",
+    "published": "2026-11-18T09:20:00+00:00",
+    "kind": "news",
+    "key": "https://csd.test/delta-zyxel"
+   },
+   {
+    "source_id": "therecord",
+    "source": "The Record",
+    "author": "",
+    "categories": [],
+    "title": "Ransom gang leaks hotel guest data",
+    "link": "https://rec.test/hotel-leak",
+    "summary": "A gang leaked hotel guest data.",
+    "published": "2026-11-18T08:15:00+00:00",
+    "kind": "news",
+    "key": "https://rec.test/hotel-leak"
+   },
+   {
+    "source_id": "therecord",
+    "source": "The Record",
+    "author": "",
+    "categories": [],
+    "title": "Gamma Portal breach exploited by attackers",
+    "link": "https://rec.test/gamma-breach",
+    "summary": "Attackers exploited the Gamma Portal.",
+    "published": "2026-11-18T12:00:00+00:00",
+    "kind": "news",
+    "key": "https://rec.test/gamma-breach"
+   },
+   {
+    "source_id": "therecord",
+    "source": "The Record",
+    "author": "",
+    "categories": [],
+    "title": "Microsoft Exchange CVE-2026-7011 attacks hit agencies",
+    "link": "https://rec.test/exchange",
+    "summary": "Microsoft Exchange servers at agencies were hit.",
+    "published": "2026-11-18T07:30:00+00:00",
+    "kind": "news",
+    "key": "https://rec.test/exchange"
+   },
+   {
+    "source_id": "therecord",
+    "source": "The Record",
+    "author": "",
+    "categories": [],
+    "title": "Beta Plugin compromise exploited against site owners",
+    "link": "https://rec.test/beta-compromise",
+    "summary": "The Beta Plugin was compromised and exploited against site owners.",
+    "published": "2026-11-18T10:05:00+00:00",
+    "kind": "news",
+    "key": "https://rec.test/beta-compromise"
+   },
+   {
+    "source_id": "talos",
+    "source": "Cisco Talos",
+    "author": "",
+    "categories": [],
+    "title": "VMware vCenter CVE-2026-7012 flaw analysis",
+    "link": "https://talos.test/vcenter",
+    "summary": "Talos looked at a VMware vCenter flaw.",
+    "published": "2026-11-18T06:00:00+00:00",
+    "kind": "research",
+    "key": "https://talos.test/vcenter"
+   },
+   {
+    "source_id": "rapid7",
+    "source": "Rapid7",
+    "author": "",
+    "categories": [],
+    "title": "VMware vCenter CVE-2026-7012 analysis and detection",
+    "link": "https://r7.test/vcenter",
+    "summary": "Rapid7 analysed the VMware vCenter flaw.",
+    "published": "2026-11-18T06:30:00+00:00",
+    "kind": "research",
+    "key": "https://r7.test/vcenter"
+   }
+  ],
+  "kev_items": [
+   {
+    "source_id": "cisa_kev",
+    "source": "CISA KEV",
+    "author": "",
+    "categories": [],
+    "title": "CVE-2026-109618 added to CISA KEV: PHP Memory Corruption Vulnerability",
+    "link": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-109618",
+    "summary": "PHP contains a memory corruption vulnerability.",
+    "published": "2026-11-18T00:00:00+00:00",
+    "kev": {
+     "cve": "CVE-2026-109618",
+     "vendor": "PHP Group",
+     "product": "PHP",
+     "date_added": "2026-11-18",
+     "due": "2026-12-09",
+     "ransomware": "Unknown",
+     "name": "PHP Memory Corruption Vulnerability",
+     "forensic_triage": "Yes",
+     "cwes": []
+    },
+    "kind": "agency",
+    "key": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=cve-2026-109618"
+   }
+  ],
+  "prior": {},
+  "catalog": {
+   "CVE-2026-109618": {
+    "cve": "CVE-2026-109618",
+    "vendor": "PHP Group",
+    "product": "PHP",
+    "date_added": "2026-11-18",
+    "due": "2026-12-09",
+    "ransomware": "Unknown",
+    "name": "PHP Memory Corruption Vulnerability",
+    "forensic_triage": "Yes",
+    "cwes": []
+   }
+  },
+  "health": [
+   {
+    "id": "cisa_kev",
+    "name": "CISA KEV",
+    "kind": "agency",
+    "error": null,
+    "items": 1,
+    "new": 1,
+    "newest": "2026-11-18T00:00:00+00:00",
+    "empty_since": null,
+    "lenient": false,
+    "via": "",
+    "gap": false
+   },
+   {
+    "id": "cert_eu",
+    "name": "CERT-EU",
+    "kind": "agency",
+    "error": null,
+    "items": 0,
+    "new": 0,
+    "newest": null,
+    "empty_since": "2026-11-18T14:00:00+00:00",
+    "lenient": false,
+    "via": "",
+    "gap": false
+   },
+   {
+    "id": "darkreading",
+    "name": "Dark Reading",
+    "kind": "news",
+    "error": null,
+    "items": 3,
+    "new": 3,
+    "newest": "2026-11-18T10:45:00+00:00",
+    "empty_since": null,
+    "lenient": false,
+    "via": "",
+    "gap": false
+   },
+   {
+    "id": "bleepingcomputer",
+    "name": "BleepingComputer",
+    "kind": "news",
+    "error": null,
+    "items": 4,
+    "new": 4,
+    "newest": "2026-11-18T11:30:00+00:00",
+    "empty_since": null,
+    "lenient": false,
+    "via": "",
+    "gap": false
+   },
+   {
+    "id": "thehackernews",
+    "name": "The Hacker News",
+    "kind": "news",
+    "error": null,
+    "items": 2,
+    "new": 2,
+    "newest": "2026-11-18T10:30:00+00:00",
+    "empty_since": null,
+    "lenient": false,
+    "via": "",
+    "gap": false
+   },
+   {
+    "id": "securityweek",
+    "name": "SecurityWeek",
+    "kind": "news",
+    "error": null,
+    "items": 2,
+    "new": 2,
+    "newest": "2026-11-18T11:00:00+00:00",
+    "empty_since": null,
+    "lenient": false,
+    "via": "",
+    "gap": false
+   },
+   {
+    "id": "theregister",
+    "name": "The Register",
+    "kind": "news",
+    "error": null,
+    "items": 2,
+    "new": 2,
+    "newest": "2026-11-18T09:40:00+00:00",
+    "empty_since": null,
+    "lenient": false,
+    "via": "",
+    "gap": false
+   },
+   {
+    "id": "cybersecuritydive",
+    "name": "Cybersecurity Dive",
+    "kind": "news",
+    "error": null,
+    "items": 2,
+    "new": 2,
+    "newest": "2026-11-18T09:20:00+00:00",
+    "empty_since": null,
+    "lenient": false,
+    "via": "",
+    "gap": false
+   },
+   {
+    "id": "riskybiz",
+    "name": "Risky Business News",
+    "kind": "news",
+    "error": null,
+    "items": 0,
+    "new": 0,
+    "newest": null,
+    "empty_since": "2026-11-18T14:00:00+00:00",
+    "lenient": false,
+    "via": "",
+    "gap": false
+   },
+   {
+    "id": "therecord",
+    "name": "The Record",
+    "kind": "news",
+    "error": null,
+    "items": 4,
+    "new": 4,
+    "newest": "2026-11-18T12:00:00+00:00",
+    "empty_since": null,
+    "lenient": false,
+    "via": "",
+    "gap": false
+   },
+   {
+    "id": "isc_sans",
+    "name": "SANS Internet Storm Center",
+    "kind": "research",
+    "error": null,
+    "items": 0,
+    "new": 0,
+    "newest": null,
+    "empty_since": "2026-11-18T14:00:00+00:00",
+    "lenient": false,
+    "via": "",
+    "gap": false
+   },
+   {
+    "id": "watchtowr",
+    "name": "watchTowr Labs",
+    "kind": "research",
+    "error": null,
+    "items": 0,
+    "new": 0,
+    "newest": null,
+    "empty_since": "2026-11-18T14:00:00+00:00",
+    "lenient": false,
+    "via": "",
+    "gap": false
+   },
+   {
+    "id": "google_ti",
+    "name": "Google Threat Intelligence",
+    "kind": "research",
+    "error": null,
+    "items": 0,
+    "new": 0,
+    "newest": null,
+    "empty_since": "2026-11-18T14:00:00+00:00",
+    "lenient": false,
+    "via": "",
+    "gap": false
+   },
+   {
+    "id": "volexity",
+    "name": "Volexity",
+    "kind": "research",
+    "error": null,
+    "items": 0,
+    "new": 0,
+    "newest": null,
+    "empty_since": "2026-11-18T14:00:00+00:00",
+    "lenient": false,
+    "via": "",
+    "gap": false
+   },
+   {
+    "id": "greynoise",
+    "name": "GreyNoise",
+    "kind": "research",
+    "error": null,
+    "items": 0,
+    "new": 0,
+    "newest": null,
+    "empty_since": "2026-11-18T14:00:00+00:00",
+    "lenient": false,
+    "via": "",
+    "gap": false
+   },
+   {
+    "id": "unit42",
+    "name": "Unit 42",
+    "kind": "research",
+    "error": null,
+    "items": 0,
+    "new": 0,
+    "newest": null,
+    "empty_since": "2026-11-18T14:00:00+00:00",
+    "lenient": false,
+    "via": "",
+    "gap": false
+   },
+   {
+    "id": "talos",
+    "name": "Cisco Talos",
+    "kind": "research",
+    "error": null,
+    "items": 1,
+    "new": 1,
+    "newest": "2026-11-18T06:00:00+00:00",
+    "empty_since": null,
+    "lenient": false,
+    "via": "",
+    "gap": false
+   },
+   {
+    "id": "rapid7",
+    "name": "Rapid7",
+    "kind": "research",
+    "error": null,
+    "items": 1,
+    "new": 1,
+    "newest": "2026-11-18T06:30:00+00:00",
+    "empty_since": null,
+    "lenient": false,
+    "via": "",
+    "gap": false
+   },
+   {
+    "id": "bsky_greynoise",
+    "name": "GreyNoise, Bluesky",
+    "kind": "social",
+    "error": null,
+    "items": 0,
+    "new": 0,
+    "newest": null,
+    "empty_since": "2026-11-18T14:00:00+00:00",
+    "lenient": false,
+    "via": "",
+    "gap": false
+   },
+   {
+    "id": "bsky_shadowserver",
+    "name": "Shadowserver, Bluesky",
+    "kind": "social",
+    "error": null,
+    "items": 0,
+    "new": 0,
+    "newest": null,
+    "empty_since": "2026-11-18T14:00:00+00:00",
+    "lenient": false,
+    "via": "",
+    "gap": false
+   },
+   {
+    "id": "bsky_beaumont",
+    "name": "Kevin Beaumont, Bluesky",
+    "kind": "social",
+    "error": null,
+    "items": 0,
+    "new": 0,
+    "newest": null,
+    "empty_since": "2026-11-18T14:00:00+00:00",
+    "lenient": false,
+    "via": "",
+    "gap": false
+   },
+   {
+    "id": "masto_beaumont",
+    "name": "Kevin Beaumont, Mastodon",
+    "kind": "social",
+    "error": null,
+    "items": 0,
+    "new": 0,
+    "newest": null,
+    "empty_since": "2026-11-18T14:00:00+00:00",
+    "lenient": false,
+    "via": "",
+    "gap": false
+   },
+   {
+    "id": "masto_dormann",
+    "name": "Will Dormann, Mastodon",
+    "kind": "social",
+    "error": null,
+    "items": 0,
+    "new": 0,
+    "newest": null,
+    "empty_since": "2026-11-18T14:00:00+00:00",
+    "lenient": false,
+    "via": "",
+    "gap": false
+   },
+   {
+    "id": "bsky_cimpanu",
+    "name": "Catalin Cimpanu, Bluesky",
+    "kind": "social",
+    "error": null,
+    "items": 0,
+    "new": 0,
+    "newest": null,
+    "empty_since": "2026-11-18T14:00:00+00:00",
+    "lenient": false,
+    "via": "",
+    "gap": false
+   },
+   {
+    "id": "bsky_msti",
+    "name": "Microsoft Threat Intelligence, Bluesky",
+    "kind": "social",
+    "error": null,
+    "items": 0,
+    "new": 0,
+    "newest": null,
+    "empty_since": "2026-11-18T14:00:00+00:00",
+    "lenient": false,
+    "via": "",
+    "gap": false
+   },
+   {
+    "id": "masto_darkwebinformer",
+    "name": "Dark Web Informer, Mastodon",
+    "kind": "social",
+    "error": null,
+    "items": 0,
+    "new": 0,
+    "newest": null,
+    "empty_since": "2026-11-18T14:00:00+00:00",
+    "lenient": false,
+    "via": "",
+    "gap": false
+   },
+   {
+    "id": "masto_watchtowr",
+    "name": "watchTowr, Mastodon",
+    "kind": "social",
+    "error": null,
+    "items": 0,
+    "new": 0,
+    "newest": null,
+    "empty_since": "2026-11-18T14:00:00+00:00",
+    "lenient": false,
+    "via": "",
+    "gap": false
+   },
+   {
+    "id": "masto_itm4n",
+    "name": "Clément Labro, Mastodon",
+    "kind": "social",
+    "error": null,
+    "items": 0,
+    "new": 0,
+    "newest": null,
+    "empty_since": "2026-11-18T14:00:00+00:00",
+    "lenient": false,
+    "via": "",
+    "gap": false
+   },
+   {
+    "id": "x_msnightmare2000",
+    "name": "MSNightmare2000, X",
+    "kind": "social",
+    "error": null,
+    "items": 1,
+    "new": 0,
+    "newest": "2026-01-01T12:00:00+00:00",
+    "empty_since": null,
+    "lenient": false,
+    "via": "nitter.one.test, checked against nitter.two.test",
+    "gap": false
+   },
+   {
+    "id": "x_0xsha",
+    "name": "0xsha, X",
+    "kind": "social",
+    "error": null,
+    "items": 1,
+    "new": 0,
+    "newest": "2026-01-01T12:00:00+00:00",
+    "empty_since": null,
+    "lenient": false,
+    "via": "nitter.one.test, checked against nitter.two.test",
+    "gap": false
+   },
+   {
+    "id": "x_jonaslyk",
+    "name": "jonasLyk, X",
+    "kind": "social",
+    "error": null,
+    "items": 1,
+    "new": 0,
+    "newest": "2026-01-01T12:00:00+00:00",
+    "empty_since": null,
+    "lenient": false,
+    "via": "nitter.one.test, checked against nitter.two.test",
+    "gap": false
+   }
+  ],
+  "errors": {},
+  "names": {
+   "version": 1,
+   "learned": {},
+   "sightings": {}
+  },
+  "names_catalog": {},
+  "researcher_posts": [],
+  "article_ids": {
+   "https://csd.test/delta-zyxel": {
+    "why": "OSError: no network in the offline checks"
+   },
+   "https://reg.test/delta-routers": {
+    "why": "OSError: no network in the offline checks"
+   },
+   "https://dr.test/beta-backdoor": {
+    "why": "OSError: no network in the offline checks"
+   },
+   "https://rec.test/beta-compromise": {
+    "why": "OSError: no network in the offline checks"
+   },
+   "https://bc.test/widget-trojan": {
+    "why": "OSError: no network in the offline checks"
+   },
+   "https://dr.test/widget-market": {
+    "why": "OSError: no network in the offline checks"
+   },
+   "https://rec.test/gamma-breach": {
+    "why": "OSError: no network in the offline checks"
+   }
+  },
+  "links": {},
+  "lookups": {
+   "cve": {
+    "CVE-2026-109618": {
+     "error": "OSError: no network in the offline checks"
+    },
+    "CVE-2026-7001": {
+     "error": "OSError: no network in the offline checks"
+    },
+    "CVE-2026-7002": {
+     "error": "OSError: no network in the offline checks"
+    },
+    "CVE-2026-7003": {
+     "error": "OSError: no network in the offline checks"
+    },
+    "CVE-2026-7006": {
+     "error": "OSError: no network in the offline checks"
+    },
+    "CVE-2026-7008": {
+     "error": "OSError: no network in the offline checks"
+    },
+    "CVE-2026-7011": {
+     "error": "OSError: no network in the offline checks"
+    },
+    "CVE-2026-7012": {
+     "error": "OSError: no network in the offline checks"
+    },
+    "CVE-2026-7015": {
+     "error": "OSError: no network in the offline checks"
+    }
+   },
+   "plugins": {},
+   "wp_current": "",
+   "history": {
+    "CVE-2026-109618": {
+     "vendor_prior": 0,
+     "product_prior": 0,
+     "product_last": "",
+     "ransomware_prior": false,
+     "vendor_name": "PHP Group",
+     "in_kev": true
+    }
+   },
+   "errors": 9
+  }
+ }
+}

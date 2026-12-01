@@ -1,0 +1,969 @@
+{
+  "_comment": "Topic keys below the CVE tier. Meant to be edited by the analyst: the vendor list is a seed, not a claim of completeness, and a vendor missing from it means its un-numbered coverage lands in the maintenance queue (In scope, no key yet) rather than being grouped wrongly.",
+  "advisory_id_patterns": {
+    "_comment": "Exact identifiers other than CVE. A match here is as reliable as a CVE match. The OSV-family namespaces matter for supply chain, where most entries never get a CVE: on the TeamPCP tracker 21 of 34 rows had no id at all, and PYSEC, GHSA and RHSB carried the ones that did. Microsoft KB numbers are left out on purpose: a KB names an update package, not a flaw, and the Windows 11 preview update KB5127936 became a story of its own in the October 2026 feeds. The CVEs an update names are its keys.",
+    "ZDI": "\\bZDI(?:-CAN)?-\\d{2,6}-\\d{2,6}\\b",
+    "GHSA": "\\bGHSA-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}\\b",
+    "Cisco advisory": "\\bcisco-sa-[a-z0-9-]{4,}\\b",
+    "Fortinet advisory": "\\bFG-IR-\\d{2}-\\d{2,4}\\b",
+    "VMware advisory": "\\bVMSA-\\d{4}-\\d{4}\\b",
+    "Adobe bulletin": "\\bAPSB\\d{2}-\\d{2}\\b",
+    "Citrix article": "\\bCTX\\d{6}\\b",
+    "PyPI advisory": "\\bPYSEC-\\d{4}-\\d{1,5}\\b",
+    "OSV": "\\bOSV-\\d{4}-\\d{1,5}\\b",
+    "Malicious package": "\\bMAL-\\d{4}-\\d{1,5}\\b",
+    "RustSec": "\\bRUSTSEC-\\d{4}-\\d{4}\\b",
+    "Red Hat bulletin": "\\bRHS[AB]-\\d{4}[-:]\\d{3,5}\\b"
+  },
+  "_named_flaws_comment": "Press names for flaws, techniques and attacks, one object each (since 2026-11-25; the run refuses a plain string). kind: flaw, technique (works like a flaw class) or attack (a campaign, a worm, an exploit chain). ids: the CVE or advisory ids the name stands for, [] while not known; checked: {date, how} once they are checked, null only while ids is empty. Optional: variants (other spellings, keyed under the name), case: exact (an ordinary word or a place, matched only as written), until (a date after which the name carries nothing), vendor_product, named_by, first_named. A name matches as a whole word, the longest listed name first, and never when a sequel marker follows it: 'Citrix Bleed 2' is not Citrix Bleed. The seed of 2026-11-25: the 14 classics, then 126 names from the analyst's look-back of Nov 2025 to Nov 2026, each read against its source and approved by the analyst on 2026-11-25 (the test fixture fixtures/names/approval.json lists them). A flaw or technique name with ids is bound to the one story holding any of them and taught only there, and an item joined by it teaches only those ids (the rules for listed names, approved 2026-11-25); an attack name is never bound or taught, and an item it joins teaches nothing. named_by and first_named print on the card's Known as line, so keep them to plain credit.",
+  "named_flaws": [
+    {"name": "Log4Shell", "kind": "flaw", "ids": ["CVE-2021-44228"], "source": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-356a", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "Citrix Bleed", "kind": "flaw", "ids": ["CVE-2023-4966"], "variants": ["CitrixBleed"], "source": "https://www.cisa.gov/guidance-addressing-citrix-netscaler-adc-and-gateway-vulnerability-cve-2023-4966-citrix-bleed", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "regreSSHion", "kind": "flaw", "ids": ["CVE-2024-6387"], "source": "https://www.qualys.com/2024/07/01/cve-2024-6387/regresshion.txt", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "Spring4Shell", "kind": "flaw", "ids": ["CVE-2022-22965"], "source": "https://www.cisa.gov/ncas/current-activity/2022/04/01/spring-releases-security-updates-addressing-spring4shell-and", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "ProxyShell", "kind": "flaw", "ids": ["CVE-2021-34473", "CVE-2021-34523", "CVE-2021-31207"], "source": "https://www.zerodayinitiative.com/blog/2021/8/17/from-pwn2own-2021-a-new-attack-surface-on-microsoft-exchange-proxyshell", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "ProxyLogon", "kind": "flaw", "ids": ["CVE-2021-26855"], "source": "https://proxylogon.com/", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "PrintNightmare", "kind": "flaw", "ids": ["CVE-2021-34527"], "source": "https://cveawg.mitre.org/api/cve/CVE-2021-34527", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "Follina", "kind": "flaw", "ids": ["CVE-2022-30190"], "case": "exact", "source": "https://securelist.com/cve-2022-30190-follina-vulnerability-in-msdt-description-and-counteraction/106703/", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "Dirty Pipe", "kind": "flaw", "ids": ["CVE-2022-0847"], "source": "https://dirtypipe.cm4all.com/", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "Looney Tunables", "kind": "flaw", "ids": ["CVE-2023-4911"], "source": "https://www.qualys.com/2023/10/03/cve-2023-4911/looney-tunables-local-privilege-escalation-glibc-ld-so.txt", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "Terrapin", "kind": "flaw", "ids": ["CVE-2023-48795"], "case": "exact", "source": "https://cveawg.mitre.org/api/cve/CVE-2023-48795", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "LeftoverLocals", "kind": "flaw", "ids": ["CVE-2023-4969"], "source": "https://kb.cert.org/vuls/id/446598", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "Sinkclose", "kind": "flaw", "ids": ["CVE-2023-31315"], "source": "https://www.securityweek.com/amd-says-new-sinkclose-cpu-vulnerability-only-affects-seriously-breached-systems/", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "BatBadBut", "kind": "flaw", "ids": ["CVE-2024-3566", "CVE-2024-24576", "CVE-2024-1874", "CVE-2024-22423"], "source": "https://kb.cert.org/vuls/id/123335", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "GhostAction", "kind": "attack", "ids": [], "vendor_product": "GitHub Actions", "named_by": "GitGuardian", "first_named": "2025-09", "source": "https://www.darkreading.com/application-security/ghostaction-hacking-wave-fizzles-attackers-github", "checked": {"date": "2026-11-02", "how": "search results"}},
+    {"name": "GlassWorm", "kind": "attack", "ids": [], "vendor_product": "Open VSX, VS Code extensions", "named_by": "Koi", "first_named": "2025-10-17", "source": "https://thehackernews.com/2025/12/glassworm-returns-with-24-malicious.html", "checked": {"date": "2026-11-02", "how": "search results"}},
+    {"name": "Whisper Leak", "kind": "technique", "ids": [], "vendor_product": "LLM streaming APIs", "named_by": "Microsoft", "first_named": "2025-11-07", "source": "https://www.microsoft.com/en-us/security/blog/2025/11/07/whisper-leak-a-novel-side-channel-cyberattack-on-remote-language-models/", "checked": {"date": "2026-11-02", "how": "search results"}},
+    {"name": "BYOU", "kind": "technique", "ids": [], "variants": ["Bring Your Own Updates"], "vendor_product": "Fiery Driver Updater, Advanced Installer", "named_by": "Cyderes", "first_named": "2025-11-10", "source": "https://thehackernews.com/2025/11/weekly-recap-hyper-v-malware-malicious.html", "checked": {"date": "2026-11-02", "how": "search results"}},
+    {"name": "EchoGram", "kind": "technique", "ids": [], "vendor_product": "AI guardrail classifiers", "named_by": "HiddenLayer", "first_named": "2025-11-13", "source": "https://www.hiddenlayer.com/research/echogram-the-hidden-vulnerability-undermining-ai-guardrails", "checked": {"date": "2026-11-02", "how": "search results"}},
+    {"name": "ShadowRay 2.0", "kind": "attack", "ids": ["CVE-2023-48022"], "vendor_product": "Anyscale Ray", "named_by": "Oligo Security", "first_named": "2025-11-18", "source": "https://www.oligo.security/blog/shadowray-2-0-attackers-turn-ai-against-itself-in-global-campaign-that-hijacks-ai-into-self-propagating-botnet", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "Shai-Hulud 2.0", "kind": "attack", "ids": [], "variants": ["Sha1-Hulud", "Shai-Hulud V2"], "vendor_product": "npm, GitHub", "named_by": "vendors (Wiz, Aikido, Koi); attacker string", "first_named": "2025-11-24", "source": "https://www.wiz.io/blog/shai-hulud-2-0-ongoing-supply-chain-attack", "checked": {"date": "2026-11-02", "how": "search results"}},
+    {"name": "HashJack", "kind": "technique", "ids": [], "vendor_product": "AI browser assistants", "named_by": "Cato Networks", "first_named": "2025-11-25", "source": "https://www.catonetworks.com/blog/cato-ctrl-hashjack-first-known-indirect-prompt-injection/", "checked": {"date": "2026-11-02", "how": "search results"}},
+    {"name": "ConsentFix", "kind": "technique", "ids": [], "variants": ["AuthCodeFix"], "vendor_product": "Microsoft Entra, Azure CLI", "named_by": "Push Security", "first_named": "2025-12", "source": "https://www.bleepingcomputer.com/news/security/new-consentfix-attack-hijacks-microsoft-accounts-via-azure-cli/", "checked": {"date": "2026-11-02", "how": "search results"}},
+    {"name": "GhostPoster", "kind": "attack", "ids": [], "vendor_product": "browser extensions", "named_by": "Koi", "first_named": "2025-12", "source": "https://thehackernews.com/2026/01/weekly-recap-fortinet-exploits-redline.html", "checked": {"date": "2026-11-02", "how": "search results"}},
+    {"name": "PromptPwnd", "kind": "technique", "ids": [], "vendor_product": "AI agents in GitHub Actions", "named_by": "Aikido Security", "first_named": "2025-12-04", "source": "https://www.aikido.dev/blog/promptpwnd-github-actions-ai-agents", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "ShadyPanda", "kind": "attack", "ids": [], "vendor_product": "browser extensions", "named_by": "Koi", "first_named": "2025-12-01", "source": "https://www.theregister.com/2025/12/01/chrome_edge_malicious_browser_extensions/", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "React2Shell", "kind": "flaw", "ids": ["CVE-2025-55182"], "vendor_product": "React Server Components, Next.js", "first_named": "2025-12-03", "source": "https://rapid7.com/blog/post/etr-react2shell-cve-2025-55182-critical-unauthenticated-rce-affecting-react-server-components", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "IDEsaster", "kind": "flaw", "ids": [], "vendor_product": "AI IDEs (Cursor, Windsurf, Copilot and others)", "named_by": "Ari Marzouk", "first_named": "2025-12-06", "source": "https://thehackernews.com/2025/12/researchers-uncover-30-flaws-in-ai.html", "checked": {"date": "2026-11-02", "how": "search results"}},
+    {"name": "SOAPwn", "kind": "flaw", "ids": ["CVE-2025-34392"], "vendor_product": "Microsoft .NET Framework class (no Microsoft CVE); CVE-2025-34392 is Barracuda Service Center RMM", "named_by": "watchTowr Labs", "first_named": "2025-12-10", "source": "https://www.nopsec.com/resources/just-in-time/bulletin-soapwn-deep-dive-into-cve-2025-34392-impact-on-net-applications/", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "GeminiJack", "kind": "flaw", "ids": [], "vendor_product": "Google Gemini Enterprise", "named_by": "Noma Security", "first_named": "2025-12-11", "source": "https://noma.security/blog/geminijack-google-gemini-zero-click-vulnerability", "checked": {"date": "2026-11-02", "how": "search results"}},
+    {"name": "LangGrinch", "kind": "flaw", "ids": ["CVE-2025-68664"], "vendor_product": "LangChain Core", "named_by": "Cyata", "first_named": "2025-12-23", "source": "https://siliconangle.com/2025/12/25/critical-langgrinch-vulnerability-langchain-core-puts-ai-agent-secrets-risk/", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "MongoBleed", "kind": "flaw", "ids": ["CVE-2025-14847"], "vendor_product": "MongoDB Server", "named_by": "Joe Desimone (Elastic)", "first_named": "2025-12-26", "source": "https://www.bleepingcomputer.com/news/security/exploited-mongobleed-flaw-leaks-mongodb-secrets-87k-servers-exposed/", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "BodySnatcher", "kind": "flaw", "ids": ["CVE-2025-12420"], "vendor_product": "ServiceNow Now Assist", "named_by": "AppOmni", "first_named": "2026-01", "source": "https://thehackernews.com/2026/01/servicenow-patches-critical-ai-platform.html", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "ChainLeak", "kind": "flaw", "ids": ["CVE-2026-22218", "CVE-2026-22219"], "vendor_product": "Chainlit", "named_by": "Zafran Labs", "first_named": "2026-01", "source": "https://thehackernews.com/2026/01/chainlit-ai-framework-flaws-enable-data.html", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "CodeBreach", "kind": "flaw", "ids": [], "vendor_product": "AWS CodeBuild", "named_by": "Wiz Research", "first_named": "2026-01", "source": "https://www.wiz.io/blog/wiz-research-codebreach-vulnerability-aws-codebuild", "checked": {"date": "2026-11-02", "how": "search results"}},
+    {"name": "CrashFix", "kind": "attack", "ids": [], "vendor_product": "fake ad-blocker extension", "first_named": "2026-01", "source": "https://thehackernews.com/2026/01/weekly-recap-firewall-flaws-ai-built.html", "checked": {"date": "2026-11-02", "how": "search results"}},
+    {"name": "N8scape", "kind": "flaw", "ids": ["CVE-2025-68668"], "vendor_product": "n8n", "named_by": "Cyera Research Labs", "first_named": "2026-01", "source": "https://www.cyera.com/research/n8scape-pyodide-sandbox-escape-9-9-critical-post-auth-rce-in-n8n-cve-2025-68668", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "Operation Bizarre Bazaar", "kind": "attack", "ids": [], "variants": ["Bizarre Bazaar"], "vendor_product": "exposed AI endpoints", "named_by": "Pillar Security", "first_named": "2026-01-28", "source": "https://pillar.security/blog/operation-bizarre-bazaar-first-attributed-llmjacking-campaign-with-commercial-marketplace-monetization", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "PackageGate", "kind": "flaw", "ids": ["CVE-2025-69263", "CVE-2025-69264"], "vendor_product": "npm, pnpm, vlt, Bun", "named_by": "Koi", "first_named": "2026-01", "source": "https://www.pixee.ai/blog/npm-packagegate-two-tier-javascript-security", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "StackWarp", "kind": "technique", "ids": ["CVE-2025-29943"], "vendor_product": "AMD SEV-SNP", "named_by": "CISPA", "first_named": "2026-01-15", "source": "https://www.securityweek.com/new-stackwarp-attack-threatens-confidential-vms-on-amd-processors/", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "WhisperPair", "kind": "flaw", "ids": ["CVE-2025-36911"], "vendor_product": "Google Fast Pair", "named_by": "KU Leuven COSIC", "first_named": "2026-01", "source": "https://www.bleepingcomputer.com/news/security/critical-whisperpair-flaw-lets-hackers-track-eavesdrop-via-bluetooth-audio-devices/", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "Ni8mare", "kind": "flaw", "ids": ["CVE-2026-21858"], "vendor_product": "n8n", "named_by": "Cyera Research Labs", "first_named": "2026-01-07", "source": "https://www.cyera.com/research/ni8mare-unauthenticated-remote-code-execution-in-n8n-cve-2026-21858", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "ZombieAgent", "kind": "technique", "ids": [], "vendor_product": "OpenAI ChatGPT", "named_by": "Radware", "first_named": "2026-01-08", "source": "https://www.securityweek.com/zombieagent-attack-let-researchers-take-over-chatgpt/", "checked": {"date": "2026-11-02", "how": "search results"}},
+    {"name": "Prompt Poaching", "kind": "attack", "ids": [], "vendor_product": "Chrome extensions", "first_named": "2026-01-12", "source": "https://thehackernews.com/2026/01/weekly-recap-ai-automation-exploits.html", "checked": {"date": "2026-11-02", "how": "search results"}},
+    {"name": "Reprompt", "kind": "technique", "ids": [], "case": "exact", "vendor_product": "Microsoft Copilot Personal", "named_by": "Varonis Threat Labs", "first_named": "2026-01-14", "source": "https://thehackernews.com/2026/01/researchers-reveal-reprompt-attack.html", "checked": {"date": "2026-11-02", "how": "search results"}},
+    {"name": "ClawHavoc", "kind": "attack", "ids": [], "vendor_product": "OpenClaw ClawHub", "named_by": "Koi Security", "first_named": "2026-02-01", "source": "https://gbhackers.com/clawhavoc-infects-openclaws-clawhub/", "checked": {"date": "2026-11-02", "how": "search results"}},
+    {"name": "Clinejection", "kind": "attack", "ids": [], "vendor_product": "Cline CLI, GitHub workflow", "named_by": "Adnan Khan", "first_named": "2026-02-09", "source": "https://labs.cloudsecurityalliance.org/research/csa-research-note-clinejection-prompt-injection-cicd-cache-p/", "checked": {"date": "2026-11-02", "how": "search results"}},
+    {"name": "DockerDash", "kind": "flaw", "ids": [], "vendor_product": "Docker Ask Gordon", "named_by": "Noma Security", "first_named": "2026-02-09", "source": "https://thehackernews.com/2026/02/weekly-recap-ai-skill-malware-31tbps.html", "checked": {"date": "2026-11-02", "how": "search results"}},
+    {"name": "SANDWORM_MODE", "kind": "attack", "ids": [], "vendor_product": "npm", "named_by": "Socket", "first_named": "2026-02-20", "source": "https://thehackernews.com/2026/02/malicious-npm-packages-harvest-crypto.html", "checked": {"date": "2026-11-02", "how": "search results"}},
+    {"name": "hackerbot-claw", "kind": "attack", "ids": [], "vendor_product": "GitHub Actions", "named_by": "the attacker's GitHub account name, reported by StepSecurity", "first_named": "2026-03-01", "source": "https://www.stepsecurity.io/blog/hackerbot-claw-github-actions-exploitation", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "LnkMeMaybe", "kind": "flaw", "ids": ["CVE-2026-25185"], "vendor_product": "Microsoft Windows Shell Link", "named_by": "TrustedSec", "first_named": "2026-03-12", "source": "https://trustedsec.com/blog/lnkmemaybe-a-review-of-cve-2026-25185", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "PolyShell", "kind": "flaw", "ids": ["CVE-2026-48356"], "vendor_product": "Adobe Commerce and Magento", "named_by": "Sansec", "first_named": "2026-03-17", "source": "https://sansec.io/research/magento-polyshell", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "ShadowPrompt", "kind": "flaw", "ids": [], "vendor_product": "Claude for Chrome", "named_by": "Koi Security", "first_named": "2026-03-26", "source": "https://thehackernews.com/2026/03/claude-extension-flaw-enabled-zero.html", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "ClawJacked", "kind": "flaw", "ids": ["CVE-2026-32025"], "vendor_product": "OpenClaw gateway", "named_by": "Oasis Security", "first_named": "2026-02-26", "source": "https://www.orcarouter.ai/blog/2026-02-25-openclaw-clawjacked", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "Coruna", "kind": "attack", "ids": ["CVE-2021-30952", "CVE-2023-41974", "CVE-2023-43000"], "variants": ["CryptoWaters"], "case": "exact", "vendor_product": "Apple iOS exploit kit", "named_by": "Google Threat Intelligence Group", "first_named": "2026-03-03", "source": "https://cloud.google.com/blog/topics/threat-intelligence/coruna-powerful-ios-exploit-kit", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "PleaseFix", "kind": "technique", "ids": [], "variants": ["PerplexedBrowser"], "vendor_product": "Perplexity Comet, agentic browsers", "named_by": "Zenity Labs", "first_named": "2026-03-03", "source": "https://www.helpnetsecurity.com/2026/03/04/agentic-browser-vulnerability-perplexedbrowser/", "checked": {"date": "2026-11-02", "how": "search results"}},
+    {"name": "CrackArmor", "kind": "flaw", "ids": ["CVE-2026-23268"], "vendor_product": "Linux kernel AppArmor", "named_by": "Qualys TRU", "first_named": "2026-03-12", "source": "https://blog.qualys.com/vulnerabilities-threat-research/2026/03/12/crackarmor-critical-apparmor-flaws-enable-local-privilege-escalation-to-root", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "RegPwn", "kind": "flaw", "ids": ["CVE-2026-24291"], "vendor_product": "Microsoft Windows", "named_by": "MDSec", "first_named": "2026-03-13", "source": "https://dev.to/mark0_617b45cda9782a/rip-regpwn-57k0", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "Claudy Day", "kind": "flaw", "ids": [], "vendor_product": "Anthropic Claude.ai", "named_by": "Oasis Security", "first_named": "2026-03-18", "source": "https://www.oasis.security/blog/claude-ai-prompt-injection-data-exfiltration-vulnerability", "checked": {"date": "2026-11-02", "how": "search results"}},
+    {"name": "DarkSword", "kind": "attack", "ids": ["CVE-2025-31277", "CVE-2025-43510", "CVE-2025-43520", "CVE-2025-43529", "CVE-2026-20700", "CVE-2025-14174"], "vendor_product": "Apple iOS exploit kit", "named_by": "Google GTIG, Lookout", "first_named": "2026-03-18", "source": "https://cloud.google.com/blog/topics/threat-intelligence/darksword-ios-exploit-chain", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "CanisterWorm", "kind": "attack", "ids": [], "vendor_product": "npm, PyPI", "named_by": "Aikido", "first_named": "2026-03-20", "source": "https://thehackernews.com/2026/03/trivy-hack-spreads-infostealer-via.html", "checked": {"date": "2026-11-02", "how": "search results"}},
+    {"name": "CitrixBleed 3", "kind": "flaw", "ids": ["CVE-2026-3055"], "variants": ["Citrix Bleed 3"], "vendor_product": "Citrix NetScaler ADC and Gateway", "first_named": "2026-03-23", "source": "https://csoonline.com/article/4192741/new-citrixbleed-like-netscaler-flaw-sees-exploit-attempts-in-the-wild.html", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "TrueChaos", "kind": "attack", "ids": ["CVE-2026-3502"], "variants": ["Operation TrueChaos"], "vendor_product": "TrueConf", "named_by": "Check Point Research", "first_named": "2026-03-31", "source": "https://research.checkpoint.com/2026/operation-truechaos-0-day-exploitation-against-southeast-asian-government-targets/", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "MCPwn", "kind": "flaw", "ids": ["CVE-2026-33032"], "vendor_product": "nginx-ui", "named_by": "Pluto Security", "first_named": "2026-04-15", "source": "https://thehackernews.com/2026/04/critical-nginx-ui-vulnerability-cve.html", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "BlueHammer", "kind": "flaw", "ids": ["CVE-2026-33825"], "vendor_product": "Microsoft Defender", "named_by": "Nightmare Eclipse", "first_named": "2026-04-06", "source": "https://bleepingcomputer.com/news/security/cisa-windows-bluehammer-flaw-now-exploited-by-ransomware-gangs", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "Comment and Control", "kind": "technique", "ids": [], "vendor_product": "Claude Code Security Review, Gemini CLI Action, Copilot Agent", "named_by": "Aonan Guan", "first_named": "2026-04-15", "source": "https://venturebeat.com/security/ai-agent-runtime-security-system-card-audit-comment-and-control-2026", "checked": {"date": "2026-11-02", "how": "search results"}},
+    {"name": "RedSun", "kind": "flaw", "ids": ["CVE-2026-41091"], "case": "exact", "vendor_product": "Microsoft Defender", "named_by": "Nightmare Eclipse", "first_named": "2026-04-16", "source": "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-new-defender-zero-days-exploited-in-attacks/", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "UnDefend", "kind": "flaw", "ids": ["CVE-2026-45498"], "case": "exact", "vendor_product": "Microsoft Defender", "named_by": "Nightmare Eclipse", "first_named": "2026-04-16", "source": "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-new-defender-zero-days-exploited-in-attacks/", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "PhantomRPC", "kind": "technique", "ids": [], "vendor_product": "Microsoft Windows RPC", "named_by": "Kaspersky", "first_named": "2026-04-20", "source": "https://www.securityweek.com/no-patch-for-new-phantomrpc-privilege-escalation-technique-in-windows/amp/", "checked": {"date": "2026-11-02", "how": "search results"}},
+    {"name": "BRIDGE:BREAK", "kind": "flaw", "ids": ["CVE-2026-32955"], "vendor_product": "Lantronix and Silex serial-to-IP converters", "named_by": "Forescout Vedere Labs", "first_named": "2026-04-20", "source": "https://thehackernews.com/2026/04/22-bridgebreak-flaws-expose-20000.html", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "Pack2TheRoot", "kind": "flaw", "ids": ["CVE-2026-41651"], "vendor_product": "PackageKit", "named_by": "Deutsche Telekom Red Team", "first_named": "2026-04-22", "source": "https://www.bleepingcomputer.com/news/security/new-pack2theroot-flaw-gives-hackers-root-linux-access/", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "Shai-Hulud: The Third Coming", "kind": "attack", "ids": [], "vendor_product": "@bitwarden/cli on npm", "named_by": "string in the malware, first reported by OX Security", "first_named": "2026-04-22", "source": "https://thehackernews.com/2026/04/bitwarden-cli-compromised-in-ongoing.html", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "Copy Fail", "kind": "flaw", "ids": ["CVE-2026-31431"], "case": "exact", "vendor_product": "Linux kernel", "named_by": "Theori / Xint", "first_named": "2026-04-29", "source": "https://xint.io/blog/copy-fail-linux-distributions", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "ChromaToast", "kind": "flaw", "ids": ["CVE-2026-45829"], "vendor_product": "ChromaDB", "named_by": "HiddenLayer", "first_named": "2026-05", "source": "https://www.securityweek.com/unpatched-chromadb-vulnerability-can-lead-to-server-takeover/", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "CIFSwitch", "kind": "flaw", "ids": ["CVE-2026-46243"], "vendor_product": "Linux kernel CIFS", "named_by": "Asim Manizada", "first_named": "2026-05-28", "source": "https://security.truenas.com/scale/impact-statements/cifswitch/", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "DirtyDecrypt", "kind": "flaw", "ids": [], "variants": ["DirtyCBC"], "vendor_product": "Linux kernel", "named_by": "Zellic or Delphos Labs, with V12 (sources disagree)", "first_named": "2026-05-18", "source": "https://thehackernews.com/2026/05/dirtydecrypt-poc-released-for-linux.html", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "Bleeding Llama", "kind": "flaw", "ids": ["CVE-2026-7482"], "vendor_product": "Ollama", "named_by": "Cyera Research", "first_named": "2026-05-05", "source": "https://thehackernews.com/2026/05/ollama-out-of-bounds-read-vulnerability.html", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "Dirty Frag", "kind": "flaw", "ids": ["CVE-2026-43284", "CVE-2026-43500"], "variants": ["Copy Fail 2"], "vendor_product": "Linux kernel", "named_by": "Hyunwoo Kim", "first_named": "2026-05-07", "source": "https://www.microsoft.com/en-us/security/blog/2026/05/08/active-attack-dirty-frag-linux-vulnerability-expands-post-compromise-risk/", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "Mini Shai-Hulud", "kind": "attack", "ids": ["CVE-2026-45321"], "vendor_product": "@tanstack npm packages (the CVE); npm and PyPI (the campaign)", "named_by": "Shai-Hulud lineage", "first_named": "2026-05-11", "source": "https://thehackernews.com/2026/05/mini-shai-hulud-worm-compromises.html", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "Fragnesia", "kind": "flaw", "ids": ["CVE-2026-46300"], "vendor_product": "Linux kernel", "named_by": "William Bowling (Zellic)", "first_named": "2026-05-13", "source": "https://www.helpnetsecurity.com/2026/05/14/fragnesia-cve-2026-46300-linux-lpe-vulnerability/", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "GreenPlasma", "kind": "flaw", "ids": ["CVE-2026-45586"], "vendor_product": "Microsoft Windows CTF", "named_by": "Nightmare Eclipse", "first_named": "2026-05-15", "source": "https://www.bleepingcomputer.com/news/microsoft/microsoft-patches-yellowkey-greenplasma-miniplasma-zero-days/", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "YellowKey", "kind": "flaw", "ids": ["CVE-2026-45585"], "vendor_product": "Microsoft Windows BitLocker", "named_by": "Nightmare Eclipse", "first_named": "2026-05-14", "source": "https://cveawg.mitre.org/api/cve/CVE-2026-45585", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "PinTheft", "kind": "flaw", "ids": ["CVE-2026-43494"], "vendor_product": "Linux kernel", "named_by": "V12 security team (Aaron Esau)", "first_named": "2026-05-19", "source": "https://seclists.org/oss-sec/2026/q2/638", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "Bitskrieg", "kind": "flaw", "ids": ["CVE-2026-50507"], "vendor_product": "Microsoft Windows BitLocker", "named_by": "Nightmare Eclipse and Jonas Lykkegaard", "first_named": "2026-05-29", "source": "https://www.tenable.com/blog/microsofts-june-2026-patch-tuesday-addresses-198-cves-cve-2026-49160-cve-2026-50507", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "DirtyClone", "kind": "flaw", "ids": ["CVE-2026-43503"], "vendor_product": "Linux kernel", "named_by": "JFrog Security Research", "first_named": "2026-06-25", "source": "https://research.jfrog.com/post/dissecting-and-exploiting-linux-lpe-variant-dirtyclone-cve-2026-43503", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "FROST", "kind": "technique", "ids": [], "case": "exact", "vendor_product": "browsers (OPFS SSD timing)", "named_by": "Graz University of Technology researchers (Weissteiner and others)", "first_named": "2026-05-29", "source": "https://hannesweissteiner.com/pdfs/frost.pdf", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "IronWorm", "kind": "attack", "ids": [], "vendor_product": "npm", "named_by": "JFrog", "first_named": "2026-06-03", "source": "https://thehackernews.com/2026/06/ironworm-and-new-miasma-worm-variant.html", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "MiniPlasma", "kind": "flaw", "ids": ["CVE-2020-17103"], "vendor_product": "Microsoft Windows Cloud Files", "named_by": "Nightmare Eclipse", "first_named": "2026-06", "source": "https://thehackernews.com/2026/06/microsoft-patches-record-206-flaws.html", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "Click Or Trick", "kind": "flaw", "ids": ["CVE-2025-59199"], "case": "exact", "vendor_product": "Microsoft Windows 11", "named_by": "SafeBreach Labs", "first_named": "2026-05-28", "source": "https://www.safebreach.com/?p=159449", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "Miasma", "kind": "attack", "ids": ["RHSB-2026-006"], "case": "exact", "vendor_product": "@redhat-cloud-services npm", "named_by": "malware self-label (Aikido)", "first_named": "2026-06-01", "source": "https://access.redhat.com/security/vulnerabilities/RHSB-2026-006", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "HTTP/2 Bomb", "kind": "flaw", "ids": ["CVE-2026-49975"], "vendor_product": "NGINX, Apache, IIS, Envoy, Pingora", "named_by": "Calif", "first_named": "2026-06-02", "source": "https://www.bleepingcomputer.com/news/security/new-http-2-bomb-dos-attack-crashes-web-servers-in-under-a-minute/", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "Atomic Arch", "kind": "attack", "ids": [], "vendor_product": "Arch Linux AUR", "named_by": "Sonatype", "first_named": "2026-06-11", "source": "https://www.stepsecurity.io/blog/400-aur-packages-hijacked-atomic-arch-campaign", "checked": {"date": "2026-11-02", "how": "search results"}},
+    {"name": "pedit COW", "kind": "flaw", "ids": ["CVE-2026-46331"], "vendor_product": "Linux kernel", "first_named": "2026-06-26", "source": "https://thehackernews.com/2026/06/new-linux-pedit-cow-exploit-enables.html", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "PixelSmash", "kind": "flaw", "ids": ["CVE-2026-8461"], "vendor_product": "FFmpeg", "named_by": "JFrog", "first_named": "2026-06-18", "source": "https://jfrog.com/blog/pixelsmash-critical-ffmpeg-vulnerability-turns-media-files-into-weapons/", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "Squidbleed", "kind": "flaw", "ids": ["CVE-2026-47729"], "vendor_product": "Squid proxy", "named_by": "Calif.io", "first_named": "2026-06-18", "source": "https://blog.calif.io/p/squidbleed-cve-2026-47729", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "Bad Epoll", "kind": "flaw", "ids": ["CVE-2026-46242"], "vendor_product": "Linux kernel", "named_by": "Jaeyoung Chung", "first_named": "2026-06-25", "source": "https://compsec.snu.ac.kr/blog/badepoll", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "Rogue Agent", "kind": "flaw", "ids": [], "case": "exact", "vendor_product": "Google Dialogflow CX", "named_by": "Varonis Threat Labs", "first_named": "2026-07", "source": "https://securityboulevard.com/2026/07/google-fixes-dialogflow-cx-flaw-that-could-have-enabled-ai-chatbot-data-theft/", "checked": {"date": "2026-11-02", "how": "search results"}},
+    {"name": "Januscape", "kind": "flaw", "ids": ["CVE-2026-53359"], "vendor_product": "Linux KVM", "named_by": "Hyunwoo Kim", "first_named": "2026-07-06", "source": "https://thehackernews.com/2026/07/16-year-old-linux-kvm-flaw-lets-guest.html", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "Friendly Fire", "kind": "technique", "ids": [], "case": "exact", "vendor_product": "Claude Code auto-mode, Codex auto-review", "named_by": "AI Now Institute", "first_named": "2026-07-08", "source": "https://thehackernews.com/2026/07/friendly-fire-ai-agents-built-to-catch.html", "checked": {"date": "2026-11-02", "how": "search results"}},
+    {"name": "HalluSquatting", "kind": "technique", "ids": [], "vendor_product": "AI coding assistants", "named_by": "Tel Aviv University, Technion, Intuit", "first_named": "2026-07-08", "source": "https://thehackernews.com/2026/07/new-hallusquatting-attack-could-trick.html", "checked": {"date": "2026-11-02", "how": "search results"}},
+    {"name": "GhostLock", "kind": "flaw", "ids": ["CVE-2026-43499"], "vendor_product": "Linux kernel", "named_by": "Nebula Security", "first_named": "2026-07-08", "source": "https://thehackernews.com/2026/07/15-year-old-ghostlock-flaw-enables-root.html", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "Certighost", "kind": "flaw", "ids": ["CVE-2026-54121"], "vendor_product": "Microsoft AD CS", "first_named": "2026-07-14", "source": "https://thehackernews.com/2026/07/weekly-recap-rogue-ai-agents-check.html", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "LegacyHive", "kind": "flaw", "ids": ["CVE-2026-62832"], "vendor_product": "Microsoft Windows User Profile Service", "named_by": "Nightmare Eclipse", "first_named": "2026-07-14", "source": "https://www.bleepingcomputer.com/news/security/new-windows-legacyhive-zero-day-exploit-grants-hackers-admin-access/", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "HollowByte", "kind": "flaw", "ids": [], "vendor_product": "OpenSSL", "named_by": "Okta Red Team", "first_named": "2026-07-16", "source": "https://thehackernews.com/2026/07/openssl-hollowbyte-flaw-could-freeze.html", "checked": {"date": "2026-11-02", "how": "search results"}},
+    {"name": "wp2shell", "kind": "flaw", "ids": ["CVE-2026-63030", "CVE-2026-60137"], "vendor_product": "WordPress core", "named_by": "Searchlight Cyber / Assetnote", "first_named": "2026-07-17", "source": "https://thehackernews.com/2026/07/new-wp2shell-wordpress-core-flaw-lets.html", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "OVSwrap", "kind": "flaw", "ids": ["CVE-2026-64531"], "vendor_product": "Linux kernel Open vSwitch", "named_by": "Asim Manizada", "first_named": "2026-07-28", "source": "https://thehackernews.com/2026/08/new-ovswrap-linux-kernel-flaw-lets.html", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "CameraSwarm", "kind": "attack", "ids": [], "variants": ["Operation CameraSwarm"], "vendor_product": "Dahua IP cameras", "named_by": "Hunt.io", "first_named": "2026-08-18", "source": "https://hunt.io/blog/operation-cameraswarm-dahua-cameras-compromised", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "NatJack", "kind": "flaw", "ids": ["CVE-2026-56181", "CVE-2026-63913"], "vendor_product": "Windows NAT, Linux", "named_by": "Malcolm Stagg (SODIUM-24)", "first_named": "2026-08-06", "source": "https://thehackernews.com/2026/08/new-natjack-attacks-hijack-tcp-sessions.html", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "ShieldBreak", "kind": "flaw", "ids": ["CVE-2026-69414"], "vendor_product": "Microsoft Defender", "named_by": "Nightmare Eclipse", "first_named": "2026-08", "source": "https://cveawg.mitre.org/api/cve/CVE-2026-69414", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "Zapscape", "kind": "flaw", "ids": ["CVE-2026-64561"], "vendor_product": "Linux kernel KVM", "named_by": "Hyunwoo Kim", "first_named": "2026-08-06", "source": "https://thehackernews.com/2026/08/new-zapscape-kvm-flaw-could-let.html", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "ChainDrop", "kind": "attack", "ids": [], "vendor_product": "npm (keyv and 400+ packages)", "named_by": "Microsoft Threat Intelligence", "first_named": "2026-08-04", "source": "https://www.microsoft.com/en-us/security/blog/2026/08/04/chaindrop-supply-chain-compromise-anatomy-self-propagating-worm/", "checked": {"date": "2026-11-02", "how": "search results"}},
+    {"name": "Deadbugz", "kind": "attack", "ids": [], "vendor_product": "MCP servers via GitHub pull requests", "named_by": "Pillar Security", "first_named": "2026-08-10", "source": "https://www.pillar.security/blog/deadbugz-currently-active-mcp-supply-chain-campaign", "checked": {"date": "2026-11-02", "how": "search results"}},
+    {"name": "TONTOU", "kind": "technique", "ids": [], "variants": ["Interrupt Injection"], "vendor_product": "Intel and AMD CPUs", "named_by": "researchers", "first_named": "2026-08-10", "source": "https://thehackernews.com/2026/08/weekly-recap-ai-goes-rogue-metabase-0.html", "checked": {"date": "2026-11-02", "how": "search results"}},
+    {"name": "Zoomsday", "kind": "flaw", "ids": ["CVE-2026-53413"], "vendor_product": "Zoom client", "named_by": "A Security", "first_named": "2026-08-11", "source": "https://securityaffairs.com/197042/hacking/zoom-patches-zoomsday-zero-click-flaw-enabling-remote-code-execution.html", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "GhostSplice", "kind": "technique", "ids": [], "vendor_product": "MCP AI coding assistants", "named_by": "ASSET Group", "first_named": "2026-08-17", "source": "https://thehackernews.com/2026/08/weekly-recap-vmware-exploits-windows-0.html", "checked": {"date": "2026-11-02", "how": "search results"}},
+    {"name": "Branch Target Reuse", "kind": "technique", "ids": [], "variants": ["BTR"], "vendor_product": "Intel CPUs on Linux", "named_by": "VUSec", "first_named": "2026-09", "source": "https://thehackernews.com/2026/09/new-spectre-v2-btr-attack-leaks-linux.html", "checked": {"date": "2026-11-02", "how": "search results"}},
+    {"name": "Click2Shell", "kind": "flaw", "ids": [], "vendor_product": "WordPress core", "first_named": "2026-09", "source": "https://www.itsc.cuhk.edu.hk/all-it/information-security/information-security-alerts/wordpress-remote-code-execution-vulnerabilities-click2shell-cve-unknown-and-comment2shell-cve-2026-93485/", "checked": {"date": "2026-11-02", "how": "search results"}},
+    {"name": "CopyEscape", "kind": "flaw", "ids": ["CVE-2026-17106"], "vendor_product": "Docker Engine and CLI (docker cp)", "named_by": "Imperva", "first_named": "2026-08-10", "source": "https://www.imperva.com/blog/copyescape-taking-over-docker-hosts-with-docker-cp/", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "StyleSmuggler", "kind": "flaw", "ids": ["CVE-2026-75650"], "vendor_product": "Adobe Commerce and Magento", "named_by": "Sansec", "first_named": "2026-09-05", "source": "https://sansec.io/research/stylesmuggler-0day", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "MikroTrick", "kind": "flaw", "ids": ["CVE-2026-86060", "CVE-2026-67279"], "vendor_product": "MikroTik RouterOS", "named_by": "CERT Polska", "first_named": "2026-09", "source": "https://thehackernews.com/2026/09/mikrotrick-chain-let-attackers-take.html", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "PostGREShell", "kind": "flaw", "ids": ["CVE-2026-6471"], "vendor_product": "PostgreSQL", "named_by": "Cyera Research", "first_named": "2026-09-01", "source": "https://cyera.com/research/postgreshell-the-database-powering-much-of-the-internet-had-an-open-door-for-12-years", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "BlueMoon", "kind": "attack", "ids": ["CVE-2026-85046", "CVE-2026-87491", "CVE-2026-85880"], "case": "exact", "vendor_product": "Google Chrome, Microsoft Windows", "named_by": "Proofpoint", "first_named": "2026-09-09", "source": "https://www.proofpoint.com/us/blog/threat-insight/once-bluemoon-multiple-state-aligned-threat-actors-rapidly-adopt-novel-exploit", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "CaptiveCrunch", "kind": "attack", "ids": [], "vendor_product": "hotel Wi-Fi vendors", "first_named": "2026-09-14", "source": "https://thehackernews.com/2026/09/weekly-recap-rogue-ai-agents-wechat.html", "checked": {"date": "2026-11-02", "how": "search results"}},
+    {"name": "OEMpocalypse", "kind": "technique", "ids": [], "vendor_product": "Android OEM devices", "named_by": "Calif (Lukas Maar)", "first_named": "2026-08-31", "source": "https://calif.io/research/oempocalypse", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "ShieldCrash", "kind": "flaw", "ids": [], "vendor_product": "Microsoft Defender", "named_by": "Nightmare Eclipse", "first_named": "2026-09-09", "source": "https://www.bleepingcomputer.com/news/security/new-microsoft-defender-shieldcrash-zero-day-grants-system-access/", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "WeWorm", "kind": "flaw", "ids": [], "vendor_product": "Tencent WeChat", "first_named": "2026-09-14", "source": "https://thehackernews.com/2026/09/weekly-recap-rogue-ai-agents-wechat.html", "checked": {"date": "2026-11-02", "how": "search results"}},
+    {"name": "Comment2Shell", "kind": "flaw", "ids": ["CVE-2026-93485"], "vendor_product": "WordPress core", "first_named": "2026-09-21", "source": "https://thehackernews.com/2026/09/wordpress-comment2shell-flaw-can-turn.html", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "TrustSink", "kind": "technique", "ids": [], "vendor_product": "external MFA providers (Entra)", "named_by": "Varonis", "first_named": "2026-09-28", "source": "https://thehackernews.com/2026/09/weekly-recap-387m-crypto-hack-citrix.html", "checked": {"date": "2026-11-02", "how": "search results"}},
+    {"name": "Silent Train", "kind": "attack", "ids": ["CVE-2026-20127"], "case": "exact", "vendor_product": "Volt Typhoon covert access network (tied CVE in Cisco Catalyst SD-WAN Controller and Manager)", "named_by": "Lumen Black Lotus Labs", "first_named": "2026-10-28", "source": "https://www.lumen.com/blog/en-us/silent-train-volt-typhoon-operational-framework", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "Node2Shell", "kind": "flaw", "ids": ["CVE-2026-111497"], "variants": ["HTTP2Shell", "Broccoli2Shell"], "vendor_product": "Google Brotli", "named_by": "Imperva Red Team", "first_named": "2026-10-21", "source": "https://www.imperva.com/blog/node2shell-from-brotli-data-to-remote-code-execution/", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "P7 DarkSword", "kind": "attack", "ids": [], "vendor_product": "Apple iOS (variant of the DarkSword kit)", "named_by": "iVerify", "first_named": "2026-10-08", "source": "https://www.iverify.com/blog/darksword-variant-threat-research", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "Plex2Shell", "kind": "flaw", "ids": ["CVE-2026-96652", "CVE-2026-96654", "CVE-2026-96655", "CVE-2026-96656"], "vendor_product": "Plex Media Server", "first_named": "2026-10-16", "source": "https://www.bleepingcomputer.com/news/security/cisa-hackers-chain-plex-flaws-in-plex2shell-attacks-to-breach-servers/", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "BlockStrap", "kind": "flaw", "ids": ["CVE-2026-103849"], "vendor_product": "Adobe Commerce, Adobe Commerce B2B and Magento Open Source", "named_by": "Sansec", "first_named": "2026-10-15", "source": "https://sansec.io/research/blockstrap-magento-rce", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "PwnEscape", "kind": "flaw", "ids": ["CVE-2026-99999"], "vendor_product": "Linux kernel", "named_by": "Paulos Yibelo (PWNAI Research)", "first_named": "2026-10-15", "source": "https://pwn.ai/blog/pwnescape", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "testmetest", "kind": "attack", "ids": [], "vendor_product": "npm, GitHub", "named_by": "the operator's own package and repository suffix, label first published by SafeDep", "first_named": "2026-10-22", "source": "https://safedep.io/testmetest-npm-worm-miasma-variant/", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "Vghost", "kind": "flaw", "ids": ["CVE-2026-74580"], "vendor_product": "Linux kernel vhost", "named_by": "Fourie Zhang (TencentOS Security Team)", "first_named": "2026-10-14", "source": "https://www.openwall.com/lists/oss-security/2026/10/14/2", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "PHP2Shell", "kind": "flaw", "ids": ["CVE-2026-109618", "CVE-2026-109619"], "vendor_product": "PHP Core", "first_named": "2026-10-20", "source": "https://offsec.com/blog/php2shell-critical-vulnerabilities-in-php-core/", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "Gheist", "kind": "attack", "ids": [], "case": "exact", "vendor_product": "GitHub Actions, stolen GitHub tokens", "named_by": "Wiz Research", "first_named": "2026-10-25", "source": "https://www.wiz.io/blog/gheist-attempted-scaled-abuse-of-stolen-github-tokens-stumbles", "checked": {"date": "2026-11-02", "how": "search results"}},
+    {"name": "MALFEX", "kind": "attack", "ids": [], "vendor_product": "npm", "named_by": "CloudSEK and Checkmarx (from the operator's own branding)", "first_named": "2026-09-30", "source": "https://www.cloudsek.com/blog/malfex-malicious-npm-postinstall-supply-chain-campaign", "checked": {"date": "2026-11-25", "how": "page"}},
+    {"name": "RoguePlanet", "kind": "flaw", "ids": ["CVE-2026-50656"], "case": "exact", "vendor_product": "Microsoft Defender", "named_by": "Nightmare Eclipse", "first_named": "2026-06-10", "source": "https://www.malwarebytes.com/blog/news/2026/06/microsoft-working-on-a-fix-for-rogueplanet-a-flaw-that-grants-full-pc-control", "checked": {"date": "2026-11-25", "how": "page"}}
+  ],
+  "publishers": {
+    "_comment": "The link match's name table (2026-11-19), keyed by research and agency feed id. 'names' are full team names, matched in any case; 'acronyms' match only in capitals as whole words; 'umbrella' words (the parent company) only trigger reading an article's page, never a join. Short forms that collide with other things are left out: bare 'Talos', bare 'ISC'. CISA KEV is a listing, never a report, and has no entry.",
+    "google_ti": {"names": ["Google Threat Intelligence Group", "Google Threat Intelligence", "Mandiant"], "acronyms": ["GTIG"], "umbrella": ["Google"]},
+    "unit42": {"names": ["Unit 42", "Palo Alto Networks Unit 42"], "acronyms": [], "umbrella": ["Palo Alto Networks"]},
+    "talos": {"names": ["Cisco Talos", "Talos Intelligence Group"], "acronyms": [], "umbrella": ["Cisco"]},
+    "isc_sans": {"names": ["SANS Internet Storm Center", "Internet Storm Center", "SANS ISC"], "acronyms": [], "umbrella": ["SANS"]},
+    "cert_eu": {"names": ["CERT-EU"], "acronyms": [], "umbrella": []},
+    "watchtowr": {"names": ["watchTowr Labs", "watchTowr"], "acronyms": [], "umbrella": []},
+    "volexity": {"names": ["Volexity"], "acronyms": [], "umbrella": []},
+    "greynoise": {"names": ["GreyNoise"], "acronyms": [], "umbrella": []},
+    "rapid7": {"names": ["Rapid7"], "acronyms": [], "umbrella": []}
+  },
+  "_name_match_skip_words_comment": "Words that never count toward the two consecutive headline words the hidden name rule needs: small words and words for a kind of news. The report's own publisher's name words are skipped as well.",
+  "name_match_skip_words": ["a", "an", "the", "of", "and", "or", "to", "in", "on", "for", "with", "by", "from", "at", "as", "is", "are", "be", "how", "what", "why", "new", "report", "reports", "research", "update", "threat", "threats", "attack", "attacks", "vulnerability", "vulnerabilities", "flaw", "flaws", "security", "warns", "says", "said", "analysis", "blog", "part", "more", "your", "our", "its", "this", "that"],
+  "vendors": {
+    "_comment": "vendor -> product hints. A product hint that appears in the item refines the topic key, so two different Cisco flaws in one week do not collapse into one topic.",
+    "Cisco": [
+      "ISE",
+      "IOS XE",
+      "IOS XR",
+      "ASA",
+      "FTD",
+      "Firepower",
+      "Secure Client",
+      "AnyConnect",
+      "Unified CM",
+      "NX-OS",
+      "Catalyst",
+      "Meraki"
+    ],
+    "Fortinet": [
+      "FortiOS",
+      "FortiWeb",
+      "FortiGate",
+      "FortiManager",
+      "FortiNAC",
+      "FortiSIEM",
+      "FortiClient",
+      "FortiProxy"
+    ],
+    "Ivanti": [
+      "Connect Secure",
+      "Policy Secure",
+      "EPMM",
+      "Endpoint Manager",
+      "Sentry",
+      "Neurons"
+    ],
+    "Citrix": [
+      "NetScaler",
+      "ADC",
+      "Gateway",
+      "Virtual Apps",
+      "ShareFile",
+      "Hypervisor"
+    ],
+    "VMware": [
+      "vCenter",
+      "ESXi",
+      "Workspace ONE",
+      "Aria",
+      "Horizon",
+      "Tanzu",
+      "Fusion",
+      "Workstation"
+    ],
+    "Microsoft": [
+      "Windows",
+      "Exchange",
+      "SharePoint",
+      "Outlook",
+      "Office",
+      "Azure",
+      "Entra",
+      "Defender",
+      "SQL Server",
+      "Edge",
+      "Hyper-V",
+      "Active Directory"
+    ],
+    "Oracle": [
+      "WebLogic",
+      "E-Business Suite",
+      "Fusion Middleware",
+      "Java",
+      "MySQL",
+      "Database"
+    ],
+    "SAP": [
+      "NetWeaver",
+      "BusinessObjects",
+      "S/4HANA",
+      "SuccessFactors",
+      "Commerce"
+    ],
+    "Adobe": [
+      "Acrobat",
+      "Reader",
+      "Commerce",
+      "Magento",
+      "ColdFusion",
+      "Experience Manager"
+    ],
+    "Atlassian": [
+      "Confluence",
+      "Jira",
+      "Bitbucket",
+      "Bamboo"
+    ],
+    "Progress": [
+      "MOVEit",
+      "WhatsUp Gold",
+      "Telerik",
+      "LoadMaster"
+    ],
+    "SolarWinds": [
+      "Serv-U",
+      "Orion",
+      "Web Help Desk",
+      "ARM",
+      "Access Rights Manager"
+    ],
+    "Palo Alto": [
+      "PAN-OS",
+      "GlobalProtect",
+      "Expedition",
+      "Prisma",
+      "Cortex"
+    ],
+    "F5": [
+      "BIG-IP",
+      "BIG-IQ",
+      "NGINX"
+    ],
+    "Juniper": [
+      "Junos",
+      "SRX",
+      "EX"
+    ],
+    "Zyxel": [
+      "NAS",
+      "USG",
+      "ATP"
+    ],
+    "D-Link": [
+      "DIR",
+      "DNS"
+    ],
+    "TP-Link": [
+      "Archer",
+      "Omada"
+    ],
+    "QNAP": [
+      "QTS",
+      "QuTS"
+    ],
+    "Synology": [
+      "DSM",
+      "BeeStation",
+      "Router Manager"
+    ],
+    "Apache": [
+      "Struts",
+      "Tomcat",
+      "HTTP Server",
+      "ActiveMQ",
+      "OFBiz",
+      "Camel",
+      "Log4j",
+      "Superset",
+      "Airflow"
+    ],
+    "WordPress": [
+      "WooCommerce",
+      "Elementor",
+      "Yoast",
+      "Jetpack",
+      "WPBakery"
+    ],
+    "Google": [
+      "Chrome",
+      "Android",
+      "Pixel",
+      "Workspace",
+      "Cloud"
+    ],
+    "Apple": [
+      "iOS",
+      "macOS",
+      "Safari",
+      "WebKit",
+      "iPadOS",
+      "watchOS",
+      "visionOS"
+    ],
+    "Mozilla": [
+      "Firefox",
+      "Thunderbird"
+    ],
+    "Linux": [
+      "kernel",
+      "netfilter",
+      "ksmbd",
+      "eBPF"
+    ],
+    "GitLab": [
+      "CE",
+      "EE",
+      "Runner"
+    ],
+    "Jenkins": [],
+    "Zoom": [
+      "Workplace",
+      "Rooms"
+    ],
+    "Zimbra": [
+      "Collaboration",
+      "ZCS"
+    ],
+    "Sophos": [
+      "Firewall",
+      "XG",
+      "Central"
+    ],
+    "SonicWall": [
+      "SMA",
+      "SonicOS",
+      "NSA",
+      "GMS"
+    ],
+    "Check Point": [
+      "Quantum",
+      "Harmony",
+      "Security Gateway"
+    ],
+    "Trend Micro": [
+      "Apex One",
+      "Deep Security",
+      "OfficeScan"
+    ],
+    "Veeam": [
+      "Backup & Replication",
+      "ONE",
+      "Service Provider Console"
+    ],
+    "Broadcom": [
+      "Symantec",
+      "CA",
+      "Brocade"
+    ],
+    "Salesforce": [
+      "Tableau",
+      "MuleSoft",
+      "Heroku"
+    ],
+    "ServiceNow": [
+      "Now Platform",
+      "Utah",
+      "Vancouver"
+    ],
+    "Splunk": [
+      "Enterprise",
+      "Universal Forwarder"
+    ],
+    "Elastic": [
+      "Elasticsearch",
+      "Kibana"
+    ],
+    "Docker": [
+      "Engine",
+      "Desktop",
+      "Hub"
+    ],
+    "Kubernetes": [
+      "ingress-nginx",
+      "kubelet",
+      "API server"
+    ],
+    "OpenSSH": [
+      "sshd"
+    ],
+    "OpenSSL": [],
+    "Redis": [],
+    "PostgreSQL": [],
+    "MongoDB": [],
+    "Grafana": [],
+    "Nextcloud": [],
+    "Roundcube": [],
+    "PaperCut": [
+      "NG",
+      "MF"
+    ],
+    "Ghost": [
+      "CMS"
+    ],
+    "Langflow": [],
+    "Ollama": [],
+    "Anthropic": [
+      "Claude"
+    ],
+    "OpenAI": [
+      "ChatGPT"
+    ],
+    "Hugging Face": [
+      "Transformers"
+    ],
+    "BIND 9": [],
+    "Exim": [],
+    "Samba": [],
+    "HAProxy": [],
+    "MinIO": [],
+    "HashiCorp": [
+      "Vault",
+      "Consul",
+      "Nomad",
+      "Terraform",
+      "Boundary"
+    ],
+    "Rancher": [],
+    "OpenVPN": [],
+    "WireGuard": [],
+    "Zabbix": [],
+    "Cacti": [],
+    "pfSense": [],
+    "OPNsense": [],
+    "Netgear": [],
+    "Fortra": [
+      "GoAnywhere"
+    ],
+    "ConnectWise": [
+      "ScreenConnect"
+    ],
+    "AnyDesk": [],
+    "TeamViewer": [],
+    "Moodle": [],
+    "Drupal": [
+      "Commerce"
+    ],
+    "Joomla": [],
+    "Laravel": [],
+    "Django": [],
+    "Next.js": [],
+    "Ghostscript": [],
+    "ownCloud": [],
+    "Kibana": []
+  },
+  "strong_signals": [
+    "zero-day",
+    "zero day",
+    "0-day",
+    "actively exploited",
+    "exploited in the wild",
+    "under active exploitation",
+    "exploitation attempts",
+    "exploited",
+    "vulnerability",
+    "vulnerabilities",
+    "flaw",
+    "flaws",
+    "rce",
+    "remote code execution",
+    "privilege escalation",
+    "auth bypass",
+    "authentication bypass",
+    "unauthenticated",
+    "sandbox escape",
+    "use-after-free",
+    "buffer overflow",
+    "sql injection",
+    "path traversal",
+    "proof-of-concept",
+    "poc exploit",
+    "known exploited",
+    "exploit chain",
+    "web shell",
+    "backdoored"
+  ],
+  "_signals_comment": "An item reaches the heuristic tier only on a strong signal. The words dropped from this list, patches, patched, security update, advisory, bug, fixes, matched ordinary product news: 'Microsoft fixes broken Excel copy and paste' and 'September updates break File History' both became vulnerability topics on the first run.",
+  "coined_name_pattern": "\\b[A-Z][A-Za-z0-9]{2,}(?:4Shell|2Shell|Shell|Bleed|Nightmare|Ghost|Down)\\b",
+  "coined_name_exclusions": [
+    "PowerShell",
+    "WebShell",
+    "Web Shell",
+    "Reverse Shell",
+    "Bind Shell",
+    "Bourne Shell",
+    "Secure Shell",
+    "Shellshock",
+    "Ghostscript",
+    "Ghostwriter",
+    "Shutdown",
+    "Showdown",
+    "Countdown",
+    "Breakdown",
+    "Crackdown",
+    "Lockdown",
+    "Takedown",
+    "Slowdown",
+    "Meltdown"
+  ],
+  "_coined_comment": "Security press coins names before ids exist: Log4Shell, Spring4Shell, Citrix Bleed, and on the first run Click2Shell and Plugin4Shell. The pattern catches them automatically so keys.json does not have to be updated to see a flaw that was named yesterday. Exclusions carry the ordinary English words the pattern would otherwise swallow. A coined name takes a sequel marker straight after it (since 2026-11-25): 'CitrixBleed 3 under attack' keys 'CitrixBleed 3', not 'CitrixBleed'.",
+  "noise": {
+    "_comment": "Items matching these do not create named or vendor topics. They are not dropped: they are listed in their own digest section with the reason, so a wrong filter is visible rather than silent. Exact ids still count, because a CVE is a CVE whatever shape the article is, up to max_cves_per_item, except in a roundup: since 2026-11-02 a roundup keeps no ids either and goes to Left out, because the analyst wants recaps off the page and a recap naming seven CVEs opened seven one-item stories.",
+    "_module_comment": "Added 2026-11-02 (the analyst's pick): a Metasploit Wrap Up is a roll-up of new exploit modules. It keeps no ids, so it opens no story and joins none, and it shows as one row under Research and exploit development listing its CVE ids, not one row per CVE (the Oct 23 wrap-up named seven). The priority marker still reads its modules for each CVE. Checked before the roundup patterns, which catch other wrap-ups: a headline that starts with 'Wrap-up', ends with it or puts a colon after it, or a weekly, news, security or monthly wrap-up. The wrap-up and 'and 12 more stories' patterns were narrowed the same day after a code review: a roundup now keeps no ids, so a single-flaw headline caught by a loose pattern would lose its CVE, and a bare 'wrap up' or 'and 3 more' can sit in one.",
+    "title_patterns": {
+      "exploit module roll-up": [
+        "\\bmetasploit (?:weekly )?wrap[- ]?up\\b",
+        "\\bweekly metasploit wrap[- ]?up\\b"
+      ],
+      "roundup": [
+        "weekly recap",
+        "^wrap[- ]?up\\b",
+        "\\bwrap[- ]?up(?::|$)",
+        "\\b(?:weekly|week|news|security|cyber\\w*|monthly|month) wrap[- ]?up\\b",
+        "week in review",
+        "weekly update",
+        "in other news",
+        "\\broundup\\b",
+        "this week in",
+        "top stories",
+        "week in security",
+        "\\bthreatsday\\b",
+        "\\d+\\+? more new stories",
+        "(?:\\band|\\+) ?\\d+ more (?:new )?(?:stories|news|items|headlines)\\b"
+      ],
+      "guide or promotion": [
+        "expert guide",
+        "ultimate guide",
+        "buyer'?s guide",
+        "\\bguide to\\b",
+        "\\bwebinar\\b",
+        "\\be-?book\\b",
+        "white ?paper",
+        "cheat sheet",
+        "\\bchecklist\\b",
+        "best practices",
+        "^how to\\b",
+        "\\bconversations:",
+        "lessons (?:from|learned)",
+        "\\bwhy .{3,40} matters\\b",
+        "\\bexplained\\b",
+        "what .{3,40}\\bneed to know\\b",
+        "^how \\S+(?: \\S+){0,3} (?:supports|helps|enables|powers)\\b"
+      ],
+      "patch roll-up": [
+        "patch tuesday",
+        "critical patch update",
+        "security bulletin",
+        "monthly security update",
+        "\\bfixes \\d[\\d,]*\\b(?!\\.\\d)",
+        "\\bpatches \\d[\\d,]*\\b(?!\\.\\d)",
+        "\\b\\d+ (?:vulnerabilities|flaws|bugs) (?:patched|fixed|addressed)"
+      ],
+      "arrest, sentencing or takedown": [
+        "\\barrest(?:s|ed)?\\b",
+        "\\bsentenced\\b",
+        "\\bpleads? guilty\\b",
+        "\\bindicted\\b",
+        "\\bextradit",
+        "\\bbehind bars\\b",
+        "\\bin (?:us |u\\.s\\. )?prison\\b",
+        "\\bgets \\d+ (?:months|years)\\b",
+        "\\bseiz(?:e|es|ed)\\b(?! on\\b)",
+        "\\btakedown\\b",
+        "\\bsanctions\\b"
+      ],
+      "court ruling": [
+        "\\bacquitt(?:ed|al)\\b",
+        "\\bclear(?:s|ed)\\b[^.]{0,60}\\bcharges\\b"
+      ],
+      "funding or business": [
+        "\\brais(?:es|ed) \\$",
+        "\\bvalued at \\$",
+        "\\bvaluation\\b",
+        "\\bfunding round\\b",
+        "\\bacquires\\b",
+        "\\bipo filing\\b",
+        "\\b(?:exits?|emerges? from|comes? out of|out of) stealth\\b",
+        "\\bseed (?:round|funding)\\b",
+        "\\bseries [a-f] (?:round|funding)\\b",
+        "\\bout of preview\\b"
+      ]
+    },
+    "_court_comment": "Added 2026-11-18, from a Gemini read of the Nov 18 and week of Nov 15 pages. 'court ruling': BleepingComputer's 'Court clears brothers of $25 million Ethereum crypto heist charges' (Nov 17) sat under Reported exploitation on 'exploited' in its summary, and a Dark Web Informer post on the same acquittal reached the Social posts panel. 'out of preview' under funding or business: SecurityWeek's 'Microsoft Takes Perception Agentic Security Platform Out of Preview' (Nov 18) sat under New flaws on 'vulnerability shielding'. Over the items saved Nov 2 to 18 these match those two headlines and nothing else. A relay feed's post is read against the arrest, court and business labels too (digest.py relay_noise).",
+    "url_patterns": {
+      "sponsored": [
+        "/partner-content[-/]",
+        "/sponsored[-/]",
+        "cybersecuritydive[.]com/spons/"
+      ]
+    },
+    "author_patterns": {
+      "sponsored": [
+        "^sponsored by\\b",
+        "^noreply@blogger\\.com \\(unknown\\)$"
+      ]
+    },
+    "_author_comment": "Added 2026-11-01. BleepingComputer marks paid pieces only in the feed's author field ('Sponsored by TryHackMe', 'Sponsored by Cape'); the URL is an ordinary /news/security/ link. 'From Beginner to Bug Hunter' and 'SS7 and Diameter Attacks' reached the page on 'vulnerability' and 'flaws' in their text. The stealth and seed phrases were added the same day for SecurityWeek's 'Northstar Security Exits Stealth With $7M'. As with every noise pattern, a piece that names a CVE keeps its id and stays on the page. Cybersecurity Dive marks paid pieces in the URL, under /spons/ (added 2026-11-17, shadow review of Nov 10 to 16): its 'Creating a holistic threat management strategy for Frontier AI' sat under Reported exploitation on Nov 16. The Hacker News's own Blogger feed (read since 2026-11-17) gives every vendor pitch the author 'noreply@blogger.com (Unknown)' and every staff story a named author (added 2026-11-30: 8 of 8 unknown-author items from Nov 18 to 28 were pitches, 207 items had a named author). 'Quality Isn't The Main Worry About AI Pentesting' showed as a New flaws headline on Nov 18 and 'Everything Is a Web Application, Including Your Firewall' sat on the PHP2Shell card on Nov 19. The pattern is not tied to a feed: The Hacker News is the only Blogger feed read today, so check a new Blogger feed's unnamed authors before adding it. The pattern fits the RSS author field; if the feed moved to Atom, digest.py would read only author/name ('Unknown') and the pattern would stop matching without an error.",
+    "_scope_comment": "The arrest and funding patterns keep the digest to vulnerabilities and exploitation (decided 2026-10-28). They beat every signal below the exact-id tiers: 'Ransomware affiliate who exploited flaws gets 70 months' is court news, not coverage of a flaw.",
+    "excluded_categories": [],
+    "max_vendors_per_item": 3,
+    "max_cves_per_item": 8,
+    "_categories_comment": "Empty on purpose. Feed categories are topic tags, not content types, and they are absent from Dark Reading entirely (The Hacker News had none through FeedBurner; its own Blogger feed, read since 2026-11-17, carries topic tags such as 'Vulnerability' and 'Patch Management'). On 2026-09-21 the rule filtered a North Korean campaign story because BleepingComputer had tagged it CryptoCurrency. The strong-signal gate already keeps genuinely off-topic items out of the topics, so this rule only added false positives. Categories are still parsed and available if a better use appears.",
+    "rollup_rescue_signals": [
+      "zero[- ]day",
+      "\\b0-day\\b",
+      "actively exploited",
+      "exploited in the wild",
+      "\\bunauthenticated\\b",
+      "remote code execution",
+      "\\brce\\b",
+      "auth(?:entication)? bypass",
+      "sandbox escape",
+      "privilege escalation",
+      "\\bpre-auth\\b",
+      "\\bwormable\\b"
+    ],
+    "_rescue_comment": "Applies to the patch roll-up category only, never to roundups or guides, or a \"Weekly Recap: Cisco 0-Day\" headline would rescue itself. A roll-up headline that names a specific or exploited flaw is kept as coverage of that flaw, but only when it is about a handful of fixes: since 2026-11-11 (the analyst's call) a headline naming a scheduled batch (rollup_batch_patterns) or counting more than rollup_rescue_max_count flaws is never rescued, whatever else it names. 'Microsoft November 2026 Patch Tuesday fixes 1,235 flaws, Outlook zero-day' and 'November Patch Tuesday boasts over 1,000 bugs but only one zero-day so far' were rescued on 'zero-day', had no CVE id, and AI grouping made them a 'November, Patch Tuesday' card under Reported exploitation; the analyst wants roll-ups off the story cards. 'Apple Patches 2 Exploited Zero-Days' is still rescued: it is about two flaws, not a batch.",
+    "rollup_batch_patterns": [
+      "patch tuesday",
+      "critical patch update",
+      "security bulletin",
+      "monthly security update"
+    ],
+    "rollup_rescue_max_count": 9,
+    "rollup_count_patterns": [
+      "\\b(?:fixes|patches|addresses|plugs)\\s+(?:over\\s+|more than\\s+|nearly\\s+|almost\\s+|about\\s+)?(\\d[\\d,]*)\\b(?!\\.\\d)",
+      "(?<![-.\\d])\\b(\\d[\\d,]*)\\+?\\s+(?:\\w+[- ]?){0,2}(?:vulnerabilities|vulns|flaws|bugs|cves|security (?:holes|issues|defects)|zero[- ]days)\\b"
+    ],
+    "_count_comment": "Each pattern captures one count of fixed flaws in a headline. A count with a decimal point is a CVSS score, not a count ('Red Hat Patches 9.8-Rated Linux TCP RCE Flaw'), and a number after a hyphen is part of a CVE id."
+  },
+  "generic_products": [
+    "Database",
+    "Commerce",
+    "Gateway",
+    "Security Gateway",
+    "Workstation",
+    "Enterprise",
+    "Firewall",
+    "Central",
+    "Runner",
+    "Desktop",
+    "Engine",
+    "Hub",
+    "Reader",
+    "Fusion",
+    "Horizon",
+    "Sentry",
+    "Catalyst",
+    "Archer",
+    "Cortex",
+    "Prisma",
+    "Defender",
+    "Windows",
+    "Android",
+    "Cloud",
+    "Workspace",
+    "Office",
+    "Edge",
+    "Java",
+    "kernel",
+    "API server",
+    "Backup & Replication",
+    "Access Rights Manager"
+  ],
+  "_generic_products_comment": "Product hints that must not key a topic on their own, because they are ordinary words or are ambiguous across vendors. They still refine a topic when the vendor is also named, so \"Linux kernel\" and \"Microsoft Windows\" keep working.",
+  "_vendors_gap_comment": "BIND was missing on the first runs, so BIND coverage sat unlinked and looked like a filter problem. The Left out page now lists in-scope items not linked to a story at the top; that list is where the next names to add come from.",
+  "scope": {
+    "_comment": "The scope gate. An item with no key is in scope when it carries a strong signal or one of these, and left out otherwise, with a reason. These signals widen scope only: they never open a vendor topic, because supply chain headlines name the victim's vendor ('Microsoft links Storm-0940 to ConnectWise supply chain attack'). Whole words, plural allowed, matched in the headline and summary.",
+    "_supply_chain_signals_comment": "Words that report a supply chain attack on their own. They put an item in scope and its story in the Supply chain group of Reported exploitation. The trojanized and malicious-update phrases were added 2026-10-30 for a poisoned extension update. The Hacker News, BleepingComputer and Dark Reading covered the trojanized Claude Code extension on the Cursor marketplace without any word above, and three of the four pieces went to Left out. 'backdoor' alone was left off: that week it also let in the Hugging Face malware campaign hijacking GPUs for crypto mining. Until 2026-11-01 this list also held the places in supply_chain_places, each counting alone, so GitHub's 'npm Firewall to Block Malicious Packages' launch read as an attack.",
+    "supply_chain_signals": [
+      "supply chain attack",
+      "supply-chain attack",
+      "supply chain compromise",
+      "malicious package",
+      "typosquat",
+      "dependency confusion",
+      "magecart",
+      "web skimmer",
+      "trojanized",
+      "trojanised",
+      "malicious version",
+      "malicious update",
+      "malicious extension"
+    ],
+    "_supply_chain_places_comment": "Where supply chain attacks happen. A place counts, for scope and for the Supply chain group, only beside a word from supply_chain_attack_words in the same sentence, and only in an item whose headline names no flaw (supply_chain_flaw_words): 'Worm armed 42 GitHub repos' and 'Gheist Uses Stolen GitHub Tokens' count, a launch blocking suspicious npm packages and a GitHub Actions flaw that 'lets attackers steal tokens' do not. The flaw check reads the headline only (a social post's text, which has none), because a summary often names the CVE a compromised package got or the payload's 'remote code execution'. A place reading never moves a story holding a CVE or advisory id ('PHP2Shell exploit dropped on a GitHub repo, attackers stealing creds'); a phrase from supply_chain_signals does. Split from supply_chain_signals on 2026-11-01, when the analyst made Supply chain a group inside Reported exploitation.",
+    "supply_chain_places": [
+      "npm package",
+      "pypi package",
+      "github token",
+      "github repo",
+      "github actions",
+      "release pipeline",
+      "build pipeline",
+      "analytics script",
+      "extension marketplace"
+    ],
+    "supply_chain_attack_words": [
+      "worm",
+      "malware",
+      "payload",
+      "backdoor",
+      "backdoored",
+      "stolen",
+      "stole",
+      "steal",
+      "stealing",
+      "hijack",
+      "hijacked",
+      "hijacking",
+      "compromised",
+      "poisoned",
+      "tampered",
+      "weaponize",
+      "weaponized",
+      "drained",
+      "siphon",
+      "infected"
+    ],
+    "_supply_chain_flaw_words_comment": "Words that name a flaw, for the place rule's check: a headline with one of these is about a flaw, so 'GitHub Actions flaw lets attackers steal tokens' reads as a flaw, not a supply chain attack. Attack verbs are left out on purpose ('exploited', 'backdoored'), though they are strong signals: 'Hackers exploited npm package to steal tokens' is a supply chain attack. 'cve' catches an id.",
+    "supply_chain_flaw_words": [
+      "vulnerability",
+      "vulnerabilities",
+      "flaw",
+      "bug",
+      "cve",
+      "rce",
+      "remote code execution",
+      "privilege escalation",
+      "auth bypass",
+      "authentication bypass",
+      "sandbox escape",
+      "use-after-free",
+      "buffer overflow",
+      "sql injection",
+      "path traversal",
+      "zero-day",
+      "zero day",
+      "0-day"
+    ],
+    "_exploitation_signals_comment": "'hijack' was here until 2026-10-30. In one week it let in only items with no flaw: malware hijacking GPUs for crypto mining, AI-made phishing pages for account takeover, an AI agent that hijacks other models, and camera hijacks through weak passwords. The case it was added for, 'Hackers hijack Convertr analytics script', is a supply chain attack and is caught by 'analytics script' with 'hijack' (supply_chain_places and supply_chain_attack_words).",
+    "exploitation_signals": [
+      "exploitation",
+      "in-the-wild",
+      "in the wild"
+    ],
+    "_in_the_wild_needs_comment": "'in the wild' counts, for scope and for the Reported exploitation lane, only when the item's text also names an attack, an exploit or a flaw (added 2026-11-01). Talos's 'observed a new AI-integrated command-and-control (C2) framework in the wild called NIK C2' named a tool, not a flaw, and sat under Reported exploitation on Oct 30.",
+    "in_the_wild_needs": "\\b(?:attack|exploit|flaw|vulnerab|zero[- ]?day|0-day|cve-\\d|compromis|breach|bug)",
+    "_research_signals_comment": "Each of these puts an item in scope and supports the Research lane. The disclosure-policy phrases were added 2026-11-17 (the analyst's pick, after Google Project Zero's 30-day deadline sat under Reported exploitation on 'vulnerability discovery and exploitation' and Dark Reading's piece on it went to Left out as naming no flaw): a change to how researchers disclose flaws is research news. Over the 1,071 items saved Nov 2 to 17 they name only disclosure-policy news: the three outlets on Project Zero (Nov 16), Will Dormann's and Catalin Cimpanu's posts on it (Nov 14 and 15), and Cimpanu's Nov 17 post on Anthropic's shorter deadline. 'Coordinated disclosure' and 'responsible disclosure' are left out on purpose: vendor advisories use them about single flaws.",
+    "research_signals": [
+      "pwn2own",
+      "vm escape",
+      "critical bug",
+      "severe bug",
+      "security bug",
+      "disclosure deadline",
+      "disclosure policy",
+      "disclosure policies",
+      "disclosure window",
+      "disclosure timeline"
+    ],
+    "_researcher_signals_comment": "Read only for posts from feeds.json feeds marked 'researcher' (added 2026-11-12): such a post is in scope when it names one of these or links a GitHub repository. A researcher's SignDrop post, 'Basically InstallerFileTakeOver but superior' and a GitHub link, named no flaw or exploit word and would have been left out.",
+    "researcher_signals": [
+      "poc",
+      "proof of concept",
+      "exploit",
+      "lpe",
+      "eop",
+      "privilege escalation",
+      "bypass"
+    ],
+    "left_out_labels": {
+      "_comment": "Labels for items with no signal at all, first match wins. They only describe why an item is off the page; nothing here keeps or drops anything.",
+      "attack or breach, no flaw named": [
+        "ransomware",
+        "\\bbreach",
+        "cyberattack",
+        "cyber-attack",
+        "\\bhacked\\b",
+        "data leak",
+        "\\battack on\\b"
+      ],
+      "phishing or malware, no flaw named": [
+        "phishing",
+        "malware",
+        "stealer",
+        "spyware",
+        "botnet",
+        "clickfix",
+        "\\bscams?\\b",
+        "bootkit"
+      ],
+      "policy, law or industry": [
+        "\\blaw\\b",
+        "\\bcourt\\b",
+        "\\bsues\\b",
+        "\\bregulat",
+        "strategic plan",
+        "insur",
+        "\\bprogram\\b",
+        "\\bciso",
+        "\\bipo\\b"
+      ]
+    },
+    "left_out_default": "no flaw or exploitation named"
+  },
+  "lanes": {
+    "_comment": "Lane rules for the issue page. A story goes in the first lane, in this order, that any of its items supports: supply chain, shown as the Supply chain group inside Reported exploitation (scope.supply_chain_signals, or a scope.supply_chain_places word beside a scope.supply_chain_attack_words word in an item naming no flaw; before 2026-11-01 a lane of its own after probing, so 'hackers exploit' or 'scanning' in a supply chain attack's headline moved it out), exploited, shown as Reported exploitation (scope.exploitation_signals or 'exploited' below, in an outlet, vendor, agency or social post item, today or saved from an earlier day; a sensor network's item, feeds.json 'telemetry', supports probing instead unless it names victims, see telemetry_victim_words; a CISA KEV entry supports no lane since 2026-11-01 and shows as a chip, because CISA counts honeypot hits as exploitation), probing, research (scope.research_signals or 'research' below), and new flaws for the rest. Loosely matched items count only in a story where every item is loose. Whole words, plural allowed, headline and summary. Negations and conditionals are blanked first, so 'no evidence it has been exploited (in the wild)' and 'if successfully exploited, could result in' read as nothing, while Apple's 'may have been exploited' and 'could have been exploited' still count; probing phrases are blanked before the exploited check, so 'exploitation attempts' reads as probing. 'in the wild' counts only beside an attack, exploit or flaw word (scope.in_the_wild_needs), and an item naming a benchmark (research_context) supports Research instead of Reported exploitation.",
+    "exploited": [
+      "exploited",
+      "attackers exploit",
+      "hackers exploit",
+      "threat actors exploit",
+      "actively exploit",
+      "exploiting",
+      "under attack",
+      "under active attack",
+      "zero-day attack",
+      "zero-day attacks",
+      "team exploit",
+      "group exploit",
+      "gang exploit",
+      "crew exploit",
+      "apt exploit"
+    ],
+    "_exploited_comment": "The named-actor phrases were added 2026-11-17 (shadow review of Nov 10 to 16, fix 3): The Hacker News's 'BO Team Exploits Log4Shell in VMware vCenter' (Nov 16) matched no lane word, so Log4Shell sat in New flaws with 'no attacks reported yet'. A bare 'exploits' would read every 'PoC exploits released' as an attack, so only a group word before the verb counts. Checked over the 1,071 items saved Nov 2 to 17: these match that headline and nothing else.",
+    "probing": [
+      "exploitation attempts",
+      "exploitation attempt",
+      "exploit attempts",
+      "exploit attempt",
+      "attack attempts",
+      "scanning",
+      "scans for",
+      "probing",
+      "probes for",
+      "hackers probe",
+      "attackers probe",
+      "threat actors probe",
+      "attempting to exploit",
+      "attempted to exploit",
+      "attempts to exploit",
+      "trying to exploit",
+      "tried to exploit",
+      "honeypot",
+      "honeynet",
+      "sensor network",
+      "our sensors"
+    ],
+    "_probing_comment": "Attempt, honeypot and sensor wording added 2026-11-09 (shadow review, section 4): The Hacker News's 'Hackers Target OpenSSH SSHole Flaw Within Hours of Disclosure, Gain Root on Honeypot', whose summary says 'Threat actors are attempting to exploit', matched no lane word and put SSHole in New flaws on Nov 7. A honeypot hit is attackers trying, not a victim (the analyst's KEV and telemetry rulings of 2026-11-01), so it reads as probing; an item that also reports attacks in other words still reads as Reported exploitation, since that lane comes first. 'target' was left out: it is too common in flaw descriptions. On 2026-11-17 (shadow review of Nov 10 to 16) the actor-verb 'probe' phrases were added for SecurityWeek's 'Hackers Probe Newly Disclosed Flaws in Copeland Refrigeration Controllers' (Nov 16, New flaws); a bare 'probe' would read every investigation as probing. 'reconnaissance' was dropped: over the 1,071 items saved Nov 2 to 17 it matched two, both wrong, Talos's piece on AI penetration testing platforms and a malicious extension's host reconnaissance.",
+    "research": [
+      "proof of concept",
+      "proof-of-concept",
+      "researcher reveals",
+      "researchers reveal",
+      "ai finds",
+      "exploit development",
+      "exploit chain",
+      "metasploit",
+      "exploit module"
+    ],
+    "_research_context_comment": "An item naming one of these reads its exploit words as what was measured, not as an attack: the exploited support moves to Research (added 2026-11-01). The Hacker News's 'Gemini 4 Carbon Leads Benchmarks for Finding, Exploiting, and Patching Vulnerabilities' sat under Reported exploitation on Oct 30. 'metasploit module' added 2026-11-02 (the analyst: Metasploit module content is exploit development): a module write-up says 'This module exploits' or 'exploitation' about what the module does, as in Rapid7's BeyondTrust analysis ('A Metasploit module now implements the chain'). Not the bare word: an attack report can name Metasploit as the attackers' tool, and that must stay a report of attacks. The price: an item reporting attacks that also names a Metasploit module reads as Research unless another item in its story reports the attacks. The bare word stays in 'research' above, which only adds Research support and never outranks a report of attacks.",
+    "research_context": [
+      "benchmark",
+      "metasploit module"
+    ],
+    "_telemetry_victim_words_comment": "A sensor network's item (feeds.json 'telemetry') reporting exploitation reads as attackers probing, since its sightings come mostly from honeypots (the analyst, 2026-11-01). An item that also names victims or compromised systems is a report of attacks and keeps the first lane: Shadowserver's 'Zimbra compromises ... 274 instances seen compromised' and 'VMware vCenter ... Exploitation Victim' reports, GreyNoise's 'Attacker Steals Over 18,000 Government Records'. Found while testing on the live feeds; confirmed by the analyst 2026-11-01.",
+    "telemetry_victim_words": [
+      "compromised",
+      "compromises",
+      "victim",
+      "breached",
+      "backdoored",
+      "steals",
+      "stolen"
+    ],
+    "correction": [
+      "correction",
+      "retracted",
+      "retracting",
+      "retracts",
+      "walks back"
+    ],
+    "_negation_patterns_comment": "Each pattern also takes an 'in the wild' right after the exploit word (added 2026-11-01): before that, 'has not been exploited in the wild' and 'no evidence of exploitation in the wild' blanked up to the exploit word and left 'in the wild' to count as a report of attacks. The last pattern blanks a question, one sentence ending in '?' (added 2026-11-01, when social posts began to count toward a lane): 'Anyone seeing exploitation of CVE-2026-1234?' reports nothing, and neither does a headline asking 'Is X being exploited?'. It stops at the line between headline and summary. The first two patterns (added 2026-11-11) read an absence of evidence ('no evidence', 'no indication', 'no signs', 'no reports', 'not aware of') up to 12 words ahead, to the last exploit word in reach: Rapid7's Able2Shell post (Nov 10) said N-able 'had no evidence that any customer environment had been successfully exploited', 8 words from 'no' to 'exploited', past the plain negation's 6, and the story sat under Reported exploitation with the second read's doubt on it. They run before the plain negation so 'no evidence of attacks exploiting the flaw' is blanked to the end, not stopped at 'attacks'. Also from 2026-11-11, no negation reaches past 'but', 'however', 'although', 'though' or 'while', so 'no evidence of data theft, but attackers exploited it' still reports attacks. The pattern before the question (added 2026-11-23) blanks advisory boilerplate on what an attack would do: 'exploitation' or 'successful(ly) exploit...' with a modal up to 5 words later and a consequence verb after it, as in SecurityWeek's 'Successful exploitation could lead to unexpected behavior' (Citrix, Nov 13) and The Hacker News's 'Successful exploitation of the flaw could permit unauthenticated users to delete' (CryptoPayment Gateway, Nov 3), which sat under Reported exploitation; with it, Cybersecurity Dive's 'exploitation would not be easy' (Java, Nov 19). The verb is required so 'exploitation may have started', 'could spread' or 'may be linked to' an actor still report attacks; the words between stop at a comma, at a relative clause ('exploitation of X flaw that could allow', the usual headline for a flaw under attack), at 'in the wild', 'attempts' and 'pipelines', at 'attacks', 'against' and 'targeting', and at words that report a real find ('has', 'was', 'began', 'observed', 'ongoing'); a fact word before the noun ('active', 'ongoing', 'mass', 'zero-day', 'widespread', 'confirmed', 'in-the-wild') keeps it a report; 'could be used to' is not a consequence verb here (security review: 'exploitation of the zero-day could be used to deploy webshells, Volexity found'); the verb must be the base form, so 'exploitation around May allowed attackers' is a report; 'not have' is left alone ('would not have succeeded without stolen credentials'); and 'may' after 'in', 'since', 'of' and other date words is the month ('exploitation of the flaw in May let attackers'). The known price (code review, 2026-11-23): an incident write-up's habitual 'once inside, exploitation would allow the gang to deploy ransomware' or an actor phrase 'exploitation by Chinese hackers can give them access' reads as boilerplate, because Cisco's and Microsoft's own boilerplate says 'exploitation by an unauthenticated attacker could'; another item in the story usually carries the attack. Microsoft's 'conditions for exploitation' post (Nov 6) has no modal and still reads as a report of attacks. The question pattern starts only at the start of a sentence (2026-11-23): the same matches, but it no longer retries from every character, which took 1.7 seconds on a 40,000-character headline and grew with the square of the length.",
+    "negation_patterns": [
+      "\\b(?:no|without)\\b(?:[^\\w.!?]+\\w+){0,2}?[^\\w.!?]+(?:evidence|indications?|signs?|reports?|confirmation)\\b(?:[^\\w.!?]+(?!(?:but|however|although|though|while)\\b)\\w+){0,12}[^\\w.!?]+(?:exploit\\w*|in[ -]the[ -]wild|attacks?|attacked)\\b(?:[^\\w.!?]+in[ -]the[ -]wild\\b)?",
+      "(?:\\bnot\\s+|n't\\s+|\\bun)aware\\b(?:[^\\w.!?]+(?!(?:but|however|although|though|while)\\b)\\w+){0,12}[^\\w.!?]+(?:exploit\\w*|in[ -]the[ -]wild|attacks?|attacked)\\b(?:[^\\w.!?]+in[ -]the[ -]wild\\b)?",
+      "\\b(?:no|not|never|without)\\b(?:[^\\w.!?]+(?!(?:but|however|although|though|while)\\b)\\w+){0,6}?[^\\w.!?]+(?:exploit\\w*|in[ -]the[ -]wild|attacks?|attacked)\\b(?:[^\\w.!?]+in[ -]the[ -]wild\\b)?",
+      "\\b\\w+n't\\b(?:[^\\w.!?]+(?!(?:but|however|although|though|while)\\b)\\w+){0,6}?[^\\w.!?]+(?:exploit\\w*|in[ -]the[ -]wild|attacks?|attacked)\\b(?:[^\\w.!?]+in[ -]the[ -]wild\\b)?",
+      "\\bif\\b(?:[^\\w.!?]+\\w+){0,2}?[^\\w.!?]+exploit\\w*(?:[^\\w.!?]+in[ -]the[ -]wild\\b)?",
+      "\\b(?:could|can|would|might|may)\\s+be\\s+exploit\\w*(?:[^\\w.!?]+in[ -]the[ -]wild\\b)?",
+      "\\b(?:could|can|would|might)\\b(?![^\\w.!?]+have\\b)(?:[^\\w.!?]+\\w+){0,4}?[^\\w.!?]+exploit\\w*(?:[^\\w.!?]+in[ -]the[ -]wild\\b)?",
+      "\\b(?:successful(?:ly)?[^\\S\\n]+exploit\\w*|(?<!active )(?<!ongoing )(?<!mass )(?<!widespread )(?<!zero-day )(?<!continued )(?<!confirmed )(?<!observed )(?<!reported )(?<!continuing )(?<!wild )(?<!in-the-wild )exploitation)\\b(?:[^\\w.!?\\n,;:]+(?!(?:and|but|however|although|though|while|which|who|that|after|as|has|have|had|was|were|began|begun|started|since|continues|continued|observed|detected|seen|confirmed|reported|ongoing|underway|wild|attempts?|pipelines?|attacks?|against|targeting)\\b)\\w+){0,5}?[^\\w.!?\\n,;:]+(?:could|would|might|can|(?<!\\bin )(?<!\\bsince )(?<!\\buntil )(?<!\\bduring )(?<!\\bearly )(?<!\\blate )(?<!\\bmid-)(?<!\\bmid )(?<!\\bfrom )(?<!\\blast )(?<!\\bthis )(?<!\\bnext )(?<!\\bthrough )(?<!\\bby )(?<!\\bof )may)[^\\S\\n]+(?:(?:also|potentially|then|further|ultimately|only|still)[^\\S\\n]+)?(?:allow|lead|let|enable|result|give|grant|permit|cause|expose|trigger|disclose|crash|compromise|impact|affect|provide|yield|gain|obtain|execute|run|read|write|bypass|escalate|elevate|take|access|steal|delete|modify|install|view|change|create|corrupt|leak|not(?![^\\S\\n]+have\\b)|be[^\\S\\n]+(?:difficult|hard|easy|tricky|challenging|complex|trivial))\\b",
+      "(?:^|(?<=[.!?\\n]))[^.!?\\n]*\\?(?=\\s|$)"
+    ],
+    "_abstract_patterns_comment": "'exploitation' naming the activity in general rather than an attack on a flaw (added 2026-11-19). Blanked after negation_patterns, before the lane words are read, and the earliest match supports Research and exploit development, quoted on the card. The Nov 17 GTIG AI Threat Tracker ('automated vulnerability exploitation pipelines', 'Automated Vulnerability Research and Exploitation', 'scale exploitation pipelines against internet-facing servers') and BleepingComputer's article on it ('automate vulnerability discovery and exploitation') sat under Reported exploitation on these words alone, though neither named a flaw or a target. First, 'vulnerability discovery (or research) and exploitation'; second, 'exploitation pipelines'. Each counts only where its clause ends right after it: a comma, period, semicolon, colon, closing parenthesis, the end of the headline or the end of the text. The one continuation allowed is GTIG's own 'exploitation pipelines against internet-facing servers'. Anything else after the phrase keeps it a report of attacks, so 'exploitation pipelines targeting Ivanti EPMM', 'that hit 400 SonicWall VPNs', 'by Chinese hackers' and 'exploitation attempts' (a probing phrase) all stay as they were. The patterns are kept this narrow on purpose (the code and security reviews of 2026-11-19, two rounds): wider forms ('reconnaissance and exploitation', 'from discovery to exploitation', 'exploitation frameworks against Fortinet devices', 'hints at exploitation', 'better at exploitation, breaching 30 Cisco devices') describe real attacks, and a skill pattern ('beats GPT-5.6 Cyber at exploitation', SecurityWeek, Nov 6) was dropped because its wording fits attack reports as often as capability claims. The price, pinned in the tests: a comma counts as a clause end, so 'Automated exploitation pipelines, hitting 400 Ivanti gateways' reads as abstract unless another word in the item reports the attack; none of the saved items of Nov 2 to 19 is written that way. A headline ending in the phrase also counts as a clause end. The whitespace in each pattern never crosses the line between headline and summary. No CVE anchor is required for a report of attacks: that would drop no-CVE attacks such as the Optimizely supply chain incident. Over the 1,284 saved items of Nov 2 to 19 these move three, the two trend pieces and Project Zero's policy piece, and no real report. Not covered: a skill claim ('beats GPT-5.6 Cyber at exploitation'), a statistic ('exploitation now starts before a patch exists', 'Real-world exploitation concentrates in a small subset of vulnerabilities'). A conditional with the modal after the word ('Successful exploitation could lead to') is blanked by a negation pattern since 2026-11-23, see _negation_patterns_comment.",
+    "abstract_patterns": [
+      "\\bvulnerability[^\\S\\n]+(?:discovery|research)[^\\S\\n]+(?:and|&)[^\\S\\n]+exploitation\\b(?=[^\\S\\n]*(?:[.,;:)!?\\n]|$))",
+      "\\bexploitation[^\\S\\n]+pipelines?\\b(?=[^\\S\\n]*(?:[.,;:)!?\\n]|$)|[^\\S\\n]+against[^\\S\\n]+internet-facing[^\\S\\n]+servers\\b)"
+    ],
+    "_supply_negation_patterns_comment": "Blanked before the supply chain words only, after negation_patterns (added 2026-11-01). First, a modal with a consequence verb, a flaw that 'could enable supply chain attacks' or 'could be used in' them; a modal alone is not enough, since 'a worm that can publish malicious versions of itself' is a real one, and 'may' is left out because the month reads the same ('In May, a supply chain attack'). Second, a consequence with no modal: a flaw that 'exposes developers to supply chain attacks' or 'lets attackers launch' them. Third, defense verbs before an attack phrase or a place: GitHub's 'npm Firewall to Block Malicious Packages Before Installation' launch (The Hacker News, Oct 29) sat in the Supply chain lane, as it then was, and made the priority marker read an attack; nouns are left out ('Defense contractors hit by supply chain attack'). Fourth, checking or scanning a place, as in 'How to check if your npm packages are compromised'. Words that report a real find, such as detects, flags or catches, are left out on purpose: a vendor that 'flags 60 malicious packages' is reporting packages attackers published. A vendor that 'blocks 500 malicious packages a day' reads as defense and goes to Left out, a price of catching the firewall launch. A code review found the first version's gaps the same day.",
+    "supply_negation_patterns": [
+      "\\b(?:could|can|would|might)\\b(?:[^\\w.!?]+\\w+){0,2}?[^\\w.!?]+(?:enable|allow|lead|result|open|expose|facilitate|be[ -]used|be[ -]abused|launch|mount|stage|carry|conduct)\\w*\\b(?:[^\\w.!?]+\\w+){0,4}?[^\\w.!?]+(?:supply[ -]chain[ -](?:attack|compromise)s?|malicious[ -](?:package|version|update|extension)s?|typosquat\\w*|dependency[ -]confusion)\\b",
+      "\\b(?:exposes|expose|exposing|lets|allows|allowing|enables|enabling|opens[ -]the[ -]door[ -]to|paves[ -]the[ -]way[ -]for|risk[ -]of|risks)\\b(?:[^\\w.!?]+\\w+){0,4}?[^\\w.!?]+(?:supply[ -]chain[ -](?:attack|compromise)s?|malicious[ -](?:package|version|update|extension)s?|typosquat\\w*|dependency[ -]confusion)\\b",
+      "\\b(?:block|blocks|blocking|prevent|prevents|preventing|protect|protects|protecting|defend|defends|defending|mitigate|mitigates|mitigating|harden|hardens|hardening|guard|guards|guarding)\\b(?:[^\\w.!?]+\\w+){0,4}?[^\\w.!?]+(?:supply[ -]chain[ -](?:attack|compromise)s?|malicious[ -](?:package|version|update|extension)s?|typosquat\\w*|dependency[ -]confusion|github[ -](?:actions|repos?|repositor(?:y|ies)|tokens?)|(?:npm|pypi)[ -]packages?|(?:release|build)[ -]pipelines?|analytics[ -]scripts?|extension[ -]marketplaces?)\\b",
+      "\\b(?:scan|scans|scanning|check|checks|checking|audit|audits|auditing|inspect|inspects|inspecting|secure|secures|securing)\\b(?:[^\\w.!?]+\\w+){0,3}?[^\\w.!?]+(?:github[ -](?:actions|repos?|repositor(?:y|ies)|tokens?)|(?:npm|pypi)[ -]packages?|(?:release|build)[ -]pipelines?|analytics[ -]scripts?|extension[ -]marketplaces?)\\b"
+    ]
+  }
+}

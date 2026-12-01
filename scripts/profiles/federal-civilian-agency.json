@@ -1,0 +1,13 @@
+{
+  "_comment": "An EXAMPLE team profile, not any real organization's requirements: a US federal civilian agency. BOD 26-04 already puts a deadline on every KEV entry, so CISA's compromise-check flag carries much of the reach; the profile adds the edge and on-premises Microsoft estate and the state actors. Use with --profile scripts/profiles/federal-civilian-agency.json.",
+  "name": "Federal civilian agency (example)",
+  "requirements": [
+    {"label": "Edge and remote access",
+     "terms": ["Ivanti Connect Secure", "Cisco ASA", "Cisco FTD", "Secure Firewall", "SD-WAN", "BIG-IP", "NetScaler",
+               "PAN-OS", "GlobalProtect", "FortiGate"]},
+    {"label": "Microsoft on premises", "terms": ["Exchange Server", "SharePoint", "Active Directory"]},
+    {"label": "Identity", "terms": ["Entra ID", "Okta"]},
+    {"label": "Hypervisors", "terms": ["VMware ESX", "ESXi", "vCenter"]},
+    {"label": "Actors of interest", "terms": ["Volt Typhoon", "Salt Typhoon", "Silk Typhoon", "APT29"]}
+  ]
+}

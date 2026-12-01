@@ -1,0 +1,15 @@
+{
+  "_comment": "An EXAMPLE team profile, not any real organization's requirements: an MSSP or MSP that runs remote tools and edge devices for many client networks, so one flaw in a shared tool reaches every client (Kaseya VSA in July 2021, ConnectWise ScreenConnect in February 2024). Use with --profile scripts/profiles/managed-security-provider.json.",
+  "name": "Managed security provider (example)",
+  "requirements": [
+    {"label": "Remote monitoring and support tools",
+     "terms": ["ConnectWise", "ScreenConnect", "Kaseya", "N-able", "SimpleHelp", "TeamViewer", "AnyDesk", "Splashtop",
+               "BeyondTrust"]},
+    {"label": "Edge devices across client networks",
+     "terms": ["FortiGate", "FortiOS", "SonicWall", "WatchGuard", "Ivanti Connect Secure", "NetScaler", "PAN-OS",
+               "GlobalProtect", "Cisco ASA", "Cisco FTD", "Secure Firewall"]},
+    {"label": "Backup and file transfer", "terms": ["Veeam", "MOVEit", "GoAnywhere", "CrushFTP", "Cleo"]},
+    {"label": "Client cloud tenants", "terms": ["Microsoft 365", "Entra ID", "Okta"]},
+    {"label": "Actors of interest", "terms": ["Akira", "Qilin", "Black Basta", "Scattered Spider"]}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "_comment": "An EXAMPLE team profile, not any real organization's requirements: a company whose product is a large consumer app (social video, messaging, games). Its exposure is its cloud, its mobile apps and the open-source code inside them, not a corporate VPN. What it cannot hold: this team's biggest worries are account takeover, credential stuffing, scraping and API abuse, which are behaviors, not names, so the names-only rule keeps them out. Use with --profile scripts/profiles/consumer-app-platform.json.",
+  "name": "Consumer app platform (example)",
+  "requirements": [
+    {"label": "Cloud and containers", "terms": ["Kubernetes", "containerd", "runc", "Istio", "Envoy Proxy", "Argo CD"]},
+    {"label": "Mobile app platforms",
+     "terms": ["iOS", "WebKit", "Google Chrome", "Android WebView", "Google Play", "React Native", "Firebase"]},
+    {"label": "Open-source packages", "terms": ["npm", "PyPI", "Maven Central", "RubyGems", "crates.io"]},
+    {"label": "Data stores and streaming", "terms": ["Redis", "Elasticsearch", "Kafka", "MongoDB", "ClickHouse"]},
+    {"label": "Web and API stack", "terms": ["nginx", "Node.js", "Next.js", "Spring Framework", "Apache Tomcat"]},
+    {"label": "Developer tools and identity",
+     "terms": ["GitHub Actions", "GitLab", "Jenkins", "Claude Code", "VS Code", "JetBrains", "Okta", "Auth0"]},
+    {"label": "Actors of interest", "terms": ["ShinyHunters", "Scattered Spider", "Lazarus"]}
+  ]
+}

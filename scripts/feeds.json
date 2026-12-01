@@ -1,0 +1,303 @@
+{
+  "_comment": "The first five feeds were verified live on 2026-09-21, the rest on 2026-10-28 and 2026-10-29 with this script's own fetch and parse. Re-probe before assuming a failure is transient: research runs disagreed on Talos and Huntress (403 to one client, 200 to another). 'kind' groups the sources section: agency, news, research (research and vendor teams), or social (Bluesky and Mastodon profile RSS, unverified: posts sit beside stories and never open or name one, but since 2026-11-01 a post's wording counts toward its story's lane, like an outlet's). 'telemetry' marks a sensor network (GreyNoise, Shadowserver): its exploitation wording reads as attackers probing, because its sensors are honeypots, the evidence the analyst ruled out for CISA KEV on 2026-11-01. X accounts that post on X alone are read through public Nitter instances' RSS ('platform': 'X', 'handle'; the instances are 'nitter_instances', tried in turn), since 2026-11-12: the paid X API was declined. An account that also posts on Mastodon or Bluesky is read there instead. 'researcher' marks a researcher's feed: a post linking a GitHub repository or naming a keys.json researcher signal is in scope, and an earlier post can be a story's 'First posted' line. 'relay' marks a feed that rewrites outlet and vendor news (Dark Web Informer): its posts show but never move a lane. 'left_out': 'count' counts the feed's left-out posts on the Left out page instead of printing them. 'showcase': false would keep a feed out of the public showcase render; no feed is marked so today, and the X feeds carry 'showcase': true, since their posts ship on the public snapshot pages. showcase.py is the guard the public render passes this file and the saved issues through. 'https_links' turns a feed's http:// item links into https:// so they key like the https links an earlier feed for the same outlet gave (The Hacker News's own Blogger feed, since 2026-11-17). 'format' is RSS or Atom unless it says kev-json. 'weight' is deliberately absent: source count is a field on a topic, never a score.",
+  "_nitter_instances_comment": "Public Nitter instances that served full, current RSS to this script's fetch on 2026-11-12, out of 23 probed. Each X feed tries up to 6, starting at a different one per feed: the first that answers is read and the next that answers checks it (only posts both served alike keep the researcher rule). The working set changes: nitter.net, xcancel.com and nitter.poast.org went within weeks of each other in Aug and Sep 2026. Re-probe and edit this list when the Sources panel shows X feeds failing.",
+  "nitter_instances": [
+    "nitter.netbub.com",
+    "nitter.kareem.one",
+    "nitter.mizuki.st",
+    "nitter.meowing.monster",
+    "nitter.jaydenha.uk"
+  ],
+  "_retired_feeds_comment": "A feed that leaves the run moves here, never deleted, with its id, name and any 'showcase' mark (a private X feed also with its handle and platform): old saved issues still name it, and showcase.py reads this list so the public showcase build keeps filtering a private feed and keeps a showcase one, and refuses a feed named in neither list, except an 'Author, X' feed, which it removes while no showcase feed reads X. Only X feeds can be marked private today: showcase.py refuses any other. The daily run never reads it.",
+  "retired_feeds": [],
+  "feeds": [
+    {
+      "id": "cisa_kev",
+      "name": "CISA KEV",
+      "kind": "agency",
+      "format": "kev-json",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "verified": "2026-10-28",
+      "note": "The whole catalog. Only entries added in the last 30 days become items; each links to its row on CISA's catalog page."
+    },
+    {
+      "id": "cert_eu",
+      "name": "CERT-EU",
+      "kind": "agency",
+      "url": "https://cert.europa.eu/publications/security-advisories-rss",
+      "verified": "2026-10-29",
+      "items_seen": 10,
+      "note": "Curated advisories for critical vulnerabilities, a few a month."
+    },
+    {
+      "id": "darkreading",
+      "name": "Dark Reading",
+      "kind": "news",
+      "url": "https://www.darkreading.com/rss.xml",
+      "verified": "2026-09-21",
+      "items_seen": 50
+    },
+    {
+      "id": "bleepingcomputer",
+      "name": "BleepingComputer",
+      "kind": "news",
+      "url": "https://www.bleepingcomputer.com/feed/",
+      "verified": "2026-09-21",
+      "items_seen": 15
+    },
+    {
+      "id": "thehackernews",
+      "name": "The Hacker News",
+      "kind": "news",
+      "url": "https://thehackernews.com/feeds/posts/summary?redirect=false&alt=rss&max-results=50",
+      "verified": "2026-11-17",
+      "items_seen": 50,
+      "https_links": true,
+      "note": "THN's own Blogger feed, read since 2026-11-17 instead of FeedBurner (feeds.feedburner.com/TheHackersNews), which lagged hours behind it: on Nov 17 FeedBurner did not refresh from 7:27 AM to 2:17 PM ET, so THN's 10:17 AM Oracle Java story reached it four hours late; this feed had that story when checked at 1:45 PM ET and carried a 2:34 PM story within 31 minutes while FeedBurner did not. 'redirect=false' stops Blogger sending the reader to FeedBurner; 'summary' gives the short teaser in atom:summary, the same text FeedBurner gave (49 shared items matched on title, summary, date and noise rule on Nov 17); 'max-results=50' matches FeedBurner's 50 items. Its links are http://, hence 'https_links'. It adds Blogger topic tags as categories, which no rule reads (keys.json excluded_categories is empty)."
+    },
+    {
+      "id": "securityweek",
+      "name": "SecurityWeek",
+      "kind": "news",
+      "url": "https://www.securityweek.com/feed/",
+      "verified": "2026-09-21",
+      "items_seen": 10
+    },
+    {
+      "id": "theregister",
+      "name": "The Register",
+      "kind": "news",
+      "url": "https://www.theregister.com/security/headlines.atom",
+      "verified": "2026-10-29",
+      "items_seen": 50,
+      "note": "Security section only. Original reporting, about half on vulnerabilities."
+    },
+    {
+      "id": "cybersecuritydive",
+      "name": "Cybersecurity Dive",
+      "kind": "news",
+      "url": "https://www.cybersecuritydive.com/feeds/news/",
+      "verified": "2026-10-29",
+      "items_seen": 10
+    },
+    {
+      "id": "riskybiz",
+      "name": "Risky Business News",
+      "kind": "news",
+      "url": "https://news.risky.biz/rss/",
+      "verified": "2026-10-29",
+      "items_seen": 15,
+      "headline_only": true,
+      "note": "Daily bulletin that links primary sources. The headline is the lead story and the summary lists the others ('In other news: ... PHP2Shell exploitation gets underway'), which put a ransomware supply chain bulletin in PHP2Shell; so keys, signals and lanes come from the headline only."
+    },
+    {
+      "id": "therecord",
+      "name": "The Record",
+      "kind": "news",
+      "url": "https://therecord.media/feed",
+      "verified": "2026-10-29",
+      "items_seen": 5,
+      "note": "Recorded Future News. About a third of items are vulnerability coverage."
+    },
+    {
+      "id": "isc_sans",
+      "name": "SANS Internet Storm Center",
+      "kind": "research",
+      "url": "https://isc.sans.edu/rssfeed_full.xml",
+      "verified": "2026-09-21",
+      "items_seen": 10,
+      "note": "Handler diaries. Lower volume, higher signal; often first-hand telemetry rather than reporting."
+    },
+    {
+      "id": "watchtowr",
+      "name": "watchTowr Labs",
+      "kind": "research",
+      "url": "https://labs.watchtowr.com/rss/",
+      "verified": "2026-10-29",
+      "items_seen": 15,
+      "note": "Posts every few weeks; a CVE or WT- id in nearly every title."
+    },
+    {
+      "id": "google_ti",
+      "name": "Google Threat Intelligence",
+      "kind": "research",
+      "url": "https://cloudblog.withgoogle.com/topics/threat-intelligence/rss/",
+      "verified": "2026-10-29",
+      "items_seen": 20,
+      "note": "Ships whole posts as summaries (up to 72,000 characters); the parser cuts them to SUMMARY_MAX."
+    },
+    {
+      "id": "volexity",
+      "name": "Volexity",
+      "kind": "research",
+      "url": "https://www.volexity.com/feed/",
+      "verified": "2026-10-29",
+      "items_seen": 10,
+      "note": "In-the-wild zero-day work. /blog/feed/ returns HTML; this URL is the feed."
+    },
+    {
+      "id": "greynoise",
+      "name": "GreyNoise",
+      "kind": "research",
+      "telemetry": true,
+      "url": "https://www.greynoise.io/blog/rss.xml",
+      "verified": "2026-10-29",
+      "items_seen": 100,
+      "note": "Exploitation telemetry. The feed holds two years of posts; the window keeps only recent ones."
+    },
+    {
+      "id": "unit42",
+      "name": "Unit 42",
+      "kind": "research",
+      "url": "https://unit42.paloaltonetworks.com/feed/",
+      "verified": "2026-10-29",
+      "items_seen": 15
+    },
+    {
+      "id": "talos",
+      "name": "Cisco Talos",
+      "kind": "research",
+      "url": "https://blog.talosintelligence.com/rss/",
+      "verified": "2026-10-29",
+      "items_seen": 15
+    },
+    {
+      "id": "rapid7",
+      "name": "Rapid7",
+      "kind": "research",
+      "url": "https://www.rapid7.com/blog/rss/",
+      "verified": "2026-10-29",
+      "note": "Malformed XML (a raw '<SESSION_ID>' in a code sample); read by parse_lenient."
+    },
+    {
+      "id": "bsky_greynoise",
+      "name": "GreyNoise, Bluesky",
+      "kind": "social",
+      "telemetry": true,
+      "url": "https://bsky.app/profile/greynoise.io/rss",
+      "verified": "2026-10-30",
+      "items_seen": 30,
+      "note": "Sensor sightings, often before the blog: the first successful PHP2Shell exploitation on 2026-10-28."
+    },
+    {
+      "id": "bsky_shadowserver",
+      "name": "Shadowserver, Bluesky",
+      "kind": "social",
+      "telemetry": true,
+      "url": "https://bsky.app/profile/shadowserver.bsky.social/rss",
+      "verified": "2026-10-30",
+      "items_seen": 29
+    },
+    {
+      "id": "bsky_beaumont",
+      "name": "Kevin Beaumont, Bluesky",
+      "kind": "social",
+      "url": "https://bsky.app/profile/doublepulsar.com/rss",
+      "verified": "2026-10-30",
+      "items_seen": 18
+    },
+    {
+      "id": "masto_beaumont",
+      "name": "Kevin Beaumont, Mastodon",
+      "kind": "social",
+      "url": "https://cyberplace.social/@GossiTheDog.rss",
+      "verified": "2026-10-30",
+      "items_seen": 20,
+      "note": "Different posts from his Bluesky, and many: the 20 items on 2026-10-30 spanned one day."
+    },
+    {
+      "id": "masto_dormann",
+      "name": "Will Dormann, Mastodon",
+      "kind": "social",
+      "url": "https://infosec.exchange/@wdormann.rss",
+      "verified": "2026-10-30",
+      "items_seen": 20
+    },
+    {
+      "id": "bsky_cimpanu",
+      "name": "Catalin Cimpanu, Bluesky",
+      "kind": "social",
+      "url": "https://bsky.app/profile/campuscodi.risky.biz/rss",
+      "verified": "2026-10-30",
+      "items_seen": 7
+    },
+    {
+      "id": "bsky_msti",
+      "name": "Microsoft Threat Intelligence, Bluesky",
+      "kind": "social",
+      "url": "https://bsky.app/profile/threatintel.microsoft.com/rss",
+      "verified": "2026-10-30",
+      "items_seen": 30
+    },
+    {
+      "id": "masto_darkwebinformer",
+      "name": "Dark Web Informer, Mastodon",
+      "kind": "social",
+      "relay": true,
+      "left_out": "count",
+      "trailer": "\\s*(?:\ud83d\udca5\\s*No delays\\.\\s*No guessing\\..*|(?:Crypto friendly\\.\\s*)?(?:https?://)?darkwebinformer\\.com/pricing\\b\\s*(?:Need API access\\?.*)?)$",
+      "url": "https://infosec.exchange/@DarkWebInformer.rss",
+      "verified": "2026-11-12",
+      "items_seen": 20,
+      "note": "The same posts as its X account. About 28 posts a day and 20 a fetch, so two fetches a day (since 2026-11-23) catch most; mostly breach and leak claims, ads and news relays, so its left-out posts are counted, and as a relay it never moves a lane."
+    },
+    {
+      "id": "masto_watchtowr",
+      "name": "watchTowr, Mastodon",
+      "kind": "social",
+      "url": "https://infosec.exchange/@watchTowr.rss",
+      "verified": "2026-11-12",
+      "items_seen": 20,
+      "note": "The same posts as its X account: exploitation attempts on its honeypots and zero-day reactions, earlier than the Labs blog. 10 of 20 X posts read as in scope on 2026-11-12."
+    },
+    {
+      "id": "masto_itm4n",
+      "name": "Clément Labro, Mastodon",
+      "kind": "social",
+      "researcher": true,
+      "url": "https://infosec.exchange/@itm4n.rss",
+      "verified": "2026-11-12",
+      "items_seen": 20,
+      "note": "itm4n: Windows privilege escalation analyses with PoCs. Left X in 2022. Quiet since 2026-04-02."
+    },
+    {
+      "id": "x_msnightmare2000",
+      "name": "MSNightmare2000, X",
+      "kind": "social",
+      "platform": "X",
+      "handle": "MSNightmare2000",
+      "researcher": true,
+      "left_out": "count",
+      "showcase": true,
+      "verified": "2026-11-12",
+      "items_seen": 16,
+      "note": "Windows privilege escalation drops (SignDrop, 2026-11-11). Most posts are personal, so left-out posts are counted, never printed."
+    },
+    {
+      "id": "x_0xsha",
+      "name": "0xsha, X",
+      "kind": "social",
+      "platform": "X",
+      "handle": "0xsha",
+      "researcher": true,
+      "left_out": "count",
+      "showcase": true,
+      "verified": "2026-11-12",
+      "items_seen": 19,
+      "note": "Working PoCs and calls on named flaws (wp2shell, KindaRails2Shell, PHP2Shell). A few posts a month."
+    },
+    {
+      "id": "x_jonaslyk",
+      "name": "jonasLyk, X",
+      "kind": "social",
+      "platform": "X",
+      "handle": "jonasLyk",
+      "researcher": true,
+      "left_out": "count",
+      "showcase": true,
+      "verified": "2026-11-12",
+      "items_seen": 13,
+      "note": "Windows exploitation research. Quiet since 2026-09-08."
+    }
+  ]
+}

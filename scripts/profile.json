@@ -1,0 +1,14 @@
+{
+  "_comment": "An EXAMPLE team profile, not any real organization's requirements: a US enterprise with a corporate network. The priority marker reads it as reach: a story whose title, its own headlines, or its KEV vendor and product name a term here can reach 'Investigate today', and a flaw it names with no attacks reported reads 'Watch for change', flagged as in the team profile with no attacks yet (since 2026-11-09). A match never raises the exploitation reading and never keeps a story off the page. Terms are product, platform and actor names only, never ordinary words or generic product words (keys.json generic_products): 'firewall' matched 'GitHub Launches npm Firewall' in the 2026-10-30 trial. Matching is whole-word and case-insensitive. Swap this file for your own, or pass another with --profile; scripts/profiles/ holds four more examples. 'Cursor' (the AI code editor) was in the planned example and is left out because it is also an ordinary word; 'Claude Code' still catches the 2026-10-31 extension story. Add it back here if a missed Cursor story costs more than the false matches would.",
+  "name": "US enterprise (example)",
+  "requirements": [
+    {"label": "Edge, VPN and firewall devices",
+     "terms": ["Cisco ASA", "Cisco FTD", "Secure Firewall", "SD-WAN", "FortiGate", "FortiOS", "FortiMail",
+               "Ivanti Connect Secure", "NetScaler", "PAN-OS", "GlobalProtect", "SonicWall", "VeloCloud"]},
+    {"label": "Identity and remote access", "terms": ["Okta", "Entra ID", "Active Directory", "BeyondTrust"]},
+    {"label": "Hypervisors", "terms": ["VMware ESX", "ESXi", "vCenter", "Hyper-V", "Proxmox"]},
+    {"label": "CI/CD and source control", "terms": ["GitLab", "GitHub Actions", "Jenkins", "TeamCity"]},
+    {"label": "AI developer tools", "terms": ["Langflow", "LiteLLM", "Claude Code"]},
+    {"label": "Actors of interest", "terms": ["Volt Typhoon", "Salt Typhoon", "Scattered Spider", "ShinyHunters"]}
+  ]
+}

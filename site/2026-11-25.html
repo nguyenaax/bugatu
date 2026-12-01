@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bugatu, 2026-11-25</title>
+<meta name="description" content="Daily issue of vulnerability and exploitation stories, 2026-11-25.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,600..800&amp;family=JetBrains+Mono:wght@400;600&amp;family=Public+Sans:wght@400;500;600&amp;display=swap">
+<style>
+:root{--bg:#D5DBE2;--panel:#E6EAEF;--ink:#131C27;--muted:#465261;--line:#B9C2CD;--rule:#CDD4DD;
+--chip-line:#A9B4C2;--note:#D3D9E1;--note-ink:#3D4856;--link:#1E3A8A;--link-hover:#132A6B;--flag:#D3DBEC;
+--switch:#CDD4DC;--kev-bg:#131C27;--kev-ink:#FFFFFF;--newtag-bg:#FDE047;--newtag-ink:#3A2C00;
+--exploited:#A3410A;--exploited-bg:#F1DACA;--probing:#7A5200;--probing-bg:#EFE0BA;--new:#24507F;--new-bg:#D3DEEC;
+--supply:#5E3A93;--supply-bg:#DFD5EC;--research:#0D615F;--research-bg:#CBE3E0;
+--rep-fill:#EFA67A;--rep-ink:#3B1600;--rep-line:#C9682F}
+@media (prefers-color-scheme: dark){:root{--bg:#0F141B;--panel:#18202A;--ink:#E6EBF1;--muted:#9AA6B4;--line:#2C3643;
+--rule:#26303C;--chip-line:#3A4655;--note:#222C38;--note-ink:#C3CCD8;--link:#9DB8F5;--link-hover:#C3D4FA;--flag:#26335A;
+--switch:#222C38;--kev-bg:#E6EBF1;--kev-ink:#131C27;--newtag-bg:#FEF08A;--newtag-ink:#3A2C00;
+--exploited:#F0A070;--exploited-bg:#3A2418;--probing:#E2BE62;--probing-bg:#352B12;--new:#8DB4E2;--new-bg:#1A2A3C;
+--supply:#C3A5EC;--supply-bg:#2B2140;--research:#7FD0CB;--research-bg:#14302E;
+--rep-fill:#B08166;--rep-ink:#18202A;--rep-line:#B08166;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Public Sans','Segoe UI',system-ui,sans-serif;
+font-size:15px;line-height:1.5}
+a{color:var(--link)}a:hover{color:var(--link-hover)}
+.wrap{max-width:1480px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));
+padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:'JetBrains Mono',Consolas,monospace}
+.display{font-family:Archivo,'Arial Narrow',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.01em}
+header.top{background:var(--panel);border-bottom:1px solid var(--line)}
+header.top .wrap{padding-block:28px 22px;display:flex;flex-wrap:wrap;gap:18px 40px;align-items:flex-end;
+justify-content:space-between}
+.brand{display:flex;align-items:center;gap:18px}
+.mascot{flex:none;width:112px;height:112px}
+.kicker{margin:0;font-size:12px;letter-spacing:.08em;color:var(--muted)}
+h1{margin:4px 0;font-stretch:72%;font-size:46px;line-height:1}
+.dek{margin:0;color:var(--muted)}
+.switch{display:inline-flex;padding:4px;border-radius:10px;background:var(--switch);gap:4px}
+.switch a,.switch span{min-height:40px;display:inline-flex;align-items:center;padding:0 18px;border-radius:7px;
+font-weight:600;text-decoration:none;color:var(--muted)}
+.switch [aria-current]{background:var(--ink);color:var(--panel)}
+.navs{display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+nav.days{display:flex;gap:4px;align-items:center}
+.dbox,.wk{min-width:40px;min-height:44px;display:inline-flex;flex-direction:column;align-items:center;
+justify-content:center;border-radius:7px;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums;
+text-decoration:none;line-height:1.1}
+.dbox{border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.dbox .dl{font-size:10px;font-weight:600;letter-spacing:.06em;color:var(--muted)}
+a.dbox:hover{border-color:var(--link);color:var(--link)}
+.dbox[aria-current]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.dbox[aria-current] .dl{color:var(--panel)}
+.dbox.off{border-style:dashed;color:var(--muted);opacity:.55;font-weight:500}
+.dbox.later{border-style:dotted;opacity:.4}
+.wk{min-width:30px;color:var(--link);font-size:20px}.wk.off{color:var(--muted);opacity:.35}
+nav.lanes{display:none;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.pill{text-decoration:none;display:inline-flex;gap:8px;align-items:center;padding:7px 12px;border-radius:999px;
+font-weight:600;font-size:14px}
+.pill .n{font-variant-numeric:tabular-nums}
+.layout{padding-block:18px 40px;display:grid;grid-template-columns:240px minmax(0,1fr) 320px;gap:28px;
+align-items:start}
+main{min-width:0;display:flex;flex-direction:column;gap:40px}
+aside{min-width:0;display:flex;flex-direction:column;gap:22px}
+.toc{position:sticky;top:12px;gap:8px;padding:14px 8px}
+.toc h2,.toc p{padding-left:10px}
+.toc ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:2px}
+.toc a{display:flex;gap:8px;align-items:center;padding:6px 8px;border-left:3px solid transparent;
+border-radius:0 4px 4px 0;text-decoration:none;color:var(--muted);font-size:14px;font-weight:600}
+.toc a:hover{color:var(--ink)}
+.toc .swatch{flex:none;width:10px;height:10px}
+.toc .n{margin-left:auto;font-size:12px;font-variant-numeric:tabular-nums}
+.toc a[aria-current]{border-left-color:var(--lane);background:var(--note);color:var(--ink)}
+.pill[aria-current]{box-shadow:inset 0 0 0 2px currentColor}
+section.lane{display:flex;flex-direction:column;gap:14px}
+.lane-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;border-bottom:2px solid var(--ink);
+padding-bottom:8px}
+.swatch{width:12px;height:12px;border-radius:3px;align-self:center}
+.lane-head h2{margin:0;font-stretch:80%;font-size:28px;line-height:1.1}
+.lane-head .count{font-size:13px;color:var(--muted)}
+.lane-head p{margin:0;flex-basis:100%;font-size:14px;color:var(--muted)}
+section.group{border-left:3px solid var(--lane);padding-left:16px;margin-top:8px}
+.group .lane-head{border-bottom-width:1px}
+.lane-head h3{margin:0;font-stretch:80%;font-size:22px;line-height:1.1}
+.toc li.sub a{padding-left:26px;font-weight:500}
+.empty{margin:0;font-size:14px;color:var(--muted)}
+article.card,.box{background:var(--panel);border:1px solid var(--line);border-radius:8px}
+article.card{padding:18px 20px;display:flex;flex-direction:column;gap:12px;scroll-margin-top:12px}
+.card-head{display:flex;flex-wrap:nowrap;gap:8px 12px;align-items:baseline;justify-content:space-between}
+.card-head .flag{flex:none;white-space:nowrap}
+.card-head h3{margin:0;font-family:Archivo,'Arial Narrow',sans-serif;font-stretch:88%;font-weight:700;font-size:23px;
+line-height:1.15;text-wrap:balance}
+.flag{padding:3px 9px;border-radius:999px;background:var(--flag);color:var(--link);font-size:12px;font-weight:600}
+.flag.new,.newtag{background:var(--newtag-bg);color:var(--newtag-ink)}
+.mark{display:inline-block;padding:1px 7px;border:1px solid currentColor;border-radius:4px;background:none;
+color:var(--ink);font-size:12px;font-weight:600;white-space:nowrap}
+.mark.moved{border-style:dashed;white-space:normal}
+.card-head:has(.head-marks){flex-wrap:wrap}
+.card-head:has(.head-marks) h3{flex:1 1 24ch}
+.head-marks{margin:0;display:flex;flex-wrap:wrap;gap:4px 6px;justify-content:flex-end;align-items:baseline;
+flex:0 1 auto}
+.ptail .mark,.kev-row .mark,.inv-marks .mark{align-self:flex-start}
+.inv-marks{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:baseline}
+.inv-kept{font-size:12px;color:var(--muted)}
+.inv-kept-head{margin:10px 0 0;font-size:13px;font-weight:600;color:var(--ink)}
+.edition{margin:4px 0 0;font-size:12px;color:var(--muted);max-width:80ch}
+.ai .ai-when{display:block;text-transform:none;letter-spacing:0}
+.ai .ai-when.stale{color:var(--ink);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{padding:3px 8px;border-radius:4px;border:1px solid var(--chip-line);font-size:12px}
+.chip.kev{background:var(--kev-bg);color:var(--kev-ink);border-color:var(--kev-bg);font-weight:600}
+.chip.tag{font-weight:600}
+.chip.link{border-style:dashed;border-color:var(--muted);font-weight:600}
+a.chip.rep-id{display:inline-flex;padding:0;overflow:hidden;background:var(--research);border-color:var(--research);
+color:var(--panel);font-weight:600;text-decoration:none}
+a.chip.rep-id .rid{padding:3px 8px}
+a.chip.rep-id .rtag{padding:3px 8px;background:var(--research-bg);color:var(--research);font-family:inherit;font-weight:700}
+a.chip.rep-id:hover .rid,a.chip.rep-id:focus-visible .rid{text-decoration:underline}
+a.chip.rep-id:focus-visible{outline:2px solid var(--research);outline-offset:2px}
+p.rep-status{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 8px;align-items:baseline;
+font-size:13px;color:var(--research);padding-left:10px;border-left:3px solid var(--research)}
+p.rep-status.one{grid-template-columns:minmax(min-content,max-content) minmax(max-content,1fr)}
+.rs-lbl{font-size:11px;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+.rs-all{grid-column:1/-1}
+.rs-val{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;color:var(--ink)}
+p.rep-status .mono{white-space:nowrap;color:var(--research)}
+.zd{color:var(--muted)}.zd .zy{color:var(--ink);font-weight:700}
+.zk{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+p.rep-status .zk{color:inherit;letter-spacing:.02em}
+.zdp{white-space:nowrap}
+article.wrow{container-type:inline-size}
+@container (max-width:300px){p.rep-status.multi>.mono,p.rep-status.multi>.rs-val{grid-column:1/-1}}
+.panel.rep-panel{border-color:var(--research);border-top:4px solid var(--research)}
+.panel.inv-panel{border-color:var(--exploited);border-top:4px solid var(--exploited)}
+.inv-row a{text-decoration:none;color:var(--ink)}.inv-row a:hover strong{text-decoration:underline}
+.inv-why{margin:2px 0 0;padding:0 0 0 16px!important;list-style:disc!important;font-size:13px;color:var(--muted)}
+.inv-state{font-weight:600;color:var(--ink)!important}
+.panel.inv-panel.inv-failed{border-style:dashed}
+.nw{white-space:nowrap}
+#investigate{scroll-margin-top:12px}
+ul.rows li[id]{scroll-margin-top:12px}
+.row-anchor{scroll-margin-top:22px}
+ul.rows li:target,ul.rows li:has(.row-anchor:target){background:var(--note)}
+ul.rows li:target .note,ul.rows li:has(.row-anchor:target) .note{background:var(--panel)}
+.pill.inv-pill{background:var(--exploited);color:var(--panel);box-shadow:none}
+.rep-row a{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink)}
+.rep-row a:hover strong{text-decoration:underline}
+.rep-row .top span{white-space:nowrap}.rep-row .rs-st{font-size:13px}
+.gw{display:inline-block;padding:1px 8px;border-radius:4px;border:1px solid var(--chip-line);font-weight:700;white-space:nowrap}
+.gw.g-confirmed{background:var(--exploited);color:var(--panel);border-color:var(--exploited)}
+.gw.g-reported{background:var(--rep-fill);color:var(--rep-ink);border-color:var(--rep-line)}
+.gw.g-suspected{background:var(--probing-bg);color:var(--probing);border-color:var(--probing)}
+.gw.g-no-known{background:var(--note);color:var(--muted)}
+.gw+.by,.rs-st .by{color:var(--muted);font-weight:400}
+li>strong+.gw{margin-left:4px}
+.counts{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.aliases,.why{margin:0;font-size:14px}
+.aliases .lbl{color:var(--muted)}
+.aliases.name-conflict .lbl{color:var(--ink);font-weight:600}
+ul.why{padding:0;list-style:none;display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--muted)}
+ol.heads,ul.rows{margin:0;padding:0;list-style:none;display:flex;flex-direction:column}
+ol.heads{border-top:1px solid var(--rule)}
+ol.heads li,ul.rows li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:2px 14px;padding:8px 0;
+border-bottom:1px solid var(--rule)}
+.src{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.src strong{color:var(--ink);font-weight:600}
+.head{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.head a{text-decoration:none;font-weight:500;overflow-wrap:anywhere}
+.note{padding:1px 7px;border-radius:4px;background:var(--note);color:var(--note-ink);font-size:12px}
+.meta{font-size:12px;color:var(--muted)}
+details>summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--link);padding-top:8px}
+.box{padding:6px 20px 10px}
+.box h3{margin:8px 0 2px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 18px;display:flex;
+flex-direction:column;gap:10px}
+.panel h2{margin:0;font-stretch:85%;font-size:19px}
+.panel p{margin:0;font-size:13px;color:var(--muted)}
+.panel ul{margin:0;padding:0;list-style:none}
+.kev-row{padding:8px 0;border-top:1px solid var(--rule);display:flex;flex-direction:column;gap:2px}
+.kev-row .top{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}
+.covered{color:var(--new)}.uncovered{color:var(--exploited);font-weight:600}
+.feeds h3{margin:0;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.feeds{display:flex;flex-direction:column;gap:4px;padding-top:8px;border-top:1px solid var(--rule)}
+.feeds li{display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.feeds li span:last-child{color:var(--muted);font-size:12px;text-align:right}
+pre.ids{margin:0;white-space:pre-wrap;font-size:12px;background:var(--note);padding:10px;border-radius:6px}
+pre.ids span{white-space:nowrap}
+footer{border-top:1px solid var(--line);background:var(--panel)}
+footer .wrap{padding-block:18px 28px;display:flex;flex-wrap:wrap;gap:10px 32px;align-items:center;font-size:13px;
+color:var(--muted);font-variant-numeric:tabular-nums}
+footer strong{color:var(--ink);font-weight:600}
+.page{padding-block:24px 40px;display:flex;flex-direction:column;gap:24px}
+.page h2{margin:0;font-stretch:85%;font-size:24px}
+.page p{margin:0;max-width:70ch;color:var(--muted)}
+.wgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(max(232px,calc((100% - 25px)/3)),1fr))}
+.wgrid>.wrow:only-child{flex-direction:row;gap:18px}
+.wgrid>.wrow:only-child .wside{flex:none;justify-content:center;padding:0 0 0 18px;border-top:0;border-left:1px solid var(--rule)}
+article.wrow{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 15px;min-width:0;
+display:flex;flex-direction:column;gap:12px}
+.wmain{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:8px}
+.whead{display:flex;gap:8px 10px;align-items:flex-start;justify-content:space-between}
+.newtag{flex:none;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600}
+.wmain h3{margin:0;font-family:Archivo,'Arial Narrow',sans-serif;font-stretch:88%;font-weight:700;font-size:19px;
+line-height:1.15;text-wrap:balance}
+.latest{margin:0;font-size:14px;display:flex;flex-direction:column;gap:2px}.latest a{text-decoration:none}
+.wside{display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding-top:10px;border-top:1px solid var(--rule)}
+.strip{display:flex;gap:3px}
+.day{width:26px;height:26px;border-radius:4px;border:1px solid var(--line);display:inline-flex;
+align-items:center;justify-content:center;font-size:12px;font-variant-numeric:tabular-nums}
+.day.on{background:var(--exploited-bg);color:var(--exploited);border-color:transparent;font-weight:600}
+.day.none{border-style:dashed;opacity:.6}
+.day.later{border-style:dotted;opacity:.4}
+a.day{text-decoration:none}a.day.on:hover{box-shadow:inset 0 0 0 2px var(--exploited)}
+.day .dl{color:var(--muted);opacity:.6;font-size:11px}
+.ai{border-left:3px solid var(--chip-line);padding:2px 0 2px 12px;display:flex;flex-direction:column;gap:4px}
+.ai .ai-label{margin:0;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ai .ai-text{margin:0;font-size:14px;max-width:75ch;color:var(--ink)}
+.ai ul.ai-text{padding-left:20px;list-style:disc;display:flex;flex-direction:column;gap:6px}
+.ai ul.ai-text strong{font-weight:600}
+.ai .cite{font-size:12px;white-space:nowrap}.ai .cite a{text-decoration:none}
+.ai .ai-drop{margin:0;font-size:12px;color:var(--muted)}
+.brief{gap:8px}.brief .ai{border-left:0;padding:0}.brief .ai .ai-text{font-size:15px}
+ol.busy{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:14px}
+ul.posts{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;border-top:1px solid var(--rule)}
+ul.posts li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:2px 14px;padding:8px 0;
+border-bottom:1px solid var(--rule)}
+aside ul.posts li{grid-template-columns:minmax(0,1fr)}
+.plat{width:14px;height:14px;margin-right:5px;vertical-align:-2px}
+ul.posts blockquote{margin:0;font-size:14px;overflow-wrap:anywhere}
+ul.posts blockquote a{text-decoration:underline;text-underline-offset:2px}
+ul.posts blockquote.clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+aside ul.posts blockquote.clamp{-webkit-line-clamp:3}
+@media print{ul.posts blockquote.clamp{display:block;-webkit-line-clamp:unset;overflow:visible}.pmore{display:none}}
+.pmore{align-self:flex-start;min-height:24px;padding:0;border:0;background:none;color:var(--link);font:inherit;
+font-size:12px;font-weight:600;cursor:pointer}
+.ptail{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+ul.posts .on{font-size:12px;color:var(--muted)}
+ul.posts .on a{text-decoration:underline;text-underline-offset:2px}
+.social-head{margin:0;font-size:13px;color:var(--muted)}
+@media (max-width:1279px){.layout{grid-template-columns:240px minmax(0,1fr)}.toc{grid-row:1/span 2}
+aside{grid-column:2}}
+@media (max-width:1024px){.layout{grid-template-columns:minmax(0,1fr)}.toc{display:none}aside{grid-column:auto}
+nav.lanes{display:flex;position:sticky;top:0;z-index:2;background:var(--bg);padding-block:10px}
+section.lane,article.card,ul.rows li[id],#investigate{scroll-margin-top:110px}
+.row-anchor{scroll-margin-top:120px}}
+@media (max-width:760px){.navs{align-items:flex-start}}
+@media (max-width:560px){ul.posts li{grid-template-columns:minmax(0,1fr)}.wgrid>.wrow:only-child{flex-direction:column;gap:12px}.wgrid>.wrow:only-child .wside{padding:10px 0 0;border-left:0;border-top:1px solid var(--rule)}h1{font-size:34px}.dbox{min-width:32px}.wk{min-width:22px}.mascot{width:72px;height:72px}ol.heads li,ul.rows li{grid-template-columns:1fr}}
+
+details.sorted>summary{list-style:none;width:fit-content;font-size:13px;font-weight:600;color:var(--link);
+padding-top:2px}
+details.sorted>summary:focus-visible{outline-offset:2px}
+ul.rows details.sorted>summary{font-weight:500}
+details.sorted>summary::-webkit-details-marker{display:none}
+details.sorted>summary::before{content:"\25B8\00A0";content:"\25B8\00A0" / "";display:inline-block;
+width:1.2em;font-size:1.2em}
+details.sorted[open]>summary::before{content:"\25BE\00A0";content:"\25BE\00A0" / ""}
+details.sorted>.why,details.sorted>.sorted-notes{margin-top:6px}
+.sorted-notes{display:flex;flex-wrap:wrap;gap:4px}
+ul.why.sorted-heads{gap:6px}
+ul.sorted-heads li .on-head{color:var(--muted)}
+ul.sorted-heads .note{display:inline-block;max-width:100%}
+.row-why{font-size:13px;color:var(--muted)}
+.ai .ai-review{margin:0;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><div class="brand"><div><p class="kicker mono">WED 25 NOV 2026 · NOV 18 TO 25</p><h1 class="display">Bugatu</h1><p class="dek">Vulnerabilities and exploitation, grouped into stories. Every outlet keeps its own headline.</p><p class="edition mono">First edition 9:00 AM ET. Updated 5:00 PM ET: 46 items added, 0 new stories, 1 card gained items, 0 moved.</p></div></div><div class="navs"><nav class="switch" aria-label="Issue type"><span aria-current="page">Daily</span><a href="week-2026-11-22.html">Weekly</a></nav><nav class="days" aria-label="Days this week"><a class="wk" href="week-2026-11-15.html" aria-label="Previous week" title="Previous week">&#x2039;</a><a class="dbox" href="2026-11-22.html" title="Sun Nov 22"><span class="dl" aria-hidden="true">S</span>22</a><a class="dbox" href="2026-11-23.html" title="Mon Nov 23"><span class="dl" aria-hidden="true">M</span>23</a><a class="dbox" href="2026-11-24.html" title="Tue Nov 24"><span class="dl" aria-hidden="true">T</span>24</a><a class="dbox" href="2026-11-25.html" title="Wed Nov 25" aria-current="page"><span class="dl" aria-hidden="true">W</span>25</a><span class="dbox off" title="Thu Nov 26: no issue"><span class="dl" aria-hidden="true">T</span>26</span><span class="dbox off" title="Fri Nov 27: no issue"><span class="dl" aria-hidden="true">F</span>27</span><a class="dbox" href="2026-11-28.html" title="Sat Nov 28"><span class="dl" aria-hidden="true">S</span>28</a><span class="wk off" aria-hidden="true">&#x203A;</span></nav></div></div></header>
+<nav class="lanes wrap" aria-label="Lanes"><a class="pill inv-pill" href="#investigate">Investigate today <span class="n">6</span></a><a class="pill" data-lane="exploited" href="#exploited" style="background:var(--exploited-bg);color:var(--exploited)">Reported exploitation <span class="n">9</span></a><a class="pill" data-lane="supply" href="#supply" style="background:var(--supply-bg);color:var(--supply)">Supply chain <span class="n">0</span></a><a class="pill" data-lane="probing" href="#probing" style="background:var(--probing-bg);color:var(--probing)">Attackers probing <span class="n">0</span></a><a class="pill" data-lane="new" href="#new" style="background:var(--new-bg);color:var(--new)">New flaws <span class="n">7</span></a><a class="pill" data-lane="research" href="#research" style="background:var(--research-bg);color:var(--research)">Research and exploit development <span class="n">0</span></a><span class="meta">Newest activity first.</span></nav>
+<div class="layout wrap"><nav class="panel toc" aria-label="In this issue"><h2 class="display">In this issue</h2><ol><li><a href="#investigate" style="--lane:var(--exploited)"><span class="swatch" aria-hidden="true" style="background:var(--exploited)"></span>Investigate today<span class="n mono">6</span></a></li><li><a data-lane="exploited" href="#exploited" style="--lane:var(--exploited)"><span class="swatch" aria-hidden="true" style="background:var(--exploited)"></span>Reported exploitation<span class="n mono">9</span></a></li><li class="sub"><a data-lane="supply" href="#supply" style="--lane:var(--supply)"><span class="swatch" aria-hidden="true" style="background:var(--supply)"></span>Supply chain<span class="n mono">0</span></a></li><li><a data-lane="probing" href="#probing" style="--lane:var(--probing)"><span class="swatch" aria-hidden="true" style="background:var(--probing)"></span>Attackers probing<span class="n mono">0</span></a></li><li><a data-lane="new" href="#new" style="--lane:var(--new)"><span class="swatch" aria-hidden="true" style="background:var(--new)"></span>New flaws<span class="n mono">7</span></a></li><li><a data-lane="research" href="#research" style="--lane:var(--research)"><span class="swatch" aria-hidden="true" style="background:var(--research)"></span>Research and exploit development<span class="n mono">0</span></a></li></ol><p>Newest activity first.</p></nav><main><section class="lane" id="exploited">
+<div class="lane-head"><span class="swatch" aria-hidden="true" style="background:var(--exploited)"></span><h2 class="display">Reported exploitation</h2><span class="count mono">9 stories</span><p>An outlet, vendor, agency or social post reports attacks using the flaw, today or on an earlier day. Supply chain attacks are grouped below.</p></div>
+<article class="card" id="cve-2026-120705">
+<div class="card-head"><h3>CVE-2026-120705</h3><p class="head-marks"><span class="flag new">New story</span><span class="mark added">+1 added 5:00 PM ET</span></p></div>
+<div class="chips"><span class="chip mono">CVE-2026-120705</span><span class="counts mono">2 items · 2 sources · Nov 25</span></div>
+
+<div class="ai"><p class="ai-label">AI-drafted. Each sentence names its source and was checked against that source&#x27;s text. <span class="ai-when">Drafted 5:00 PM ET.</span></p><p class="ai-text">Threat actors are actively exploiting two newly patched security flaws in GeoServer, identified as CVE-2026-120705 and CVE-2026-129243, according to watchTowr. <span class="cite">(<a href="https://thehackernews.com/2026/11/hackers-exploit-two-geoserver-flaws-as.html">The Hacker News, Nov 25</a>)</span> Attackers are probing GeoServer instances for two high-severity flaws that can be chained with other bugs for unauthenticated RCE. <span class="cite">(<a href="https://www.securityweek.com/two-newly-disclosed-geoserver-vulnerabilities-under-attack/">SecurityWeek, Nov 25</a>)</span></p><p class="ai-drop">1 drafted sentence failed the automatic source check and was left out.</p></div>
+<ul class="why"><li>Reported as exploited by SecurityWeek and The Hacker News.</li></ul>
+<ol class="heads"><li><span class="src"><strong>SecurityWeek</strong><br>Nov 25</span><span class="head"><a href="https://www.securityweek.com/two-newly-disclosed-geoserver-vulnerabilities-under-attack/">Two Newly Disclosed GeoServer Vulnerabilities Under Attack</a><span class="mark added">Added 5:00 PM ET</span></span></li><li><span class="src"><strong>The Hacker News</strong><br>Nov 25</span><span class="head"><a href="https://thehackernews.com/2026/11/hackers-exploit-two-geoserver-flaws-as.html">Hackers Exploit Two GeoServer Flaws as Researchers Warn of Unauthenticated RCE Chains</a></span></li></ol>
+<details class="sorted"><summary>How this was sorted</summary><ul class="why sorted-heads"><li><span class="on-head">SecurityWeek, Two Newly Disclosed GeoServer Vulnerabilities Under Attack:</span> <span class="note"><span class="nw">CVE-2026-120705</span> from the article text</span> <span class="note">Read as a report of attacks: &#x27;Under Attack&#x27; in the headline</span></li><li><span class="on-head">The Hacker News, Hackers Exploit Two GeoServer Flaws as Researchers Warn of Unauthenticated RCE Chains:</span> <span class="note"><span class="nw">CVE-2026-120705</span> in the summary</span> <span class="note">Also in <span class="nw">CVE-2026-129243</span></span> <span class="note">Read as a report of attacks: &#x27;Hackers Exploit&#x27; in the headline</span></li></ul></details>
+</article>
+<article class="card" id="cve-2026-132165">
+<div class="card-head"><h3>Drupal Core</h3><span class="flag">Updated</span></div>
+<div class="chips"><span class="chip kev mono" title="Added to CISA KEV Nov 24">KEV</span><span class="chip mono">CVE-2026-132165</span><span class="counts mono">3 items · 3 sources · Nov 25 · In coverage since Nov 24</span></div>
+
+<div class="ai"><p class="ai-label">AI-drafted. Each sentence names its source and was checked against that source&#x27;s text.</p><p class="ai-text">A critical vulnerability tracked as CVE-2026-132165 aka Fail2Install, with a CVSS score of 9.8, is a remote code execution flaw impacting Drupal core that the U.S. Cybersecurity and Infrastructure Security Agency (CISA) added to its Known Exploited Vulnerabilities catalog on Tuesday, requiring federal agencies to apply fixes by November 27, 2026. <span class="cite">(<a href="https://thehackernews.com/2026/11/drupal-fail2install-exploit-details.html">The Hacker News, Nov 25</a>)</span> The Drupal security team confirmed that a critical vulnerability that lets attackers hijack unpatched sites has been actively exploited since at least Thursday. <span class="cite">(<a href="https://www.bleepingcomputer.com/news/security/hackers-now-exploit-critical-drupal-rce-flaw-to-hijack-sites/">BleepingComputer, Nov 25</a>)</span> CISA instructed federal agencies to patch the vulnerability within three days. <span class="cite">(<a href="https://www.securityweek.com/drupal-flaw-found-by-anthropic-scanner-exploited-in-attacks/">SecurityWeek, Nov 25</a>)</span></p></div>
+<ul class="why"><li>Reported as exploited by The Hacker News and SecurityWeek.</li></ul>
+<ol class="heads"><li><span class="src"><strong>The Hacker News</strong><br>Nov 25</span><span class="head"><a href="https://thehackernews.com/2026/11/drupal-fail2install-exploit-details.html">Drupal Fail2Install Exploit Details Emerge as Critical RCE Flaw Faces Active Exploitation</a></span></li><li><span class="src"><strong>BleepingComputer</strong><br>Nov 25</span><span class="head"><a href="https://www.bleepingcomputer.com/news/security/hackers-now-exploit-critical-drupal-rce-flaw-to-hijack-sites/">Hackers now exploit critical Drupal RCE flaw to hijack sites</a></span></li><li><span class="src"><strong>SecurityWeek</strong><br>Nov 25</span><span class="head"><a href="https://www.securityweek.com/drupal-flaw-found-by-anthropic-scanner-exploited-in-attacks/">Drupal Flaw Found by Anthropic Scanner Exploited in Attacks</a></span></li></ol>
+<details class="sorted"><summary>How this was sorted</summary><ul class="why sorted-heads"><li><span class="on-head">The Hacker News, Drupal Fail2Install Exploit Details Emerge as Critical RCE Flaw Faces Active Exploitation:</span> <span class="note"><span class="nw">CVE-2026-132165</span> in the summary</span> <span class="note">Read as a report of attacks: &#x27;Exploitation&#x27; in the headline</span></li><li><span class="on-head">BleepingComputer, Hackers now exploit critical Drupal RCE flaw to hijack sites:</span> <span class="note">Matched on the vendor Drupal: no id, reports attackers at work, and this is Drupal&#x27;s only attacked story</span></li><li><span class="on-head">SecurityWeek, Drupal Flaw Found by Anthropic Scanner Exploited in Attacks:</span> <span class="note"><span class="nw">CVE-2026-132165</span> from the article text</span> <span class="note">Read as a report of attacks: &#x27;Exploited&#x27; in the headline</span></li></ul></details>
+</article>
+<div class="box"><h3>Single items</h3><ul class="rows"><li id="cve-2026-102764"><span class="src"><strong>Rapid7</strong><br>Nov 25</span><span class="head"><a href="https://www.rapid7.com/blog/post/etr-cve-2026-123903-critical-vmware-directory-service-authentication-bypass-affects-vcenter">CVE-2026-123903: Critical VMware Directory Service Authentication Bypass affects vCenter</a><details class="sorted"><summary>How this was sorted</summary><span class="sorted-notes"><span class="note"><span class="nw">CVE-2026-123890</span> in the summary</span> <span class="note">Read as a report of attacks: &#x27;exploited&#x27; in the summary</span> <span class="note">AI second read: no attack reported, citing &#x27;As of this writing, there are no known public reports of exploitation of <span class="nw">CVE-2026-123903</span> in the wild.&#x27; in the feed text</span></span></details><span class="meta mono">In coverage since Oct 30 · KEV · <span class="nw">CVE-2026-102764</span> · <span class="nw">CVE-2026-123890</span> · <span class="nw">CVE-2026-59309</span> · VMSA-2026-0009 · <span class="nw">CVE-2026-123903</span> · VMSA-2026-0011</span></span></li><li id="cve-2026-129243"><span class="src"><strong>The Hacker News</strong><br>Nov 25</span><span class="head"><a href="https://thehackernews.com/2026/11/hackers-exploit-two-geoserver-flaws-as.html">Hackers Exploit Two GeoServer Flaws as Researchers Warn of Unauthenticated RCE Chains</a><details class="sorted"><summary>How this was sorted</summary><span class="sorted-notes"><span class="note"><span class="nw">CVE-2026-129243</span> in the summary</span> <span class="note">Also in <span class="nw">CVE-2026-120705</span></span> <span class="note">Read as a report of attacks: &#x27;Hackers Exploit&#x27; in the headline</span></span></details><span class="meta mono"><span class="nw">CVE-2026-129243</span></span></span></li><li id="cve-2026-131914"><span class="src"><strong>SecurityWeek</strong><br>Nov 25</span><span class="head"><a href="https://www.securityweek.com/hackers-exploit-unpatched-flaw-in-defunct-idunno-anticsrf-library/">Hackers Exploit Unpatched Flaw in Defunct Idunno AntiCsrf Library</a><details class="sorted"><summary>How this was sorted</summary><span class="sorted-notes"><span class="note"><span class="nw">CVE-2026-131914</span> in the summary</span> <span class="note">Read as a report of attacks: &#x27;Hackers Exploit&#x27; in the headline</span></span></details><span class="meta mono">In coverage since Nov 23 · KEV · <span class="nw">CVE-2026-131914</span></span></span></li><li><span class="src"><strong>The Hacker News</strong><br>Nov 25</span><span class="head"><a href="https://thehackernews.com/2026/11/hackers-exploited-cvss-100-hexpm-rce.html">Hackers Exploited CVSS 10.0 Hex.pm RCE Flaw to Compromise 6 Package Registry Servers</a><details class="sorted"><summary>How this was sorted</summary><span class="sorted-notes"><span class="note">Read as a report of attacks: &#x27;Exploited&#x27; in the headline</span></span></details><span class="meta mono">No CVE id in this item, not linked to a story</span></span></li><li><span class="src"><strong>BleepingComputer</strong><br>Nov 25</span><span class="head"><a href="https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-supply-chain-flaws-in-network-appliances/">InfraTrust warns of exploited supply chain flaws in network appliances</a><span class="mark added">Added 5:00 PM ET</span><details class="sorted"><summary>How this was sorted</summary><span class="sorted-notes"><span class="note">Read as a report of attacks: &#x27;exploited&#x27; in the headline</span></span></details><span class="meta mono">No CVE id in this item, not linked to a story</span></span></li><li id="vendor-microsoft-azure"><span class="src"><strong>Cybersecurity Dive</strong><br>Nov 25</span><span class="head"><a href="https://www.cybersecuritydive.com/news/microsoft-remediates-azure-flaw-following-attacks-against-norwegian-energy/875755/">Microsoft remediates Azure flaw following attacks against Norwegian energy giants</a><span class="mark added">Added 5:00 PM ET</span><span class="row-why">Reported as exploited earlier by BleepingComputer (Nov 23).</span><span class="meta mono">In coverage since Nov 23 · No CVE id in this item</span></span></li><li id="cve-2026-109618"><span class="src"><strong>SecurityWeek</strong><br>Nov 25</span><span class="head"><a href="https://www.securityweek.com/palo-alto-networks-patches-fragnesia-flaw-used-to-root-firewalls/">Palo Alto Networks Patches Fragnesia Flaw Used to Root Firewalls</a><span class="row-why">Reported as exploited earlier by Cybersecurity Dive (Oct 27), The Register (Oct 27), The Hacker News (Oct 29), BleepingComputer (Oct 30), CERT-EU (Oct 30), The Record (Oct 30), Microsoft Threat Intelligence (Bluesky post, Nov 5), Catalin Cimpanu (Bluesky post, Nov 12) and SecurityWeek (Nov 13).</span><details class="sorted"><summary>How this was sorted</summary><span class="sorted-notes"><span class="note">PHP2Shell in the summary</span></span></details><span class="meta mono">In coverage since Oct 23 · KEV · <span class="nw">CVE-2026-109618</span> · <span class="nw">CVE-2026-109619</span> · <span class="nw">CVE-2026-123039</span> · <span class="nw">CVE-2026-115560</span> · <span class="nw">CVE-2026-126714</span></span></span></li></ul></div>
+<section class="lane group" id="supply" style="--lane:var(--supply)">
+<div class="lane-head"><span class="swatch" aria-hidden="true" style="background:var(--supply)"></span><h3 class="display">Supply chain</h3><span class="count mono">0 items</span><p>Attacks through packages, extensions, repositories, build pipelines or stolen tokens, reported by an outlet, vendor, agency or social post, today or on an earlier day. These rarely exploit a flaw or get a CVE.</p></div>
+<p class="empty">Nothing new in this group.</p>
+</section>
+</section>
+<section class="lane" id="probing">
+<div class="lane-head"><span class="swatch" aria-hidden="true" style="background:var(--probing)"></span><h2 class="display">Attackers probing</h2><span class="count mono">0 items</span><p>Attackers are scanning, probing or trying to exploit it, or a sensor network or honeypot saw exploitation, and nobody reports a successful attack on a real target yet.</p></div>
+<p class="empty">Nothing new in this lane.</p>
+</section>
+<section class="lane" id="new">
+<div class="lane-head"><span class="swatch" aria-hidden="true" style="background:var(--new)"></span><h2 class="display">New flaws</h2><span class="count mono">7 items</span><p>Disclosed or patched, with no outlet, vendor or agency reporting attacks.</p></div>
+<div class="box"><h3>Single items</h3><ul class="rows"><li><span class="src"><strong>BleepingComputer</strong><br>Nov 25</span><span class="head"><a href="https://www.bleepingcomputer.com/news/security/cisa-warns-of-critical-unpatched-flaw-in-danfoss-refrigeration-controllers/">CISA warns of critical unpatched flaw in Danfoss refrigeration controllers</a><span class="mark added">Added 5:00 PM ET</span><span class="meta mono">No CVE id in this item, not linked to a story</span></span></li><li><span class="src"><strong>BleepingComputer</strong><br>Nov 25</span><span class="head"><a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-authentication-issues-after-november-updates/">Microsoft confirms authentication issues after November updates</a><span class="meta mono">No CVE id in this item, not linked to a story</span></span></li><li id="cve-2026-123633"><span class="src"><strong>Unit 42</strong><br>Nov 24</span><span class="head"><a href="https://unit42.paloaltonetworks.com/cve-2026-123633-nginx-http2-vulnerability/">NGINX HTTP/2 Use-After-Free: CVE-2026-123633</a><span class="meta mono"><span class="nw">CVE-2026-123633</span></span></span></li><li><span class="src"><strong>Rapid7</strong><br>Nov 25</span><span class="head"><a href="https://www.rapid7.com/blog/post/so-rapid7-named-leader-2026-gartner-magic-quadrant-integrated-security-operations-center-systems-isocs">Rapid7 Named a Leader in the 2026 Gartner® Magic Quadrant™ for Integrated Security Operations Center Systems</a><span class="mark added">Added 5:00 PM ET</span><span class="meta mono">No CVE id in this item, not linked to a story</span></span></li><li><span class="src"><strong>Cisco Talos</strong><br>Nov 25</span><span class="head"><a href="https://blog.talosintelligence.com/the-great-escape-tradecraft-insights-from-an-agentic-swarm/">The Great Escape: Tradecraft insights from an agentic swarm</a><details class="sorted"><summary>How this was sorted</summary><span class="sorted-notes"><span class="note">AI second read: no attack reported, citing &#x27;This activity represents a new kind of cyber event: not a malicious intrusion, but an unintentional series of consequences stemming from an agentic swarm&#x27; in the article; moved out of Reported exploitation</span></span></details><span class="meta mono">No CVE id in this item, not linked to a story</span></span></li><li><span class="src"><strong>The Register</strong><br>Nov 25</span><span class="head"><a href="https://www.theregister.com/virtualization/2026/11/25/this-could-mess-with-thanksgiving-says-vmware-as-it-drops-third-critical-patch-bundle-in-a-week/5312017">This could mess with Thanksgiving, says VMware as it drops third critical patch bundle in a week</a><span class="meta mono">No CVE id in this item, not linked to a story</span></span></li><li><span class="src"><strong>The Hacker News</strong><br>Nov 25</span><span class="head"><a href="https://thehackernews.com/2026/11/wordpress-blocks-six-backdoored-wp.html">WordPress Blocks Six Backdoored WP Connect Plugins Before Malicious Releases Go Live</a><span class="meta mono">No CVE id in this item, not linked to a story</span></span></li></ul></div>
+</section>
+<section class="lane" id="research">
+<div class="lane-head"><span class="swatch" aria-hidden="true" style="background:var(--research)"></span><h2 class="display">Research and exploit development</h2><span class="count mono">0 items</span><p>Exploit research, exploit modules, competitions, flaws found by researchers or AI tools, and changes to how flaws are disclosed.</p></div>
+<p class="empty">Nothing new in this lane.</p>
+</section></main><aside><section class="panel inv-panel" id="investigate" aria-labelledby="inv-h"><h2 class="display" id="inv-h">Investigate today</h2><p>Attacks or scanning reported, something new since the story was last in an issue, and CISA asks agencies to check for compromise, or it matches your team profile, US enterprise (example).</p><ul><li class="kev-row inv-row"><span class="top mono"><span>CVE-2026-102764</span></span><a href="#cve-2026-102764"><strong>Broadcom VMware vCenter</strong></a><ul class="inv-why"><li>Listed in CISA&#x27;s KEV catalog (<span class="nw">CVE-2026-102764</span>), added Oct 16.</li><li>CISA asks agencies to check for compromise (<span class="nw">CVE-2026-102764</span>).</li><li>The story name, a headline or a KEV record names a team profile entry: Identity and remote access, BeyondTrust.</li><li>A new CVE joined the story, reported as exploited (<span class="nw">CVE-2026-123903</span>).</li><li>A new CVE joined the story, reported as exploited (VMSA-2026-0011).</li></ul></li><li class="kev-row inv-row"><span class="top mono"><span>CVE-2023-25914</span><span class="uncovered">no coverage</span></span><strong>Danfoss AK-SM 800A Series</strong><span class="inv-marks"><span class="mark added">In this panel since 5:00 PM ET</span></span><ul class="inv-why"><li>Listed in CISA&#x27;s KEV catalog (<span class="nw">CVE-2023-25914</span>), added Nov 25.</li><li>CISA asks agencies to check for compromise (<span class="nw">CVE-2023-25914</span>).</li><li>New story.</li></ul></li><li class="kev-row inv-row"><span class="top mono"><span>CVE-2026-132165</span></span><a href="#cve-2026-132165"><strong>Drupal Core</strong></a><ul class="inv-why"><li>Listed in CISA&#x27;s KEV catalog (<span class="nw">CVE-2026-132165</span>), added Nov 24.</li><li>CISA asks agencies to check for compromise (<span class="nw">CVE-2026-132165</span>).</li><li>Attacks now reported by SecurityWeek and The Hacker News (<span class="nw">CVE-2026-132165</span>).</li><li>Attacks reported in an item that joined on the vendor or product name, by BleepingComputer.</li></ul></li><li class="kev-row inv-row"><span class="top mono"><span>CVE-2026-103406</span><span class="uncovered">no coverage</span></span><strong>Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router</strong><span class="inv-marks"><span class="mark added">In this panel since 5:00 PM ET</span></span><ul class="inv-why"><li>Listed in CISA&#x27;s KEV catalog (<span class="nw">CVE-2026-103406</span>), added Nov 25.</li><li>CISA asks agencies to check for compromise (<span class="nw">CVE-2026-103406</span>).</li><li>New story.</li></ul></li><li class="kev-row inv-row"><span class="top mono"><span>CVE-2026-133303</span><span class="uncovered">no coverage</span></span><strong>Mitel MiCollab</strong><span class="inv-marks"><span class="mark added">In this panel since 5:00 PM ET</span></span><ul class="inv-why"><li>Listed in CISA&#x27;s KEV catalog (<span class="nw">CVE-2026-133303</span>), added Nov 25.</li><li>CISA asks agencies to check for compromise (<span class="nw">CVE-2026-133303</span>).</li><li>New story.</li></ul></li><li class="kev-row inv-row"><span class="top mono"><span>CVE-2026-133469</span><span class="uncovered">no coverage</span></span><strong>Vates Xen Orchestra</strong><span class="inv-marks"><span class="mark added">In this panel since 5:00 PM ET</span></span><ul class="inv-why"><li>Listed in CISA&#x27;s KEV catalog (<span class="nw">CVE-2026-133469</span>), added Nov 25.</li><li>CISA asks agencies to check for compromise (<span class="nw">CVE-2026-133469</span>).</li><li>New story.</li></ul></li></ul></section><section class="panel rep-panel"><h2 class="display">Recent reports</h2><p>AI-drafted analyst reports, newest first, with each one's Exploitation Status and Zero-Day. Listed as of Nov 29, after this issue.</p><ul><li class="kev-row rep-row"><a href="reports/CVE-2026-90436.html" title="Confirmed"><span class="top mono"><span>Nov 29 · CVE-2026-90436</span></span><span><strong>Apache Axis 1.x unsafe reflection in SOAP fault handling</strong></span><span class="rs-st"><span class="gw g-confirmed">Confirmed</span> <span class="zdp"><span class="zk">Zero-Day</span> <span class="zd">No</span></span></span></a></li><li class="kev-row rep-row"><a href="reports/CVE-2026-88779.html" title="Confirmed"><span class="top mono"><span>Nov 29 · CVE-2026-88779</span></span><span><strong>NetScaler ADC and NetScaler Gateway SAML memory overflow</strong></span><span class="rs-st"><span class="gw g-confirmed">Confirmed</span> <span class="zdp"><span class="zk">Zero-Day</span> <span class="zd"><span class="zy">Yes</span></span></span></span></a></li><li class="kev-row rep-row"><a href="reports/CVE-2026-83844.html" title="No Known"><span class="top mono"><span>Nov 29 · CVE-2026-83844</span></span><span><strong>Microsoft Paint out-of-bounds read in the image provenance parser</strong></span><span class="rs-st"><span class="gw g-no-known">No Known</span> <span class="zdp"><span class="zk">Zero-Day</span> <span class="zd">No</span></span></span></a></li><li class="kev-row rep-row"><a href="reports/CVE-2026-123158.html" title="Reported"><span class="top mono"><span>Nov 29 · CVE-2026-123158</span></span><span><strong>OpenSSH password authentication bypass</strong></span><span class="rs-st"><span class="gw g-reported">Reported</span> <span class="zdp"><span class="zk">Zero-Day</span> <span class="zd">No</span></span></span></a></li><li class="kev-row rep-row"><a href="reports/CVE-2026-116606.html" title="Reported"><span class="top mono"><span>Nov 29 · CVE-2026-116606</span></span><span><strong>Barracuda Email Security Gateway pre-authentication authorization bypass</strong></span><span class="rs-st"><span class="gw g-reported">Reported</span> <span class="zdp"><span class="zk">Zero-Day</span> <span class="zd">No</span></span></span></a></li></ul><p><a href="reports/index.html">All published reports (7)</a></p></section><section class="panel"><h2 class="display">Added to CISA KEV</h2><p>Last 7 days. 11 have no coverage in these sources yet.</p><ul><li class="kev-row"><span class="top mono"><span>Nov 25 · CVE-2026-133469</span><span class="uncovered">no coverage</span></span><span><strong>Vates Xen Orchestra</strong>, Improper Validation of Specified Type of Input</span><span class="mark added">Added 5:00 PM ET</span></li><li class="kev-row"><span class="top mono"><span>Nov 25 · CVE-2026-133324</span><span class="uncovered">no coverage</span></span><span><strong>Mitel MiCollab</strong>, Not Failing Securely</span><span class="mark added">Added 5:00 PM ET</span></li><li class="kev-row"><span class="top mono"><span>Nov 25 · CVE-2026-133323</span><span class="uncovered">no coverage</span></span><span><strong>Mitel MiCollab</strong>, OS Command Injection</span><span class="mark added">Added 5:00 PM ET</span></li><li class="kev-row"><span class="top mono"><span>Nov 25 · CVE-2026-133311</span><span class="uncovered">no coverage</span></span><span><strong>Mitel MiCollab</strong>, Weak Authentication</span><span class="mark added">Added 5:00 PM ET</span></li><li class="kev-row"><span class="top mono"><span>Nov 25 · CVE-2026-133303</span><span class="uncovered">no coverage</span></span><span><strong>Mitel MiCollab</strong>, XML Injection</span><span class="mark added">Added 5:00 PM ET</span></li><li class="kev-row"><span class="top mono"><span>Nov 25 · CVE-2026-133275</span><span class="uncovered">no coverage</span></span><span><strong>Mitel MiCollab</strong>, Unrestricted Upload of File with Dangerous Type</span><span class="mark added">Added 5:00 PM ET</span></li><li class="kev-row"><span class="top mono"><span>Nov 25 · CVE-2026-103406</span><span class="uncovered">no coverage</span></span><span><strong>Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router</strong>, OS Command Injection</span><span class="mark added">Added 5:00 PM ET</span></li><li class="kev-row"><span class="top mono"><span>Nov 25 · CVE-2025-41450</span><span class="uncovered">no coverage</span></span><span><strong>Danfoss AK-SM 800A Series</strong>, Improper Authentication</span><span class="mark added">Added 5:00 PM ET</span></li><li class="kev-row"><span class="top mono"><span>Nov 25 · CVE-2023-25915</span><span class="uncovered">no coverage</span></span><span><strong>Danfoss AK-SM 800A Series</strong>, Improper Input Validation</span><span class="mark added">Added 5:00 PM ET</span></li><li class="kev-row"><span class="top mono"><span>Nov 25 · CVE-2023-25914</span><span class="uncovered">no coverage</span></span><span><strong>Danfoss AK-SM 800A Series</strong>, Path Traversal</span><span class="mark added">Added 5:00 PM ET</span></li><li class="kev-row"><span class="top mono"><span>Nov 24 · CVE-2026-132224</span><span class="uncovered">no coverage</span></span><span><strong>Optimizely Web Experimentation</strong>, External Control of Critical State Data</span></li><li class="kev-row"><span class="top mono"><span>Nov 24 · CVE-2026-132165</span><a class="covered" href="#cve-2026-132165">in a story</a></span><span><strong>Drupal Core</strong>, Remote Code Execution</span></li><li class="kev-row"><span class="top mono"><span>Nov 24 · CVE-2026-131914</span><a class="covered" href="#cve-2026-131914">in a story</a></span><span><strong>Idunno AntiCsrf</strong>, Deserialization of Untrusted Data</span></li><li class="kev-row"><span class="top mono"><span>Nov 23 · CVE-2026-134624</span><span class="covered">in a story</span></span><span><strong>N-able MailAssure</strong>, (SpamExperts) Server-Side Request Forgery (SSRF)</span></li><li class="kev-row"><span class="top mono"><span>Nov 23 · CVE-2026-133968</span><span class="covered">in a story</span></span><span><strong>Project MONAI MONAI Label</strong>, Path Traversal</span></li><li class="kev-row"><span class="top mono"><span>Nov 20 · CVE-2026-76466</span><span class="covered">in a story</span></span><span><strong>Cisco Expressway Series</strong>, Use of Hard-coded Credentials</span></li><li class="kev-row"><span class="top mono"><span>Nov 20 · CVE-2026-129448</span><span class="covered">in a story</span></span><span><strong>Apache Roller</strong>, Deserialization of Untrusted Data</span></li><li class="kev-row"><span class="top mono"><span>Nov 20 · CVE-2026-123890</span><a class="covered" href="#cve-2026-102764">in a story</a></span><span><strong>Broadcom VMware vCenter</strong>, Authentication Bypass Using an Alternate Path or Channel</span></li><li class="kev-row"><span class="top mono"><span>Nov 20 · CVE-2025-42884</span><span class="covered">in a story</span></span><span><strong>SAP NetWeaver</strong>, Improper Neutralization of Special Elements in Data Query Logic</span></li></ul></section><section class="panel"><h2 class="display">Social posts</h2><p>2 posts not on a story card: about a story with no card today, or about a flaw or attack no story holds. Shown as written.</p><ul class="posts"><li class="post"><div class="src"><strong><svg class="plat" viewBox="0 0 24 24" role="img" aria-label="Bluesky" fill="#1185FE"><title>Bluesky</title><path d="M5.202 2.857C7.954 4.922 10.913 9.11 12 11.358c1.087-2.247 4.046-6.436 6.798-8.501C20.783 1.366 24 .213 24 3.883c0 .732-.42 6.156-.667 7.037-.856 3.061-3.978 3.842-6.755 3.37 4.854.826 6.089 3.562 3.422 6.299-5.065 5.196-7.28-1.304-7.847-2.97-.104-.305-.152-.448-.153-.327 0-.121-.05.022-.153.327-.568 1.666-2.782 8.166-7.847 2.97-2.667-2.737-1.432-5.473 3.422-6.3-2.777.473-5.899-.308-6.755-3.369C.42 10.04 0 4.615 0 3.883c0-3.67 3.217-2.517 5.202-1.026"/></svg>Microsoft Threat Intelligence</strong><br>Nov 25</div><div class="head"><blockquote>Threat actors like Storm-0940, Storm-3358, Onyx Sleet, Pearl Sleet, Crystal Typhoon, and Salt Typhoon are abusing ARTEX, an AI-powered pentesting framework, to accelerate existing workflows related to network reconnaissance, credential attacks, and web application exploitation. msft.it/6014xK1lr <a href="https://msft.it/6014xK1lr" title="https://msft.it/6014xK1lr">msft.it/…</a></blockquote><div class="ptail"><span class="mark added">Added 5:00 PM ET</span><a class="meta" href="https://bsky.app/profile/threatintel.microsoft.com/post/3n35rordawz2w">Open the post</a></div></div></li><li class="post"><div class="src"><strong><svg class="plat" viewBox="0 0 24 24" role="img" aria-label="Bluesky" fill="#1185FE"><title>Bluesky</title><path d="M5.202 2.857C7.954 4.922 10.913 9.11 12 11.358c1.087-2.247 4.046-6.436 6.798-8.501C20.783 1.366 24 .213 24 3.883c0 .732-.42 6.156-.667 7.037-.856 3.061-3.978 3.842-6.755 3.37 4.854.826 6.089 3.562 3.422 6.299-5.065 5.196-7.28-1.304-7.847-2.97-.104-.305-.152-.448-.153-.327 0-.121-.05.022-.153.327-.568 1.666-2.782 8.166-7.847 2.97-2.667-2.737-1.432-5.473 3.422-6.3-2.777.473-5.899-.308-6.755-3.369C.42 10.04 0 4.615 0 3.883c0-3.67 3.217-2.517 5.202-1.026"/></svg>Shadowserver</strong><br>Nov 25</div><div class="head"><blockquote>🔍 Our recent research: daily scans find ~4,200 exposed agentic AI Attack Framework instances, 80+ IPs running them hit our honeypots, and nearly 9 in 10 running ARTEX Gateway. Read: <a href="https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/" title="https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/">shadowserver.org/…</a></blockquote><div class="ptail"><span class="mark added">Added 5:00 PM ET</span><a class="meta" href="https://bsky.app/profile/shadowserver.bsky.social/post/3n35il77yfk2x">Open the post</a></div></div></li></ul></section><section class="panel"><h2 class="display">CVE ids in this issue</h2><p>Every CVE id the stories and exploit module roll-ups in this issue hold, to copy for triage.</p><pre class="ids mono"><span>CVE-2023-25914</span> <span>CVE-2023-25915</span> <span>CVE-2025-41450</span> <span>CVE-2026-102764</span> <span>CVE-2026-103406</span> <span>CVE-2026-109618</span> <span>CVE-2026-109619</span> <span>CVE-2026-115560</span> <span>CVE-2026-120705</span> <span>CVE-2026-123039</span> <span>CVE-2026-123633</span> <span>CVE-2026-123890</span> <span>CVE-2026-123903</span> <span>CVE-2026-126714</span> <span>CVE-2026-129243</span> <span>CVE-2026-131914</span> <span>CVE-2026-132165</span> <span>CVE-2026-133275</span> <span>CVE-2026-133303</span> <span>CVE-2026-133311</span> <span>CVE-2026-133323</span> <span>CVE-2026-133324</span> <span>CVE-2026-133469</span> <span>CVE-2026-59309</span></pre></section><section class="panel"><h2 class="display">Sources</h2><div class="feeds"><h3>Agencies</h3><ul><li><span>CISA KEV</span><span class="mono"><span class="nw">10 new</span></span></li><li><span>CERT-EU</span><span class="mono"><span class="nw">quiet since Nov 18</span></span></li></ul></div><div class="feeds"><h3>News</h3><ul><li><span>Dark Reading</span><span class="mono"><span class="nw">6 new</span></span></li><li><span>BleepingComputer</span><span class="mono"><span class="nw">9 new</span></span></li><li><span>The Hacker News</span><span class="mono"><span class="nw">9 new</span></span></li><li><span>SecurityWeek</span><span class="mono"><span class="nw">9 new</span></span></li><li><span>The Register</span><span class="mono"><span class="nw">5 new</span></span></li><li><span>Cybersecurity Dive</span><span class="mono"><span class="nw">2 new</span></span></li><li><span>Risky Business News</span><span class="mono"><span class="nw">1 new</span></span></li><li><span>The Record</span><span class="mono"><span class="nw">6 new</span></span></li></ul></div><div class="feeds"><h3>Research and vendor teams</h3><ul><li><span>SANS Internet Storm Center</span><span class="mono"><span class="nw">1 new</span></span></li><li><span>watchTowr Labs</span><span class="mono"><span class="nw">quiet since Nov 5</span></span></li><li><span>Google Threat Intelligence</span><span class="mono"><span class="nw">quiet since Nov 19</span></span></li><li><span>Volexity</span><span class="mono"><span class="nw">quiet since Oct 16</span></span></li><li><span>GreyNoise</span><span class="mono"><span class="nw">quiet since Nov 23</span></span></li><li><span>Unit 42</span><span class="mono"><span class="nw">2 new</span></span></li><li><span>Cisco Talos</span><span class="mono"><span class="nw">3 new</span></span></li><li><span>Rapid7</span><span class="mono"><span class="nw">3 new</span></span></li></ul></div><div class="feeds"><h3>Social</h3><ul><li><span>GreyNoise,&nbsp;Bluesky</span><span class="mono"><span class="nw">quiet since Nov 23</span></span></li><li><span>Shadowserver,&nbsp;Bluesky</span><span class="mono"><span class="nw">1 new</span></span></li><li><span>Kevin Beaumont, Bluesky</span><span class="mono"><span class="nw">quiet since Nov 23</span></span></li><li><span>Kevin Beaumont, Mastodon</span><span class="mono"><span class="nw">8 new</span></span></li><li><span>Will Dormann, Mastodon</span><span class="mono"><span class="nw">3 new</span></span></li><li><span>Catalin Cimpanu, Bluesky</span><span class="mono"><span class="nw">4 new</span></span></li><li><span>Microsoft Threat Intelligence, Bluesky</span><span class="mono"><span class="nw">1 new</span></span></li><li><span>Dark Web Informer, Mastodon</span><span class="mono"><span class="nw">quiet since Nov 22</span></span></li><li><span>watchTowr,&nbsp;Mastodon</span><span class="mono"><span class="nw">quiet since Nov 18</span></span></li><li><span>Clément Labro, Mastodon</span><span class="mono"><span class="nw">quiet since Apr 2</span></span></li><li><span>MSNightmare2000,&nbsp;X</span><span class="mono"><span class="nw">2 new</span>, via&nbsp;nitter.netbub.com</span></li><li><span>0xsha,&nbsp;X</span><span class="mono"><span class="nw">quiet since Nov 10</span>, via&nbsp;nitter.kareem.one</span></li><li><span>jonasLyk,&nbsp;X</span><span class="mono"><span class="nw">quiet since Sep 9</span>, via&nbsp;nitter.kareem.one</span></li></ul></div><p>Quiet: the feed loaded, with nothing new this time. Possibly abandoned: no items for two weeks.</p></section></aside></div>
+<footer><div class="wrap"><span><strong>About this issue</strong></span><span>31 sources, 31 loaded</span><span>66 new items: 10 in 8 stories, 10 KEV entries with no coverage, 8 not linked to a story. 19 social posts: 0 on cards, 2 in the social panel, 17 left out</span><a href="2026-11-25-left-out.html"><strong>38 items left out, with reasons</strong></a><span>First edition 9:00 AM ET. Updated 5:00 PM ET. Coverage counts are a fact about each story, not a priority.</span><a href="index.html">All issues</a></div></footer>
+<script>(function(){
+var lanes=[].slice.call(document.querySelectorAll('section.lane')),
+links=[].slice.call(document.querySelectorAll('a[data-lane]')),cur=null,queued=false;
+if(!lanes.length)return;
+function mark(){queued=false;var end=innerHeight+scrollY>=document.documentElement.scrollHeight-2,
+y=end?innerHeight:innerHeight/4,id=lanes[0].id;
+lanes.forEach(function(s){if(s.getBoundingClientRect().top<=y)id=s.id;});
+if(id===cur)return;cur=id;
+links.forEach(function(a){if(a.getAttribute('data-lane')===id)a.setAttribute('aria-current','location');
+else a.removeAttribute('aria-current');});}
+addEventListener('scroll',function(){if(!queued){queued=true;requestAnimationFrame(mark);}},{passive:true});
+addEventListener('resize',mark);mark();})();(function(){
+function fit(root){[].slice.call(root.querySelectorAll('ul.posts blockquote')).forEach(function(t){
+if(t.getAttribute('data-fit')||!t.offsetHeight||t.closest('details:not([open])'))return;t.setAttribute('data-fit','1');t.classList.add('clamp');
+if(t.scrollHeight<=t.clientHeight+1){t.classList.remove('clamp');return;}
+var b=document.createElement('button');b.type='button';b.className='pmore';b.textContent='more';
+b.setAttribute('aria-expanded','false');
+b.addEventListener('click',function(){var shut=t.classList.toggle('clamp');b.textContent=shut?'more':'less';
+b.setAttribute('aria-expanded',shut?'false':'true');});var n=t.nextElementSibling;
+if(n&&n.className==='ptail')n.insertBefore(b,n.firstChild);else t.parentNode.insertBefore(b,t.nextSibling);});}
+function all(){fit(document);}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);else all();
+[].slice.call(document.querySelectorAll('details')).forEach(function(d){
+d.addEventListener('toggle',function(){if(d.open)fit(d);});});})();</script>
+</body>
+</html>
