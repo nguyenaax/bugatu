@@ -68,6 +68,9 @@ CODE_EXT = ('.py', '.json', '.js', '.mjs', '.css', '.yml', '.yaml', '.toml', '.c
             '.ps1', '.bat', '.xml', '.csv', '.tsv', '.jsonl', '.lock')
 # files read for the key and private-value rules only: binary formats, which a text rule
 # would misread as noise
+# the workflow diagram public_render.py copies from docs/ beside the issue pages, which the
+# README links on the Pages site (public_render.WORKFLOW_PAGE; a test keeps the two equal)
+WORKFLOW_PAGE = 'bugatu-workflow.html'
 BINARY_EXT = ('.png', '.webp', '.jpg', '.jpeg', '.gif', '.ico', '.pdf', '.woff', '.woff2', '.ttf', '.otf',
               '.zip', '.gz')
 
@@ -376,8 +379,13 @@ BLOCK_TAG = re.compile(r'(?i)</?(?:p|li|ul|ol|div|br|h[1-6]|tr|td|th|table|secti
 def snapshot_page(folder, rel):
     """True for a rendered snapshot page: under a site/ or fixtures/ folder (any case), or
     under a folder, the scanned folder included, that holds snapshot.json."""
-    parts = rel.replace(os.sep, '/').split('/')[:-1]
+    path = rel.replace(os.sep, '/').split('/')
+    parts = path[:-1]
     lower = {s.lower() for s in parts}
+    if path[-1].lower() == WORKFLOW_PAGE:
+        # the docs page the render copies beside the issues: prose wherever it sits, so the
+        # site/ copy gets the research rules its docs/ twin gets (security review, 2026-12-02)
+        return False
     if 'docs' in lower:
         # a docs page is never a snapshot page, whatever snapshot.json sits above it (the
         # code recheck, 2026-12-01: one at the scanned root exempted docs/ too)
@@ -731,6 +739,9 @@ def snapshot_check(folder):
         for page in ('%s.html' % d, issue.left_out_name(d), issue.week_page(d)):
             if not os.path.isfile(os.path.join(folder, page)):
                 out.append(Finding(page, 0, 'missing-page', 'the snapshot lists %s, but this page is missing' % d))
+    if not os.path.isfile(os.path.join(folder, WORKFLOW_PAGE)):
+        # the README links it on the Pages site, and the link check skips absolute links
+        out.append(Finding(WORKFLOW_PAGE, 0, 'missing-page', 'the workflow diagram the README links is missing'))
     return out
 
 

@@ -2,6 +2,7 @@
   "_comment": "The ship list for the Bugatu public showcase (spec F2, F3): every file git tracks under threat-media-digest/, as a path from that folder, marked ship or private. An entry ending in / covers everything under that folder. test_public_render.py fails when a tracked file is on neither list, is on both, or when an entry matches no tracked file. Only 'ship' paths go into the public repo; the saved state/, the private digests/ pages and the desk are never tracked, so they never appear here.",
   "ship": [
     "README.md",
+    "assets/bugatu-workflow.png",
     "assets/bugatu.webp",
     "assets/sample-card-2026-10-31.png",
     "docs/bugatu-workflow.html",

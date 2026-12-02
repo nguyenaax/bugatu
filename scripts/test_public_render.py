@@ -181,7 +181,8 @@ def make_source_repo():
     showcase as the plan's PR 3 marks them, so the filter finds nothing to remove), with a
     planted page and a preview.html committed under digests/ that must never reach the
     output (LOW C), then commit 2, which marks the X feeds private, for the filter
-    refusal."""
+    refusal, and changes the workflow page, so a copy from the wrong commit shows; and
+    commit 3, off commit 1, with no workflow page, for its refusal."""
     root = os.path.join(TMP, 'source')
     tmd = os.path.join(root, 'threat-media-digest')
     tracked_copy(tmd)
@@ -198,12 +199,19 @@ def make_source_repo():
     if not {'threat-media-digest/digests/planted.html', 'threat-media-digest/digests/preview.html'} <= set(planted):
         raise RuntimeError('the planted pages are not committed in the fake source repo: %s' % planted)
     set_x_showcase(feeds_path, False)
+    flow = os.path.join(tmd, 'docs', 'bugatu-workflow.html')
+    with open(flow, 'a', encoding='utf-8', newline='') as f:
+        f.write('<!-- commit 2 -->\n')
     git(root, 'commit', '-qam', 'X feeds private')
     second = git(root, 'rev-parse', 'HEAD')
     if second == first:
         raise RuntimeError('the fake source repo has no second commit')
+    git(root, 'checkout', '-q', first)
+    git(root, 'rm', '-q', 'threat-media-digest/docs/bugatu-workflow.html')
+    git(root, 'commit', '-qm', 'no workflow page')
+    third = git(root, 'rev-parse', 'HEAD')
     git(root, 'checkout', '-q', first)   # a clean tree at commit 1
-    return root, first, second
+    return root, first, second, third
 
 
 def make_reports_clone(name='cve-reports', url=published.REPO_URL):
@@ -260,12 +268,12 @@ def listing(folder):
     return out
 
 
-SOURCE = CLONE = STATE = DIGESTS = COMMIT1 = COMMIT2 = REMOVALS_FILE = None
+SOURCE = CLONE = STATE = DIGESTS = COMMIT1 = COMMIT2 = COMMIT3 = REMOVALS_FILE = None
 
 
 def setup():
-    global SOURCE, CLONE, STATE, DIGESTS, COMMIT1, COMMIT2, REMOVALS_FILE
-    SOURCE, COMMIT1, COMMIT2 = make_source_repo()
+    global SOURCE, CLONE, STATE, DIGESTS, COMMIT1, COMMIT2, COMMIT3, REMOVALS_FILE
+    SOURCE, COMMIT1, COMMIT2, COMMIT3 = make_source_repo()
     CLONE = make_reports_clone()
     STATE, DIGESTS = make_live_state()
     REMOVALS_FILE = os.path.join(TMP, 'removals.json')
@@ -334,8 +342,18 @@ def the_render():
     pr = mod('public_render')
     want = pr.expected_pages([FIRST, LAST], {REPORTED})
     got = listing(out)
-    check('P1: the output holds the expected pages and snapshot.json, nothing else',
-          got == set(want) | {'snapshot.json'}, sorted(got ^ (set(want) | {'snapshot.json'})))
+    extra = {'snapshot.json', pr.WORKFLOW_PAGE}
+    check('P1: the output holds the expected pages, snapshot.json and the workflow page, nothing else',
+          got == set(want) | extra, sorted(got ^ (set(want) | extra)))
+    def committed(commit):
+        return subprocess.run(['git', 'show', '%s:threat-media-digest/docs/%s' % (commit, pr.WORKFLOW_PAGE)],
+                              cwd=SOURCE, capture_output=True, check=True).stdout
+    shipped = b''
+    if os.path.isfile(os.path.join(out, pr.WORKFLOW_PAGE)):
+        with open(os.path.join(out, pr.WORKFLOW_PAGE), 'rb') as f:
+            shipped = f.read()
+    check('P1, R4: the workflow page is the docs page of the rendered commit, byte for byte, not another '
+          "commit's", shipped == committed(COMMIT1) and shipped != committed(COMMIT2))
     check('P2: no page for a day outside the range', not any(d in n for n in got for d in (BEFORE, AFTER)),
           sorted(got))
     check('LOW C: a page committed under digests/ never reaches the output',
@@ -468,6 +486,10 @@ def refusals():
     # L4, feeds.json: a commit whose feeds.json marks a feed private stops the build
     refused('L4: a feeds.json the showcase filter would change is refused', 'r-feeds', 'feeds.json',
             commit=COMMIT2)
+
+    # a commit with no workflow page: the README would link a page that is not there
+    refused('a commit with no docs/bugatu-workflow.html is refused, and nothing is written', 'r-noflow',
+            'bugatu-workflow.html', commit=COMMIT3)
 
     # L4, each issue: feeds.json passes at COMMIT1, and the issue itself is what the filter
     # stops on, since it names a feed no feeds.json knows (a private feed deleted instead of

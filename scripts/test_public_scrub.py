@@ -270,6 +270,13 @@ def research_rules():
     got = [f.rule for f in pc.leak_check(folder, [PRIVATE_NAME], set(), {RESEARCH_CVE}, ['Acme2Shell'])]
     check('research rule: a snapshot page in site/ is still held to the page rules only',
           'research-name' not in got, got)
+    # the workflow page copied into site/ is read as prose there too (security review, 2026-12-02)
+    folder = os.path.join(TMP, 'res-site-flow')
+    write(os.path.join(folder, 'site', 'snapshot.json'), '{}')
+    write(os.path.join(folder, 'site', pc.WORKFLOW_PAGE), '<p>%s</p>' % one_line)
+    got = [f.rule for f in pc.leak_check(folder, [PRIVATE_NAME], set(), {RESEARCH_CVE}, ['Acme2Shell'])]
+    check('research rule: the workflow page under site/ beside snapshot.json gets the research rules',
+          'research-name' in got, got)
     # a render's output folder: pages at its root and in reports/, beside snapshot.json
     folder = os.path.join(TMP, 'res-render-out')
     write(os.path.join(folder, 'snapshot.json'), '{}')
@@ -512,7 +519,7 @@ def snapshot_gate():
     days = ['2026-11-21', '2026-11-22']
     issue = mod('issue')
     pages = sorted({p for d in days for p in ('%s.html' % d, issue.left_out_name(d), issue.week_page(d))}
-                   | {'weekly.html', 'index.html'})
+                   | {'weekly.html', 'index.html', pc.WORKFLOW_PAGE})
     good = {'skills_commit': sha, 'gate_commit': sha, 'from': days[0], 'to': days[-1], 'issues': days,
             'reports_commit': 'b' * 40, 'rendered': '2026-11-30'}
     found = pc.snapshot_check(snapshot_folder('good', good, pages))
@@ -528,6 +535,12 @@ def snapshot_gate():
     check('snapshot gate: an issue without its Left out page is a missing-page finding',
           [(f.rule, f.path) for f in found] == [('missing-page', '2026-11-22-left-out.html')],
           [tuple(f) for f in found])
+    found = pc.snapshot_check(snapshot_folder('no-flow', good, [p for p in pages if p != pc.WORKFLOW_PAGE]))
+    check('snapshot gate: a snapshot without the workflow page the README links is a missing-page finding',
+          [(f.rule, f.path) for f in found] == [('missing-page', pc.WORKFLOW_PAGE)], [tuple(f) for f in found])
+    pr = mod('public_render')
+    check('the gate and the render name the same workflow page', pc.WORKFLOW_PAGE == pr.WORKFLOW_PAGE,
+          (pc.WORKFLOW_PAGE, pr.WORKFLOW_PAGE))
     for label, change, rule in (
             ('a skills commit with a trailing newline', {'skills_commit': sha + '\n', 'gate_commit': sha + '\n'},
              'commit-mismatch'),

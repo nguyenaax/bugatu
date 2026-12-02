@@ -16,7 +16,9 @@ It never renders in the live checkout and never writes to the live state. In ord
 4. runs digest.py --rerender in the copy as its own process, with every DIGEST_ setting
    of the caller dropped and DIGEST_PUBLIC and DIGEST_REPORTS_REPO set (R2, R3);
 5. copies out only the expected pages (P1, P2), checks that no removed sentence or post
-   is left on them, and writes snapshot.json: both commits and the render date (R4);
+   is left on them, copies docs/bugatu-workflow.html beside them as committed, so the
+   README can link the diagram on the Pages site, and writes snapshot.json: both commits
+   and the render date (R4);
 6. hashes the live state/ and digests/ before and after, and fails if either changed (R1).
 Any refusal raises RenderRefused and leaves the output folder as it found it.
 
@@ -44,6 +46,7 @@ import showcase  # noqa: E402
 SUBDIR = 'threat-media-digest'
 DEFAULT_FROM, DEFAULT_TO = '2026-10-31', '2026-11-28'
 WEEK_BRIEF = 'week_brief'
+WORKFLOW_PAGE = 'bugatu-workflow.html'   # docs/ page copied beside the issues (README link)
 
 
 class RenderRefused(RuntimeError):
@@ -458,6 +461,12 @@ def build(source, commit, live_state, live_digests, first, last, reports_clone, 
             os.makedirs(os.path.dirname(dest), exist_ok=True)
             with io.open(dest, 'w', encoding='utf-8', newline='') as f:
                 f.write(texts[p])
+        # the workflow diagram, as committed, so the README can link it on the Pages site
+        # (GitHub shows a docs/ HTML file as source); it links nowhere, so it needs no rewrite
+        flow = os.path.join(tree, 'docs', WORKFLOW_PAGE)
+        if not os.path.isfile(flow):
+            raise RenderRefused('commit %s has no %s/docs/%s' % (skills_commit, SUBDIR, WORKFLOW_PAGE))
+        shutil.copyfile(flow, os.path.join(out, WORKFLOW_PAGE))
         write_json(os.path.join(out, 'snapshot.json'), snap)
 
         # 6. the live state and pages are as they were, after every write (R1)

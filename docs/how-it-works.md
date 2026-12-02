@@ -2,9 +2,13 @@
 
 The engineering detail behind [the README](../README.md): how to run it, where state
 lives, and every rule the digest applies, with the real cases that shaped them.
-For the whole daily run on one page, open [bugatu-workflow.html](bugatu-workflow.html)
-in a browser: a flow diagram drawn from this file and the README as of 2026-11-19,
-before the afternoon update (see The afternoon update below).
+For the whole daily run on one page, open
+[the workflow page](https://nguyenaax.github.io/bugatu/bugatu-workflow.html) on the
+snapshot site, or [bugatu-workflow.html](bugatu-workflow.html) here in a browser: a
+flow diagram drawn from this file and the README as of 2026-11-19 and updated for the
+5 PM run on 2026-11-23 (see The afternoon update below).
+
+'The analyst' in this file is the author, who built Bugatu and reads it every day.
 
 Some sections describe parts that run only on the analyst's own computer: the research
 layer and the desk, the update queue and `--leads`, and the boundary with the CVE
@@ -2768,6 +2772,51 @@ the digest points at it.
 The first run of the queue surfaced Parallels Desktop, BragJack, Shai-Hulud and
 CrowdSec as real coverage with no matching key. Curating from it is the analyst's job;
 the digest only shows the candidates.
+
+## Known gaps in detail
+
+The README lists the main gaps in short. These are the cases behind them, and the
+smaller operational gaps it leaves to this page.
+
+- **CVE ids come mostly from one outlet's feed.** The 2026-10-31 run left 12 of its 23
+  news items unlinked to a story. Three of its splits were fixed that day and the saved
+  issue regrouped: Drupal Commerce had shown as three rows, only one with its CVE; a
+  TeamViewer headline had sat beside its own story; and BleepingComputer's 'CISA says
+  max severity GitLab flaw now exploited' had sat beside the GitLab KEV story. What still
+  stays apart is a headline that names only a vendor with many products and no CISA
+  listing, because on the backfill run that join would have put a Google AI benchmark
+  piece into the Google Brotli story. Since 2026-11-11 a story grouped by vendor and
+  product alone has its articles read for the CVE each names first, early and most
+  often, after three outlets' pieces on a Chrome zero-day sat on a card reading 'No CVE
+  id in coverage' while every article named the id. Since 2026-11-12 an item no story
+  holds that reports attacks or probing is read the same way: SecurityWeek's 'Recently
+  Patched Barracuda Vulnerabilities Exploited in Attacks' had no id in its feed text, so
+  it sat as a row under Reported exploitation while the Barracuda ESG story, listed in
+  KEV, stayed under New flaws.
+- **Incidents with no id are grouped by a model, not a rule.** Four outlets' reports on
+  the trojanized Claude Code extension were four rows under Supply chain on 2026-10-31,
+  because a key for them would have pulled them into an unrelated Anthropic story. The
+  AI grouping added that day made them one card on the terms 'Claude Code' and
+  'Cursor'; the same test grouped two WordPress pieces on 'WordPress' alone.
+- **A softer join can bring in a second flaw.** In the 2026-10-31 issue,
+  BleepingComputer's Linux kernel MPTCP flaw joined the KEV story for a different kernel
+  CVE on the product name Linux Kernel, which filed it in that story's lane.
+- **Two runs a day.** Until 2026-11-23 there was one run a day: the first reports on the
+  trojanized Claude Code extension came out after the 2026-10-30 issue was made, so they
+  appeared a day later.
+- **The scope gate reads very little text.** Kevin Beaumont's posts on the Claude Code
+  extension compromise went to the Left out page, because they named no flaw, while
+  Microsoft's post on the same incident reached the Social posts panel. Paid pieces are
+  a second case: The Hacker News marks partner content nowhere in its feed (all 50
+  items on 2026-11-01 carried one author line and no categories), so a partner piece
+  reads as news unless its headline gives it away.
+- **X instances come and go.** Of 23 Nitter instances probed on 2026-11-12, five served
+  full feeds; the big ones (nitter.net, xcancel.com) shut down in Aug and Sep 2026.
+  When none answers, the Sources panel says so and the issue goes out without those
+  posts. With one instance up, X posts still show but only for a CVE or flaw word.
+- **A busy account outruns its feed.** A profile feed holds about 20 posts. Dark Web
+  Informer posts about 28 a day, so a daily run misses some; the Sources panel marks a
+  feed that may have dropped posts since the last run.
 
 ## What the first runs taught
 

@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bugatu Daily Run</title>
+<style>
+/* Layout: one tall flow figure, pipeline down the middle in the order digest.py runs it, exits on the left, saved state and code checks on the right. Self-contained: system fonts, no outside requests. */
+:root {
+  /* Light theme toned down 2026-12-01 to match the issue pages (no white page or card): page and
+     card are the issue pages' #d5dbe2 and #e6eaef, tints, strokes and colored text darken with
+     them, every text token keeps at least 4.5:1 on what it sits on and outlines 3:1
+     (test_digest.py checks this block). */
+  --bg: #d5dbe2;
+  --surface: #e6eaef;
+  --fg: #1b2228;
+  --muted: #465261;
+  --line: #707c89;
+  --arrow: #5e6a76;
+  --accent: #0d6b67;
+  --accent-bg: #cbe3e0;
+  --model: #9a610c;
+  --model-bg: #efe0ba;
+  --exit-bg: #c9d0d8;
+  --red: #a3322b; --red-bg: #f1dad6;
+  --amber: #7f5008; --amber-bg: #efe0ba;
+  --blue: #2a5590; --blue-bg: #d3deec;
+  --grey: #465261; --grey-bg: #d3d9e1;
+  --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: Consolas, ui-monospace, "SF Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12171b; --surface: #1a2126; --fg: #e4e9ed; --muted: #9aa6b0; --line: #65727d; --arrow: #8794a0;
+    --accent: #4cc2bc; --accent-bg: #15302f; --model: #e0a54a; --model-bg: #2c2414; --exit-bg: #20272d;
+    --red: #ec7d73; --red-bg: #3a1f1c; --amber: #e3ad55; --amber-bg: #33280f; --blue: #82aee8; --blue-bg: #1b2a3e;
+    --grey: #9aa6b0; --grey-bg: #242c33; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12171b; --surface: #1a2126; --fg: #e4e9ed; --muted: #9aa6b0; --line: #65727d; --arrow: #8794a0;
+  --accent: #4cc2bc; --accent-bg: #15302f; --model: #e0a54a; --model-bg: #2c2414; --exit-bg: #20272d;
+  --red: #ec7d73; --red-bg: #3a1f1c; --amber: #e3ad55; --amber-bg: #33280f; --blue: #82aee8; --blue-bg: #1b2a3e;
+  --grey: #9aa6b0; --grey-bg: #242c33; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 15px; line-height: 1.55; margin: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 40px 16px 64px; }
+header { max-width: 68ch; display: grid; gap: 8px; margin-bottom: 28px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { font-size: 34px; line-height: 1.15; margin: 0; font-weight: 600; text-wrap: balance; }
+h2 { font-size: 19px; margin: 0 0 10px; font-weight: 600; text-wrap: balance; }
+p { margin: 0; }
+.lede { color: var(--muted); }
+code { font-family: var(--mono); font-size: .88em; background: var(--exit-bg); padding: 1px 5px; border-radius: 4px; white-space: nowrap; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 0 0 16px; padding: 0; list-style: none; font-size: 13px; color: var(--muted); }
+.legend li { display: flex; align-items: center; gap: 8px; }
+.sw { width: 26px; height: 16px; border-radius: 4px; border: 1.5px solid var(--line); background: var(--surface); flex: none; box-sizing: border-box; }
+.sw.model { border-style: dashed; border-color: var(--model); background: var(--model-bg); }
+.sw.check { border-color: var(--model); border-width: 1px; background: transparent; }
+.sw.state { border-color: var(--accent); background: var(--accent-bg); border-radius: 8px; }
+.sw.write { border: 2px solid var(--accent); }
+.sw.ext { border-style: dotted; }
+.sw.exit { background: var(--exit-bg); border-color: var(--muted); border-width: 1px; }
+
+figure { margin: 0; background: var(--surface); border: 1px solid var(--exit-bg); border-radius: 10px; padding: 20px 16px 16px; }
+.scroll { overflow-x: auto; }
+svg.flow { display: block; width: 100%; min-width: 760px; height: auto; color: var(--arrow); font-family: var(--sans); }
+figcaption { margin-top: 14px; font-size: 13px; color: var(--muted); max-width: 75ch; }
+
+svg .box { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+svg .write { fill: var(--surface); stroke: var(--accent); stroke-width: 2; }
+svg .model { fill: var(--model-bg); stroke: var(--model); stroke-width: 1.5; stroke-dasharray: 6 4; }
+svg .check { fill: none; stroke: var(--model); stroke-width: 1.2; }
+svg .state { fill: var(--accent-bg); stroke: var(--accent); stroke-width: 1.5; }
+svg .exit { fill: var(--exit-bg); stroke: var(--muted); stroke-width: 1.2; }
+svg .ext { fill: var(--surface); stroke: var(--line); stroke-width: 1.2; stroke-dasharray: 2 3; }
+svg .t { fill: var(--fg); font-size: 14px; font-weight: 600; }
+svg .s { fill: var(--muted); font-size: 12px; }
+svg .m { fill: var(--fg); font-family: var(--mono); font-size: 12px; }
+svg .lbl { fill: var(--muted); font-size: 11px; }
+svg .ln { stroke: var(--arrow); stroke-width: 1.5; fill: none; }
+svg .ln.dash { stroke-dasharray: 5 4; stroke: var(--accent); }
+svg .replay { fill: var(--accent); font-family: var(--mono); font-size: 11.5px; }
+svg .lane-r { fill: var(--red-bg); stroke: var(--red); }
+svg .lane-a { fill: var(--amber-bg); stroke: var(--amber); }
+svg .lane-b { fill: var(--blue-bg); stroke: var(--blue); }
+svg .lane-g { fill: var(--grey-bg); stroke: var(--grey); }
+svg .lt { font-size: 12px; font-weight: 500; }
+svg .lt-r { fill: var(--red); } svg .lt-a { fill: var(--amber); } svg .lt-b { fill: var(--blue); } svg .lt-g { fill: var(--grey); }
+
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px 40px; margin-top: 36px; }
+.notes section { min-width: 0; }
+.notes ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; }
+.notes li { color: var(--fg); }
+.notes li span { color: var(--muted); }
+footer { margin-top: 36px; font-size: 13px; color: var(--muted); }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">threat-media-digest · digest.py</div>
+    <h1>How a Bugatu issue gets made</h1>
+    <p class="lede">The 9 AM ET run turns 31 feeds into a day's issue, and the 5 PM run updates it. Every step is a code rule except three optional Gemini steps, and code checks each of those; the second read's short reason is shown as written, labeled as model output. Items cut as off-topic go to a page you can see; items already seen, or published before the 7-day window, are skipped.</p>
+  </header>
+
+  <ul class="legend" aria-label="Legend">
+    <li><span class="sw"></span>Code rule (deterministic)</li>
+    <li><span class="sw model"></span>Optional Gemini step</li>
+    <li><span class="sw check"></span>Code check on that step's output</li>
+    <li><span class="sw write"></span>The one write step</li>
+    <li><span class="sw state"></span>Saved state on disk</li>
+    <li><span class="sw ext"></span>Outside input</li>
+    <li><span class="sw exit"></span>Where an item or a run stops</li>
+  </ul>
+
+  <figure>
+    <div class="scroll">
+    <svg class="flow" viewBox="0 0 980 1418" role="img" aria-label="Bugatu's daily run, in the order digest.py runs it: Task Scheduler starts digest.py at 9 AM and again at 5 PM, when a later run updates the day's issue in place; pre-flight checks can turn the run away; 31 feeds are fetched, and a failed feed is shown in the Sources panel; seen-state and a 7-day window drop items already used or too old; a scope gate sends off-topic items to the Left out page; rules link items into stories and word rules give each item its lane; an optional Gemini second read can move an item out of Reported exploitation; a priority marker follows; articles that cite a same-day report join its card; Gemini optionally groups the items no rule linked; cards are filed into four lanes; an optional cited summary follows. Code checks the output of each of the three Gemini steps before it reaches the page. Then one all-or-nothing write produces the daily issue, Left out page, week page, index and report pages. Saved inputs let --replay rebuild past issues from the scope gate onward.">
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+        </marker>
+        <marker id="ahT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" style="fill: var(--accent)"/>
+        </marker>
+      </defs>
+
+      <!-- A: trigger -->
+      <rect class="box" x="320" y="16" width="340" height="44" rx="22"/>
+      <text class="t" x="490" y="43" text-anchor="middle">Task Scheduler starts digest.py · 9 AM, 5 PM ET</text>
+      <line class="ln" x1="490" y1="60" x2="490" y2="94" marker-end="url(#ah)"/>
+
+      <!-- B: pre-flight -->
+      <rect class="box" x="320" y="96" width="340" height="78" rx="6"/>
+      <text class="t" x="490" y="119" text-anchor="middle">Pre-flight checks</text>
+      <text class="s" x="490" y="139" text-anchor="middle">run lock, half-done write, research layer, date flip</text>
+      <text class="s" x="490" y="157" text-anchor="middle">in that order, before anything is fetched</text>
+      <rect class="exit" x="20" y="102" width="250" height="66" rx="6"/>
+      <text class="t" x="145" y="125" text-anchor="middle">Turned away, writes nothing</text>
+      <text class="s" x="145" y="143" text-anchor="middle">logged to runs-pending.jsonl,</text>
+      <text class="s" x="145" y="159" text-anchor="middle">a Desktop note when a run is lost</text>
+      <line class="ln" x1="320" y1="135" x2="272" y2="135" marker-end="url(#ah)"/>
+      <text class="lbl" x="296" y="128" text-anchor="middle">fails</text>
+      <rect class="state" x="710" y="104" width="230" height="62" rx="12"/>
+      <text class="m" x="825" y="131" text-anchor="middle">state/run.lock</text>
+      <text class="m" x="825" y="150" text-anchor="middle">state/commit.journal.json</text>
+      <line class="ln" x1="660" y1="135" x2="708" y2="135"/>
+      <text class="lbl" x="685" y="128" text-anchor="middle">checks</text>
+      <line class="ln" x1="490" y1="174" x2="490" y2="198" marker-end="url(#ah)"/>
+
+      <!-- C: fetch -->
+      <rect class="box" x="320" y="200" width="340" height="78" rx="6"/>
+      <text class="t" x="490" y="223" text-anchor="middle">Fetch 31 feeds</text>
+      <text class="s" x="490" y="243" text-anchor="middle">CISA KEV, CERT-EU, 8 news outlets,</text>
+      <text class="s" x="490" y="261" text-anchor="middle">8 research teams, 13 social accounts</text>
+      <rect class="exit" x="20" y="208" width="250" height="62" rx="6"/>
+      <text class="t" x="145" y="232" text-anchor="middle">Feed failed</text>
+      <text class="s" x="145" y="252" text-anchor="middle">shown in the Sources panel</text>
+      <line class="ln" x1="320" y1="239" x2="272" y2="239" marker-end="url(#ah)"/>
+      <text class="lbl" x="296" y="232" text-anchor="middle">fails</text>
+      <rect class="check" x="710" y="208" width="230" height="62" rx="6"/>
+      <text class="t" x="825" y="233" text-anchor="middle">X posts via Nitter</text>
+      <text class="s" x="825" y="252" text-anchor="middle">a drop counts when two mirrors agree</text>
+      <line class="ln" x1="660" y1="239" x2="708" y2="239"/>
+      <text class="lbl" x="685" y="232" text-anchor="middle">posts</text>
+      <line class="ln" x1="490" y1="278" x2="490" y2="302" marker-end="url(#ah)"/>
+
+      <!-- D: seen -->
+      <rect class="box" x="320" y="304" width="340" height="60" rx="6"/>
+      <text class="t" x="490" y="329" text-anchor="middle">New since the last run?</text>
+      <text class="s" x="490" y="349" text-anchor="middle">seen-state decides, inside a 7-day window</text>
+      <rect class="exit" x="20" y="306" width="250" height="56" rx="6"/>
+      <text class="t" x="145" y="330" text-anchor="middle">Already seen: skipped</text>
+      <text class="s" x="145" y="348" text-anchor="middle">a missed day catches up next run</text>
+      <line class="ln" x1="320" y1="334" x2="272" y2="334" marker-end="url(#ah)"/>
+      <text class="lbl" x="296" y="327" text-anchor="middle">seen</text>
+      <rect class="state" x="710" y="306" width="230" height="56" rx="12"/>
+      <text class="m" x="825" y="338" text-anchor="middle">state/seen.json</text>
+      <line class="ln" x1="660" y1="334" x2="708" y2="334"/>
+      <text class="lbl" x="685" y="327" text-anchor="middle">reads</text>
+      <line class="ln" x1="490" y1="364" x2="490" y2="388" marker-end="url(#ah)"/>
+
+      <!-- E: scope gate -->
+      <rect class="box" x="320" y="390" width="340" height="60" rx="6"/>
+      <text class="t" x="490" y="414" text-anchor="middle">Scope gate</text>
+      <text class="s" x="490" y="434" text-anchor="middle">vulnerability, exploitation or supply chain?</text>
+      <rect class="exit" x="20" y="392" width="250" height="56" rx="6"/>
+      <text class="t" x="145" y="416" text-anchor="middle">Left out page</text>
+      <text class="s" x="145" y="434" text-anchor="middle">each item listed under its reason</text>
+      <line class="ln" x1="320" y1="420" x2="272" y2="420" marker-end="url(#ah)"/>
+      <text class="lbl" x="296" y="413" text-anchor="middle">cut</text>
+      <line class="ln" x1="490" y1="450" x2="490" y2="474" marker-end="url(#ah)"/>
+
+      <!-- F: link -->
+      <rect class="box" x="320" y="476" width="340" height="96" rx="6"/>
+      <text class="t" x="490" y="499" text-anchor="middle">Link items into stories</text>
+      <text class="s" x="490" y="519" text-anchor="middle">exact: CVE, advisory id, flaw name</text>
+      <text class="s" x="490" y="537" text-anchor="middle">labeled on the item: KEV product, vendor + product</text>
+      <text class="s" x="490" y="555" text-anchor="middle">word rules give each item its lane</text>
+      <rect class="ext" x="20" y="493" width="250" height="62" rx="6"/>
+      <text class="t" x="145" y="517" text-anchor="middle">Social posts</text>
+      <text class="s" x="145" y="536" text-anchor="middle">sit beside a story, never open one</text>
+      <line class="ln" x1="272" y1="524" x2="318" y2="524" marker-end="url(#ah)"/>
+      <text class="lbl" x="296" y="517" text-anchor="middle">attach</text>
+      <rect class="state" x="710" y="493" width="230" height="62" rx="12"/>
+      <text class="m" x="825" y="519" text-anchor="middle">state/stories.json</text>
+      <text class="s" x="825" y="539" text-anchor="middle">story state carried across days</text>
+      <line class="ln" x1="660" y1="524" x2="708" y2="524"/>
+      <text class="lbl" x="685" y="517" text-anchor="middle">reads</text>
+      <line class="ln" x1="490" y1="572" x2="490" y2="596" marker-end="url(#ah)"/>
+
+      <!-- G: second read -->
+      <rect class="model" x="320" y="598" width="340" height="78" rx="6"/>
+      <text class="t" x="490" y="621" text-anchor="middle">Second read (optional)</text>
+      <text class="s" x="490" y="641" text-anchor="middle">Gemini rereads each Reported item and its article</text>
+      <text class="s" x="490" y="659" text-anchor="middle">may move it out, or to Attackers probing</text>
+      <rect class="check" x="710" y="609" width="230" height="56" rx="6"/>
+      <text class="t" x="825" y="633" text-anchor="middle">Verdict must quote the item</text>
+      <text class="s" x="825" y="652" text-anchor="middle">a word guard decides any move</text>
+      <line class="ln" x1="660" y1="637" x2="708" y2="637"/>
+      <text class="lbl" x="685" y="630" text-anchor="middle">checks</text>
+      <line class="ln" x1="490" y1="676" x2="490" y2="700" marker-end="url(#ah)"/>
+
+      <!-- H: priority marker -->
+      <rect class="box" x="320" y="702" width="340" height="74" rx="6"/>
+      <text class="t" x="490" y="725" text-anchor="middle">Priority marker</text>
+      <text class="s" x="490" y="744" text-anchor="middle">Investigate today: exploitation, reach, change</text>
+      <text class="s" x="490" y="761" text-anchor="middle">never ranked by how much coverage a story got</text>
+      <line class="ln" x1="490" y1="776" x2="490" y2="800" marker-end="url(#ah)"/>
+
+      <!-- I: link cards -->
+      <rect class="box" x="320" y="802" width="340" height="60" rx="6"/>
+      <text class="t" x="490" y="826" text-anchor="middle">Link cards</text>
+      <text class="s" x="490" y="846" text-anchor="middle">an article citing a same-day report joins its card</text>
+      <line class="ln" x1="490" y1="862" x2="490" y2="886" marker-end="url(#ah)"/>
+
+      <!-- J: AI grouping -->
+      <rect class="model" x="320" y="888" width="340" height="60" rx="6"/>
+      <text class="t" x="490" y="912" text-anchor="middle">AI grouping (optional)</text>
+      <text class="s" x="490" y="932" text-anchor="middle">Gemini proposes groups for items no rule linked</text>
+      <rect class="check" x="710" y="890" width="230" height="56" rx="6"/>
+      <text class="t" x="825" y="914" text-anchor="middle">Kept only if every term</text>
+      <text class="s" x="825" y="933" text-anchor="middle">is in every item's own text</text>
+      <line class="ln" x1="660" y1="918" x2="708" y2="918"/>
+      <text class="lbl" x="685" y="911" text-anchor="middle">checks</text>
+      <line class="ln" x1="490" y1="948" x2="490" y2="972" marker-end="url(#ah)"/>
+
+      <!-- K: lanes -->
+      <rect class="box" x="320" y="974" width="340" height="140" rx="6"/>
+      <text class="t" x="490" y="997" text-anchor="middle">File each card in its lane</text>
+      <rect class="lane-r" x="330" y="1010" width="156" height="30" rx="15" stroke-width="1.2"/>
+      <text class="lt lt-r" x="408" y="1029" text-anchor="middle">Reported exploitation</text>
+      <rect class="lane-a" x="494" y="1010" width="156" height="30" rx="15" stroke-width="1.2"/>
+      <text class="lt lt-a" x="572" y="1029" text-anchor="middle">Attackers probing</text>
+      <rect class="lane-g" x="330" y="1048" width="156" height="30" rx="15" stroke-width="1.2"/>
+      <text class="lt lt-g" x="408" y="1067" text-anchor="middle">New flaws</text>
+      <rect class="lane-b" x="494" y="1048" width="156" height="30" rx="15" stroke-width="1.2"/>
+      <text class="lt lt-b" x="572" y="1067" text-anchor="middle">Research, exploit dev</text>
+      <text class="s" x="490" y="1093" text-anchor="middle">Supply chain is a group inside Reported.</text>
+      <text class="s" x="490" y="1107" text-anchor="middle">A KEV listing is a chip, never a lane.</text>
+      <line class="ln" x1="490" y1="1114" x2="490" y2="1138" marker-end="url(#ah)"/>
+
+      <!-- L: summary -->
+      <rect class="model" x="320" y="1140" width="340" height="60" rx="6"/>
+      <text class="t" x="490" y="1164" text-anchor="middle">Cited summary (optional)</text>
+      <text class="s" x="490" y="1184" text-anchor="middle">each sentence names one source</text>
+      <rect class="check" x="710" y="1142" width="230" height="56" rx="6"/>
+      <text class="t" x="825" y="1166" text-anchor="middle">Names, numbers, ids, dates</text>
+      <text class="s" x="825" y="1185" text-anchor="middle">checked; a failed sentence is dropped</text>
+      <line class="ln" x1="660" y1="1170" x2="708" y2="1170"/>
+      <text class="lbl" x="685" y="1163" text-anchor="middle">checks</text>
+      <line class="ln" x1="490" y1="1200" x2="490" y2="1224" marker-end="url(#ah)"/>
+
+      <!-- M: write -->
+      <rect class="write" x="320" y="1226" width="340" height="78" rx="6"/>
+      <text class="t" x="490" y="1249" text-anchor="middle">Write, all or nothing</text>
+      <text class="s" x="490" y="1269" text-anchor="middle">temp files, then a journal, then renames</text>
+      <text class="s" x="490" y="1287" text-anchor="middle">seen.json renamed last, marking items used</text>
+      <rect class="ext" x="20" y="1234" width="250" height="62" rx="6"/>
+      <text class="t" x="145" y="1258" text-anchor="middle">cve-reports repo</text>
+      <text class="s" x="145" y="1277" text-anchor="middle">your published reports, as pushed</text>
+      <line class="ln" x1="272" y1="1265" x2="318" y2="1265" marker-end="url(#ah)"/>
+      <text class="lbl" x="296" y="1258" text-anchor="middle">reads</text>
+      <rect class="state" x="710" y="1234" width="230" height="62" rx="12"/>
+      <text class="m" x="825" y="1260" text-anchor="middle">state/issues/</text>
+      <text class="s" x="825" y="1279" text-anchor="middle">each issue saves its run's inputs</text>
+      <line class="ln" x1="660" y1="1265" x2="708" y2="1265" marker-end="url(#ah)"/>
+      <text class="lbl" x="685" y="1258" text-anchor="middle">saves</text>
+
+      <!-- Replay loop -->
+      <polyline class="ln dash" points="940,1265 962,1265 962,420 662,420" marker-end="url(#ahT)"/>
+      <text class="replay" x="812" y="412" text-anchor="middle">--replay rebuilds past issues</text>
+      <text class="replay" x="812" y="440" text-anchor="middle">from here, no feed fetch</text>
+
+      <!-- N: outputs -->
+      <line class="ln" x1="490" y1="1304" x2="490" y2="1322"/>
+      <line class="ln" x1="106" y1="1322" x2="854" y2="1322"/>
+      <line class="ln" x1="106" y1="1322" x2="106" y2="1342" marker-end="url(#ah)"/>
+      <line class="ln" x1="293" y1="1322" x2="293" y2="1342" marker-end="url(#ah)"/>
+      <line class="ln" x1="480" y1="1322" x2="480" y2="1342" marker-end="url(#ah)"/>
+      <line class="ln" x1="667" y1="1322" x2="667" y2="1342" marker-end="url(#ah)"/>
+      <line class="ln" x1="854" y1="1322" x2="854" y2="1342" marker-end="url(#ah)"/>
+
+      <rect class="box" x="20" y="1344" width="172" height="58" rx="6"/>
+      <text class="t" x="106" y="1368" text-anchor="middle">Daily issue</text>
+      <text class="s" x="106" y="1387" text-anchor="middle">one a day, newest first</text>
+      <rect class="box" x="207" y="1344" width="172" height="58" rx="6"/>
+      <text class="t" x="293" y="1368" text-anchor="middle">Left out page</text>
+      <text class="s" x="293" y="1387" text-anchor="middle">every cut item, with why</text>
+      <rect class="box" x="394" y="1344" width="172" height="58" rx="6"/>
+      <text class="t" x="480" y="1368" text-anchor="middle">Week page</text>
+      <text class="s" x="480" y="1387" text-anchor="middle">sorted by coverage, said so</text>
+      <rect class="box" x="581" y="1344" width="172" height="58" rx="6"/>
+      <text class="t" x="667" y="1368" text-anchor="middle">Index</text>
+      <text class="s" x="667" y="1387" text-anchor="middle">every issue</text>
+      <rect class="box" x="768" y="1344" width="172" height="58" rx="6"/>
+      <text class="t" x="854" y="1368" text-anchor="middle">Report pages</text>
+      <text class="s" x="854" y="1387" text-anchor="middle">one per published CVE</text>
+    </svg>
+    </div>
+    <figcaption>The daily run, top to bottom, in the order the code runs it. The left column is where things leave the pipeline (each one visible somewhere, apart from items already seen or too old), the right column is what the run reads from disk or what code checks a model's output against. The teal dashed loop is the replay path: because each issue saves its inputs, a rule fix can remake past issues through the same code, with model calls and article fetches only for what changed.</figcaption>
+  </figure>
+
+  <div class="notes">
+    <section>
+      <h2>Around the edges of the run</h2>
+      <ul>
+        <li>A later run updates the day. <span>The 5 PM run, or any saving run after the first that day, rebuilds the day's issue in place from the morning's saved items plus the new ones, backs up what it replaces first, and marks what it added or moved. With nothing new it writes nothing.</span></li>
+        <li>After the UTC date flip, a run writes nothing. <span>That is 7 PM ET in winter, 8 PM in summer; the 9 AM run never meets it.</span></li>
+        <li>Backup. <span>When <code>DIGEST_BACKUP_DIR</code> is set, every saving run copies issues, stories, seen-state and model spend there. A failed copy never fails the run.</span></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Where it meets the CVE skills</h2>
+      <ul>
+        <li>Published reports flow in. <span>A story whose CVE has a published report gets a teal chip linking that report's page, with its Exploitation Status and Zero-Day.</span></li>
+        <li>The private desk, on your machine only. <span>With <code>DIGEST_ANALYSIS_DIR</code> set, Bugatu reads your research files (never changes them), writes a private desk page into a self-ignoring <code>desk/</code> folder there, and queues research that coverage has moved past (<code>--update-queue</code>, <code>--leads</code>).</span></li>
+        <li>A tip sheet, not evidence. <span>No digest page is ever cited in research. A news item is a lead to whoever did the work; research goes to the primary record.</span></li>
+      </ul>
+    </section>
+  </div>
+
+  <footer>Drawn from <code>threat-media-digest/README.md</code> and <code>docs/how-it-works.md</code> as of 2026-11-19 and updated for the 5 PM run on 2026-11-23; stage order checked against <code>scripts/digest.py</code> on 2026-11-20.</footer>
+</div>
