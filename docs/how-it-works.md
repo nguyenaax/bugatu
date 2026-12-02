@@ -216,7 +216,7 @@ line spoiled by a damaged byte is skipped), and the desk, in the analysis folder
 written after the commit, as before.
 
 **The run lock** (since 2026-11-18). A run that may write (the daily run, `--replay`,
-`--rerender`, `--refresh-pages`) holds `state/run.lock` from start to end; the file holds its process id,
+`--rerender`, `--refresh-pages`) holds `state/run.lock` from start to end; the file holds its process ID,
 start time and kind. A run that finds a lock under 30 minutes old, held by a process
 that is still running, is turned away with 'another run in progress' and writes
 nothing, so a hand run started during the scheduled one cannot interleave with it. A
@@ -256,7 +256,7 @@ left the feed), and the earlier fixes were applied to saved issues by one-time s
 Since the 2026-11-02 run each issue saves its run's inputs under `inputs`: the new items
 with their feed text, the KEV entries in the window, the story state the run started
 from, the KEV records for every CVE those name, the feed health, and since 2026-11-11
-the CVE ids read from article text (`article_ids`, see Stories). That makes an issue
+the CVE IDs read from article text (`article_ids`, see Stories). That makes an issue
 about 400 KB (245 items on 2026-11-01). The daily run builds its issue from those saved
 inputs too (`build_issue`), so a replay goes through the same code as the run did.
 
@@ -341,7 +341,7 @@ What it does, in order:
    the KEV feed fails at the update, the morning's KEV list and records stay. `now` stays
    the first edition's time and `prior` the story state the day began with, so only the
    new items can change a morning placement; an undated afternoon item sorts as though
-   published at 9 AM. Article ids reuse the morning's reading, so no page the morning
+   published at 9 AM. Article IDs reuse the morning's reading, so no page the morning
    read for them is fetched again; the lookups run over every CVE of the day, and the
    7-day cache answers the morning's.
 4. **One build of the whole day** (`build_issue` with `update`). Rules come first: a
@@ -569,7 +569,7 @@ and the date it was last verified live.
   are dropped; replies are kept without their 'R to @handle:' prefix, and a pinned
   post loses its 'Pinned:' and is kept out of the gap reading below, since it can be
   months old. Each post links to
-  `x.com/<handle>/status/<id>` from its guid, the X post id, so the same post read
+  `x.com/<handle>/status/<id>` from its guid, the X post ID, so the same post read
   through two instances is one post to the seen-state, and links in the text to an
   instance are rewritten to x.com. The Sources panel names the instance that read each
   X feed and the one that checked it, and `seen.json`'s run log keeps it (`x_feeds`) for the trial review. The
@@ -634,7 +634,7 @@ kept 6 there on that exception.
 
 `link_social` places each post, reading only:
 
-- **Beside a story** whose CVE, advisory id or name the post carries ('#php2shell'
+- **Beside a story** whose CVE, advisory ID or name the post carries ('#php2shell'
   counts), or whose KEV product it names under the summary rule (Brotli yes, PHP no). A
   post can sit beside several stories. Stories saved from earlier days count too, so a
   post about a KEV entry no outlet has covered still finds it.
@@ -677,7 +677,7 @@ Three feed flags change how a feed's posts are read (2026-11-12, the analyst's c
   superior' and a GitHub link, named no flaw word and would have been left out; Catalin
   Cimpanu reported the zero-day the next day. A researcher's post still never opens a
   story. Instead each run saves the researcher posts of the last 14 days' issues in its
-  inputs (`researcher_history`), and a story opening today whose CVE, id, name or
+  inputs (`researcher_history`), and a story opening today whose CVE, ID, name or
   strong term an earlier one carries, dated before the story's first item, gets the
   line 'First posted on X by MSNightmare2000, Nov 11' with a link (`first_posts`).
   The story saves the line in its state, so it stays on the story's card on later
@@ -689,7 +689,7 @@ Three feed flags change how a feed's posts are read (2026-11-12, the analyst's c
   weekly page leaves them out of each card's post count and the order it sets
   (`relay` on the post's row). Since 2026-11-18 a relay post no story holds is read
   against the arrest, court ruling and business patterns an outlet's headline is
-  (`relay_noise`), unless it names a CVE id, and goes to Left out on a match: a sentencing post ('sexual
+  (`relay_noise`), unless it names a CVE ID, and goes to Left out on a match: a sentencing post ('sexual
   exploitation') and an acquittal post ('exploiting a vulnerability') reached the
   Social posts panel on Nov 18. Other feeds' posts are not, since one line of a
   newsletter post ('US arrests an AI deepfake gang', Catalin Cimpanu, Nov 9) would
@@ -838,7 +838,7 @@ then. What it adds:
   folder is not touched. The desk's LOCAL ONLY report pages do the same.
 - **In the Wild subheadings in the contents list (2026-11-10).** The analyst asked for the
   In the Wild Reports subheadings in the "In this report" list beside the report.
-  `desk.render_md` gives each `###` subheading an anchor (its section's id, two hyphens,
+  `desk.render_md` gives each `###` subheading an anchor (its section's ID, two hyphens,
   its own slug) and `desk.report_parts` lists each one right under its section, indented
   like a lane group in an issue's contents. A folded section's subheadings stay out of the
   list, since they would point into a closed fold; the report skill writes subheadings
@@ -915,12 +915,12 @@ then. What it adds:
   chips, two label and value rows give the report's Exploitation Status and Zero-Day
   (since 2026-11-12; until then one line gave the status, the zero-day answer beside the
   chip and the report's date); with more than one report on the card, each CVE gets one
-  row of its id, chip and Zero-Day. Nothing else of the research rides
+  row of its ID, chip and Zero-Day. Nothing else of the research rides
   on the card: no research grade, no capture dates, no items since the capture. History:
   on 2026-11-03 a separate white Report chip went after the CVE chips; on 2026-11-04 the
-  analyst found it blended in with the tags, repeated the CVE id on cards with several
-  ids (so one card read Report CVE-... beside the same id), and asked for the
-  Exploitation Status on the card, so the id chip took the link.
+  analyst found it blended in with the tags, repeated the CVE ID on cards with several
+  IDs (so one card read Report CVE-... beside the same ID), and asked for the
+  Exploitation Status on the card, so the ID chip took the link.
 - **In the side column**, above the CISA KEV panel on the daily and weekly pages, a
   Recent reports panel: the five newest reports, each with its date, CVE, title (the
   product for an unpublished one), Exploitation Status up to its first comma and Zero-Day, linking
@@ -1014,7 +1014,7 @@ then. What it adds:
   label column was sized to the unwrapped EXPLOITATION STATUS. The labels are now 11px
   with tighter spacing, a one-report block (`rep-status one`) lets its label wrap before
   the chip overflows (on cards under about 260px it reads EXPLOITATION / STATUS, still
-  two rows of the grid), and a two-report block (`rep-status multi`) stacks each CVE id
+  two rows of the grid), and a two-report block (`rep-status multi`) stacks each CVE ID
   over its chip and Zero-Day on a card under 300px (a container query on the weekly
   row). The card's ZERO-DAY label takes the status block's teal so both labels match,
   and the panel's gray label is semibold so it does not outweigh a muted No.
@@ -1033,10 +1033,10 @@ then. What it adds:
   lane, a checkbox per CVE, the item count, a pointer where another CVE of the same
   product has research, and the story's headlines folded into a full-width row under it
   (a button opens it, since a details element cannot span table columns). A story titled
-  only with its CVE id also shows its newest headline under the title, and the triage
+  only with its CVE ID also shows its newest headline under the title, and the triage
   request names the CVE by that headline (since 2026-11-04). Since 2026-11-18, stories
-  titled only with their CVE id that hold the very same items share one row: a post naming
-  several CVEs and no product opens a bare-id story per CVE, and one Rapid7 ONLYOFFICE post
+  titled only with their CVE ID that hold the very same items share one row: a post naming
+  several CVEs and no product opens a bare-ID story per CVE, and one Rapid7 ONLYOFFICE post
   had made five identical cards (the row reads 'CVE-x and 4 more', named by its own first
   CVE). Stories named for a product never share a row, even when one article opened them
   all, so a triage request never labels a CVE with another product's name. The folded
@@ -1067,7 +1067,7 @@ then. What it adds:
   status cell is marked too. It carries no checkbox: regenerating a report, and republishing a
   published one, stay the analyst's call. The masthead count does not include them.
   How this page works, under the tables since 2026-11-18 (it was a right-hand column,
-  which left the tables half the screen and broke CVE ids across lines), says the
+  which left the tables half the screen and broke CVE IDs across lines), says the
   research and reports are AI-drafted and not reviewed, and that the lane (the outlets'
   and CISA's wording) and the grade (the primary sources) are shown side by side and
   never reconciled. The desk alone drops the third column (`body.in-desk .layout`); the
@@ -1136,7 +1136,7 @@ same reading on every replay of a day.
   articles, so No sign is not a reason to skip a row.
 
 An item counts for a CVE when its headline, feed summary or a Bugatu note saying where the
-item printed it ("CVE-... in the summary", "... from the article text") gives the CVE id or
+item printed it ("CVE-... in the summary", "... from the article text") gives the CVE ID or
 the flaw name the research uses (the quoted name in the research title, such as
 "acme2shell"); an item naming only the product, a flaw name another story's CVE borrowed, or
 an item that only sits beside the story ("Also in Acme2Shell") does not. Fix news also counts an item naming the CVE a gap names. The report's open gaps
@@ -1194,13 +1194,13 @@ analyst's.
 ## Stories
 
 Items link into stories: one flaw or campaign each, carrying every key it has picked
-up. A story's keys are CVE ids, advisory ids (ZDI, GHSA, PYSEC, OSV, MAL, RUSTSEC,
+up. A story's keys are CVE IDs, advisory IDs (ZDI, GHSA, PYSEC, OSV, MAL, RUSTSEC,
 RHSA/RHSB, vendor advisory numbers) and names. An item joins a story in one of four
 ways, and the digest notes on the item which one it was:
 
 | Join | What matched | Note on the item |
 |---|---|---|
-| key | a CVE, advisory id or name the story holds | the key, when it was only in the summary; "X from the article text" when only the article named it |
+| key | a CVE, advisory ID or name the story holds | the key, when it was only in the summary; "X from the article text" when only the article named it |
 | product | the product of a KEV entry in the story, in the headline or summary (a name under five characters, like PHP, in the headline only); also, in the headline only, its vendor and product with a trailing packaging word cut, such as 'Cisco Expressway' for Cisco's 'Expressway Series', when the entry was listed between 7 days before the item and a day after it (since 2026-11-23) | "matched on the product name X" |
 | loose | vendor and product, on an item with no key | "loosely matched on X" |
 | KEV write-up | the vendor of a KEV entry in the story, in a headline that names CISA or KEV and reports exploitation within a week of the listing | "Matched on CISA's KEV entry for X" |
@@ -1255,7 +1255,7 @@ Items none of these link can still share a card: the model may group them, and c
 keeps a group only on terms found in every item (see "AI groups" below).
 
 **Names.** Coined names are detected by pattern ('PHP2Shell', 'Click2Shell'), because
-the press names a flaw days before an id exists. A quoted phrase becomes a name once a
+the press names a flaw days before an ID exists. A quoted phrase becomes a name once a
 second headline repeats it ('Silent Train'), if it looks like a name: two or more words,
 a digit, or mixed case inside a word ('SignDrop'). A lone quoted word ("Critical",
 "Vulnerability") is emphasis, and a phrase whose headlines carry different CVEs, or
@@ -1265,28 +1265,28 @@ held by a saved story, then keys every item that mentions it, which is how SANS 
 '(Reliable)? php2shell exploitability' joins. A quoted phrase, whether quoted this run
 or held by a saved story, is held tighter (since the names build P3): it keys only an
 item whose headline names it (in any case), never one that names it in the summary
-alone; an item carrying ids only when one is the phrase's own (the ids its headlines or
-its saved story hold); and an item with no id that names a vendor or product only when
+alone; an item carrying IDs only when one is the phrase's own (the IDs its headlines or
+its saved story hold); and an item with no ID that names a vendor or product only when
 the phrase's own items name it too, product by product (a Cisco IOS XE headline does not
 meet a Cisco ISE story). A phrase a saved story holds is judged against that story even
 when headlines quote it again today, a word the coined pattern leaves out ("PowerShell",
 "WebShell") counts as a quoted phrase, and an item joined by quoted phrases alone
 teaches its story nothing. Before that, a weekly column quoting "Zero Day" put
-a Fortinet CVE, an Ivanti CVE named in a summary and id-less Ivanti and SonicWall
+a Fortinet CVE, an Ivanti CVE named in a summary and ID-less Ivanti and SonicWall
 headlines on one story, and the saved phrase went on doing so for 30 days. A quoted
 phrase becomes a key only when headlines from two different outlets print it, and a
 quoted phrase that is only a flaw or attack term from the scope lists ("Zero Day",
 "SQL Injection") never does, since ordinary headlines print those words (since the
-names build P4, 2026-12-01). A story a quoted phrase opened with no id takes a CVE only
+names build P4, 2026-12-01). A story a quoted phrase opened with no ID takes a CVE only
 when headlines from two different outlets pair the phrase with that one CVE, name a
 vendor or product the story's own items name, and no other story holds the CVE already;
-a phrase the register holds with ids takes no other. A single headline naming the
+a phrase the register holds with IDs takes no other. A single headline naming the
 phrase beside a CVE opens its own story.
 A known name is an exact key, so it keeps an item that
 the scope gate would otherwise leave out for naming no flaw class.
 
 The names list in `keys.json` (`named_flaws`) holds one object per name since
-2026-11-25: its kind (flaw, technique or attack), its ids once checked, and optional
+2026-11-25: its kind (flaw, technique or attack), its IDs once checked, and optional
 variants and `case: exact`. A name matches as a whole word, the longest listed name
 first, and a variant keys under its entry's name ('Sha1-Hulud' keys Shai-Hulud 2.0). A
 `case: exact` name, an ordinary word or a place, matches only as written: 'a terrapin
@@ -1303,17 +1303,17 @@ wherever a name key is matched: the quoted-phrase rule (a quote around a listed 
 adds nothing), the known-names pass, the story title count, the priority marker's
 readings and the post match. Before 2026-11-25 a listed name matched as a lowercase
 substring, so 'Citrix Bleed 2' keyed Citrix Bleed. The run checks the list before it
-locks or fetches (`check_keys`): a plain string entry, the old shape, a bad kind, ids
-that are not CVE or advisory ids or have no `checked`, a date that is not a real date,
+locks or fetches (`check_keys`): a plain string entry, the old shape, a bad kind, IDs
+that are not CVE or advisory IDs or have no `checked`, a date that is not a real date,
 stray spaces, or a name or variant listed twice stops it with exit 2 and a note on the
 Desktop. A `case: exact` entry may list another casing of itself as a variant.
 
 **The seed and the curated bind** (since 2026-11-25). The list holds 140 names: the 14
-classics with their checked ids, and 126 names from the analyst's look-back of November
+classics with their checked IDs, and 126 names from the analyst's look-back of November
 2025 to November 2026, each read against its source and approved by the analyst (the
 test fixture `fixtures/names/approval.json` lists the approved, left-out and boundary
 names). A
-listed flaw or technique name with ids belongs to the one story holding any of them:
+listed flaw or technique name with IDs belongs to the one story holding any of them:
 `link_stories` binds it there before any item could teach it, and again after each
 learning pass until nothing changes, whether or not an item names it that day. Bugatu
 titled Fragnesia's story Linux Kernel, and no Nov 25 item printed the name; the story
@@ -1333,29 +1333,29 @@ story's own listings through `held_kev` (the roll-up record; the desk's same-pro
 research does the same). A bound name is saved in the story's
 `bound` list and left out when the next run loads the story and when a social post is matched against a quiet
 story, so the bind gives it back only while the list still gives the story one of its
-ids: a corrected or removed entry takes effect the next day.
+IDs: a corrected or removed entry takes effect the next day.
 
 The rules for listed names were approved by the analyst on 2026-11-25, after the second
 review round of P2, which brought P5's two guards forward. What the checks assert after
 every run (`test_names_p2.py`'s grid, every pair of items in both orders under both
 priors, and its named cases):
 - A story holding a listed attack name (a campaign, a worm, an exploit kit, Silent
-  Train) holds no CVE or advisory id, and an item joined by one teaches nothing.
-- At most one story holds a listed flaw name, and every one of its ids that an item
-  printed beside it sits in that story. An id no item prints beside the name can still
-  open a story of its own: the list alone does not carry ids (a later step, not built
+  Train) holds no CVE or advisory ID, and an item joined by one teaches nothing.
+- At most one story holds a listed flaw name, and every one of its IDs that an item
+  printed beside it sits in that story. An ID no item prints beside the name can still
+  open a story of its own: the list alone does not carry IDs (a later step, not built
   yet).
-- A story holding a listed flaw name gains a foreign id only from an item printing it
-  beside one of the story's own ids, never through the name, a product term, a coined
+- A story holding a listed flaw name gains a foreign ID only from an item printing it
+  beside one of the story's own IDs, never through the name, a product term, a coined
   name or a CISA listing: 'New Linux flaw Pipe2Shell (CVE-2026-55555) disclosed weeks
   after Fragnesia' sits on the Fragnesia story and teaches it neither Pipe2Shell nor the
   CVE; 'GateBleed: CVE-2023-4966 and CVE-2026-7777' gives GateBleed CVE-2026-7777 and
-  Citrix Bleed its own id; 'Linux Kernel CVE-2026-55555 exploited' opens CVE-2026-55555's
+  Citrix Bleed its own ID; 'Linux Kernel CVE-2026-55555 exploited' opens CVE-2026-55555's
   own story instead of joining the Fragnesia story by the words Linux Kernel (so on Nov
   20 The Hacker News's KVM flaw has its own row); and CISA entries for one product added
   the same day group only when they share a listed name or neither has one, so
   Fragnesia's CVE and another kernel CVE listed together stay apart. The rule covers named
-  stories only: a product story that holds no listed name or id still collects other
+  stories only: a product story that holds no listed name or ID still collects other
   CVEs' coverage by its product term, as before.
 - The same holds for what saved stories learned before P2: each run checks a saved
   story's learned records on load and leaves out a key learned through a listed name it
@@ -1365,53 +1365,53 @@ priors, and its named cases):
   each opens its own story. A key with no learned record stays.
 - A product join teaches a named story no new name: 'Linux Kernel RootShell exploit
   released' no longer gives Fragnesia's story the name RootShell.
-- An item joined to a story by listed names alone teaches only those names' ids.
-- A story holding a listed flaw name's ids, and no other story holding them, holds the
-  name; its card shows Known as exactly when it holds the name and one of its ids.
-How: an item may teach a listed flaw name only to a story holding one of its ids when no
-other story holds any, and a listed id only to a story holding its name or another of
-its ids. An item no story claims opens a story under a listed name with the ids it
-carries that are the name's own; its foreign ids open their own stories, and printed
-only beside foreign ids ('Citrix Bleed returns: CVE-2026-7777') the name opens nothing.
-Items carrying an id open stories before items carrying names only, so a name-only
+- An item joined to a story by listed names alone teaches only those names' IDs.
+- A story holding a listed flaw name's IDs, and no other story holding them, holds the
+  name; its card shows Known as exactly when it holds the name and one of its IDs.
+How: an item may teach a listed flaw name only to a story holding one of its IDs when no
+other story holds any, and a listed ID only to a story holding its name or another of
+its IDs. An item no story claims opens a story under a listed name with the IDs it
+carries that are the name's own; its foreign IDs open their own stories, and printed
+only beside foreign IDs ('Citrix Bleed returns: CVE-2026-7777') the name opens nothing.
+Items carrying an ID open stories before items carrying names only, so a name-only
 headline read first in a run no longer keeps the name from the CVE's story. Across days
 it still can: a name-only story saved yesterday holds the name until it goes idle (a
 later step of the names build, not built yet, is planned to fix this). An item claimed by one story does not open stories for the keys it may not
-teach it that day. A name the list gives no ids is learned as before.
+teach it that day. A name the list gives no IDs is learned as before.
 
-A listed name with ids titles a card only when one of that day's items names it or
-carries one of its ids (the analyst, 2026-11-25). On Nov 20 the Linux Kernel story's
+A listed name with IDs titles a card only when one of that day's items names it or
+carries one of its IDs (the analyst, 2026-11-25). On Nov 20 the Linux Kernel story's
 items were a KVM flaw and NGINX bugs joined by the product name, and a card titled
 Fragnesia over them would read as naming one of those; it keeps the title Linux Kernel
 and still shows its Known as line. Since a story's variants fold into one entry, the
 Brotli story's three names became one, Node2Shell, which it takes as its title in place
 of the product on days an item names it.
 
-**Ids from the article text** (since 2026-11-11). Keys come from the headline and feed
-summary, and some outlets leave the id out of both. On 2026-11-10 BleepingComputer,
+**IDs from the article text** (since 2026-11-11). Keys come from the headline and feed
+summary, and some outlets leave the ID out of both. On 2026-11-10 BleepingComputer,
 SecurityWeek and The Register covered the eighth Chrome zero-day of the year; none of
 the three summaries named CVE-2026-125350, all three articles did, and the card read
 "No CVE id in coverage", grouped by vendor and product only. The next day The Hacker
 News's summary and CISA's KEV entry opened the CVE's own story, and the three stayed
 on the vendor card beside it, since stories never merge. So before the build the run
 links its items once, fetches the article page of every new item in a story grouped
-by vendor and product alone, and reads the CVE each article is about: the id it names
-first, within its opening 1,000 characters, and more often than any other id. A tie
-gives none, and so does an id first named further in: The Hacker News's Synology
-ransomware piece of 2026-11-03 never gives the DSM flaw's id and names one CVE, an
-older QNAP flaw, 2,369 characters in. When the story's articles that give an id do not
-all agree, none of them keys. The real build then keys each item on its id the way an
-id in the summary keys it, never counted against the bulletin cap (SecurityWeek's piece
+by vendor and product alone, and reads the CVE each article is about: the ID it names
+first, within its opening 1,000 characters, and more often than any other ID. A tie
+gives none, and so does an ID first named further in: The Hacker News's Synology
+ransomware piece of 2026-11-03 never gives the DSM flaw's ID and names one CVE, an
+older QNAP flaw, 2,369 characters in. When the story's articles that give an ID do not
+all agree, none of them keys. The real build then keys each item on its ID the way an
+ID in the summary keys it, never counted against the bulletin cap (SecurityWeek's piece
 lists the year's seven earlier Chrome zero-days), and the item carries the note "X from
 the article text". The reading is saved in the run's inputs under `article_ids`, one
-entry per fetched link with the id or the reason there was none, so a replay reads the
-same ids and fetches nothing; issues saved before 2026-11-11 have none and replay as
-they ran. A failed fetch costs that item its id only. Over the 2026-11-02 to 11 issues
+entry per fetched link with the ID or the reason there was none, so a replay reads the
+same IDs and fetches nothing; issues saved before 2026-11-11 have none and replay as
+they ran. A failed fetch costs that item its ID only. Over the 2026-11-02 to 11 issues
 this would have read ten pages in all and keyed the Chrome card alone. `--triage-list`
 and `--watchlist` do not run it.
 
 Since 2026-11-12 the run also reads the article of every item that no story holds, has
-no id in its feed text, and describes attacks or probing, each as a group of one. On
+no ID in its feed text, and describes attacks or probing, each as a group of one. On
 2026-11-11 SecurityWeek's 'Recently Patched Barracuda Vulnerabilities Exploited in
 Attacks' and, the day before, BleepingComputer's 'Hackers now exploit critical Barracuda
 ESG flaws to gain root access' sat as rows under Reported exploitation, while the
@@ -1420,9 +1420,9 @@ KEV listing as its only attack signal, since a listing moves no lane. Barracuda 
 vendor in keys.json, so neither the vendor join nor the KEV-news join (which needs a
 CISA mention) could reach the story, and even a vendor join is soft and never moves a
 keyed story's lane. SecurityWeek's article names CVE-2026-116606 first, so with this
-reading the row joins the story on its id and its wording moves the story to Reported
+reading the row joins the story on its ID and its wording moves the story to Reported
 exploitation; BleepingComputer's article names no one CVE first and stays a row. Over
-the 2026-11-02 to 12 issues this reads 27 more pages (0 to 6 a day) and gives 4 ids:
+the 2026-11-02 to 12 issues this reads 27 more pages (0 to 6 a day) and gives 4 IDs:
 CVE-2026-97229 for BleepingComputer's Alpine Linux GitLab piece, CVE-2026-58115 for two
 Node-RED pieces, and the Barracuda one; the rest name no one CVE first.
 
@@ -1434,7 +1434,7 @@ HTTP2Shell in one summary that named Brotli, so the Brotli story learned all thr
 Each learned name is printed under the story with the source and date it came from.
 
 Learning runs each time a story opens, not only after every story has. On 2026-11-18
-The Hacker News opened the CVE-2026-114938 story with the id alone, Rapid7 named it
+The Hacker News opened the CVE-2026-114938 story with the ID alone, Rapid7 named it
 beside 'Java4Shell', and BleepingComputer's 'Critical Java4Shell flaw' named the name
 alone. With learning held until the end, BleepingComputer's item opened a Java4Shell
 story before Rapid7's taught the name to the CVE's, and every later item naming both
@@ -1465,8 +1465,8 @@ story in the same run already holds that pair. A vendor alone never opens a stor
 the 2026-10-22 to 30 feeds a 'Cisco' story held two firewall zero-days and an SD-WAN
 flaw, and 'Google' and 'OpenAI' stories collected unrelated headlines. Those items are
 rows marked 'No CVE id in this item, not linked to a story'. The price is that two
-headlines about one flaw with no id, like the two Cisco firewall zero-day reports, stay
-two rows, unless the vendor has one attacked story with an id for them to join (see
+headlines about one flaw with no ID, like the two Cisco firewall zero-day reports, stay
+two rows, unless the vendor has one attacked story with an ID for them to join (see
 Beside the vendor's attacked story below).
 
 **Vendors that are one product.** A vendor listed in `keys.json` with no products
@@ -1487,7 +1487,7 @@ out of it. The saved 2026-10-31 issue was regrouped by hand after these fixes an
 KEV write-up rule below (the original is kept in the backup folder), so its page shows
 Drupal Commerce, TeamViewer and GitLab as stories.
 
-**KEV write-ups.** Outlets write up a KEV listing within days, often without the id:
+**KEV write-ups.** Outlets write up a KEV listing within days, often without the ID:
 BleepingComputer's 'CISA says max severity GitLab flaw now exploited in the wild' came a
 day after CISA listed the GitLab flaw and sat as a row beside the GitLab KEV story. An
 item with no key now joins the story holding a KEV entry when the item names CISA or
@@ -1500,13 +1500,13 @@ but named no listing. The item carries the note "Matched on CISA's KEV entry for
 GitLab" and does not count toward the story's lane.
 
 **Beside the vendor's attacked story.** The press also writes up an attacked flaw
-without its id and without naming CISA. The 2026-11-09 shadow review found
+without its ID and without naming CISA. The 2026-11-09 shadow review found
 BleepingComputer's 'SonicWall warns of new SSL-VPN MFA bypass flaw exploited in attacks'
 (Nov 7) as a row under the SonicWall SonicOS story, both Zyxel GS1900 zero-day items
 (Nov 5) as rows beside the Zyxel CVE-2026-107441 story, and 'Over 1,000 GitLab servers
 vulnerable to ongoing RCE attacks' (Nov 2) as a row while the GitLab KEV story it
 belonged to had last run on Oct 31. So an item with no key that names one vendor in its
-headline and reports attacks or probing joins the one story that holds an id, is that
+headline and reports attacks or probing joins the one story that holds an ID, is that
 vendor's (its KEV vendor, or the vendor of an item only it holds) and reads as attacked
 (in KEV, or reported attacked today or on an earlier day). With no such story in the
 run, the one such saved story active in the last 14 days takes it, and shows on the day
@@ -1521,7 +1521,7 @@ counts toward the story's lane only on a day when every item in the story joined
 way: beside SecurityWeek's keyed SonicWall item it counts for nothing, while on Nov 2
 the GitLab item was its story's only item, so the story's lane reads it and
 BleepingComputer is saved among the outlets that reported the GitLab flaw attacked. The
-marker's reading of the CVE never counts it, since the item does not print the id.
+marker's reading of the CVE never counts it, since the item does not print the ID.
 An item reporting no attack still needs a product key: with 'GMS' listed for SonicWall,
 'SonicWall warns of unpatched flaws in end-of-life GMS software' joins the GMS story
 loosely. Two items the rule leaves as rows: 'Alpine Linux rebuilds GitLab after attempted
@@ -1530,8 +1530,8 @@ SonicWall Won't Fix GMS Flaws' names three.
 
 **Tallies.** A headline that counts flaws by the ten or more ('948 Kernel Flaws',
 '81 Firefox flaws, 948 Linux bugs', 'Over 200 Vulnerabilities') is research or a
-bulletin, not one flaw, so it joins stories on ids and names only, never on a KEV
-product name or a vendor, as an item listing too many CVE ids carries no keys. OpenAI's
+bulletin, not one flaw, so it joins stories on IDs and names only, never on a KEV
+product name or a vendor, as an item listing too many CVE IDs carries no keys. OpenAI's
 GPT-6 Cyber research named 'Linux kernel' in its summaries and joined the Linux Kernel
 KEV story on Nov 5, 6 and 7, which carried that story's KEV listing onto research news
 and kept it at Watch on each of those days (shadow review, 2026-11-09). A single-flaw
@@ -1539,9 +1539,9 @@ headline still joins on the product name, and Brotli named in a summary still do
 
 **Later days.** A story with a CVE or other key also keeps the vendor and product its
 own items name, saved among its keys as 'vendor:Drupal Commerce', so a headline with no
-id on a later day joins it, loosely, instead of opening a loose story beside it or
+ID on a later day joins it, loosely, instead of opening a loose story beside it or
 staying a row. The pair stays with the story while it is active, 30 days after its
-last coverage, so a second flaw in the same product with no id lands in the first
+last coverage, so a second flaw in the same product with no ID lands in the first
 flaw's story, with the note "Loosely matched on Drupal Commerce". A pair two stories
 name on the same day is kept by neither, and a pair a loose story already holds stays
 with that story, since stories never merge. A headline that names more than one vendor,
@@ -1559,7 +1559,7 @@ the article links the report. So an outlet's article that links a same-day resea
 agency report joins it on one card, by code, with no model call (`link_cards`).
 - **Reading the links.** Before the build, `article_links` reads the pages it needs:
   each research or agency report's own page, for its address after redirects and its
-  canonical address; each news item the run reads anyway (the article-id and second-read
+  canonical address; each news item the run reads anyway (the article-ID and second-read
   picks); and each news item whose headline or feed text names a same-day report's
   publisher, umbrella names included ('Google' leads to a fetch, never to a join).
   Links come only from the article paragraphs the second read keeps, so navigation,
@@ -1567,7 +1567,7 @@ agency report joins it on one card, by code, with no model call (`link_cards`).
   page's address, only http(s) links to another site are kept, and at most 40 per page.
   The links are saved in the issue's inputs as 'links', so a replay joins the same items
   and downloads nothing. A run downloads each page it read once, shared by the article
-  ids, the link match and the second read; a page that failed is tried again by the next
+  IDs, the link match and the second read; a page that failed is tried again by the next
   step that wants it. Pages are read only from public web addresses, redirects included,
   and a whole page has 30 seconds (the security review, 2026-11-20). An afternoon update
   reuses the morning's pages. It reads an article again only when a report from a
@@ -1597,7 +1597,7 @@ agency report joins it on one card, by code, with no model call (`link_cards`).
   model ('ignore', 'item', 'instructions'), or more than 160 characters send it to
   "<feed name> report", and SANS's date tail is cut. The title reaches the card
   summary's prompt outside the item fence, as an AI card's title does. The card
-  says "Linked: BleepingComputer's article links to this report." Its id comes from the
+  says "Linked: BleepingComputer's article links to this report." Its ID comes from the
   report's saved link only, so an update or replay keeps it even when the report's page
   later fails to load. A link card is not saved as a story, and its items are never
   offered to the AI grouping. A replay of a day saved before the link match compares
@@ -1620,7 +1620,7 @@ agency report joins it on one card, by code, with no model call (`link_cards`).
   wrong match.
 
 **AI groups.** What no rule links can still be one incident: on 2026-10-31 four
-outlets' pieces on the trojanized Claude Code extension had no id, and a key for them
+outlets' pieces on the trojanized Claude Code extension had no ID, and a key for them
 would have joined an unrelated Anthropic story. So after the rules, the items left
 unlinked go to the model in one call (up to 40, oldest first, headline and feed text).
 It proposes groups of items that report the same incident, campaign or flaw, each
@@ -1674,7 +1674,7 @@ the title 'Google' on Nov 17, when GTIG's AI threat report and BleepingComputer'
 piece on it shared only the reporter's name; the title is now the report's or its
 subject's ('fully-automated AI attacks' or 'GTIG AI Threat Tracker' in the dry runs).
 A title that fails when the model proposes it is logged, and never costs a group its
-card. The card's id still comes from its terms, so a retitle moves no anchor. An
+card. The card's ID still comes from its terms, so a retitle moves no anchor. An
 afternoon update keeps a kept card's saved title, and so does a replay that makes no
 call; a replay that calls (its unlinked items changed, or the day's call failed) takes
 the model's new titles. Either way a saved title is checked again against that day's
@@ -1749,13 +1749,13 @@ Belarusian state hackers and a Talos newsletter into PHP2Shell; 'Brotli' and 'Li
 Kernel' in a summary are the flaw.
 
 **Not keys.** Microsoft KB numbers name an update package, not a flaw, so they are not
-advisory ids: the Windows 11 preview update KB5127936 had become a story of its own.
+advisory IDs: the Windows 11 preview update KB5127936 had become a story of its own.
 
 **Several CVEs, no name.** Each CVE opens its own story, titled by the CVE, so an
 analysis naming three Langflow flaws is not titled Langflow. The daily and weekly pages
-print such an article once per lane, listing every id (see Cards under "The issue
+print such an article once per lane, listing every ID (see Cards under "The issue
 page"). A roundup is the
-exception: since 2026-11-02 it keeps no ids (see Keeping roundups, guides and roll-ups
+exception: since 2026-11-02 it keeps no IDs (see Keeping roundups, guides and roll-ups
 out), and a Metasploit Wrap Up, which named seven CVEs on Oct 23, is one row under
 Research. The wrap-up joins no card, but every saved story holding one of its CVEs
 records its link: the KEV panel then counts the module as coverage on each day of its
@@ -1771,9 +1771,9 @@ The names a story takes outlive it (the names build, P3, since 2026-11-30):
 `state/names.json`, written in the same commit as `stories.json`, keeps every name a
 story learned or opened with (not the names the list bound) and never drops one. Each
 entry holds the name's kind (a listed name's own; a coined shape is a flaw, a quoted
-phrase an attack), its ids, fixed when the name is first recorded (the ids its story
+phrase an attack), its IDs, fixed when the name is first recorded (the IDs its story
 held when it took the name, so PHP2Shell keeps CVE-2026-109618 and CVE-2026-109619 and
-not the PHP CVE it later gained through the name; a listed flaw holds the ids its
+not the PHP CVE it later gained through the name; a listed flaw holds the IDs its
 entry lists; an attack name holds none), its story, the outlet, date, link (web
 addresses only) and headline that taught it ('named it beside CVE-2026-...' or
 'opened the story'), how the rules caught it, and the days it was first and last seen,
@@ -1782,37 +1782,37 @@ One item teaches at most three new names a run, and one outlet ten, since entrie
 `names.json` stops the morning run before the fetch; it is never rebuilt over.
 Each issue saves the register its run started from in its inputs, so the update and a
 replay start from the same one; an issue saved before the register rebuilds it from its
-saved stories. KEV records for ids only the register holds are saved apart, as
+saved stories. KEV records for IDs only the register holds are saved apart, as
 `names_catalog` in the inputs, so the rules never read them; an update item that names
-one of those ids brings its record back.
+one of those IDs brings its record back.
 
 Linking reads the register (the names build P4, since 2026-12-01). A learned name is
 known on first sight after its story has expired, so an item naming it is kept and
 keyed. Each entry also records every outlet that named it, and a learned flaw name with
-ids binds to the story holding those ids, as a listed flaw name does, only once two
+IDs binds to the story holding those IDs, as a listed flaw name does, only once two
 different outlets have named it: one outlet's name is recorded but never titles or keys
-a story by itself. An outlet counts only when its item carries one of the name's ids,
+a story by itself. An outlet counts only when its item carries one of the name's IDs,
 and, for a quoted phrase of plain words ("Patch Tuesday", no digit or inner capital),
 only when its headline quotes it. A story holding such a name learns no
-other flaw's id, from the name or from a product join; an item naming it only beside
+other flaw's ID, from the name or from a product join; an item naming it only beside
 other names opens stories for those names too, and learned names printed beside other
-flaws' ids open no story of their own, as listed names do. A quoted name
-learned beside a CVE is a flaw with that CVE; one learned with no id is a flaw or an
+flaws' IDs open no story of their own, as listed names do. A quoted name
+learned beside a CVE is a flaw with that CVE; one learned with no ID is a flaw or an
 attack by its headlines' words, an attack word winning, and it keeps the vendors its
 story named. Once its story has gone, a quoted name keys only a headline that prints it
-as written and carries one of its ids, or, with no id, names a vendor it stored. When
-the names list and the register give one name different ids (the register's from two
+as written and carries one of its IDs, or, with no ID, names a vendor it stored. When
+the names list and the register give one name different IDs (the register's from two
 outlets or more), the card says so in a Name conflict line and neither set binds.
 Names an item printed while it sat on two stories, held by neither, are kept as
 sightings (three an item, ten new names an outlet and thirty a run); they bind to
 nothing. A coined name in a headline that joined a listed flaw's story only by product
 opens its own story (USB2Shell no longer joins the Fragnesia card).
 
-Only stories with CVE ids go to the triage list for `cve-batch-triage`, which takes
-ids. Stories without one show 'No CVE id in coverage' on a card or 'No CVE id in this
-item' on a row, and are listed by `--watchlist`, to re-check once an id is assigned.
+Only stories with CVE IDs go to the triage list for `cve-batch-triage`, which takes
+IDs. Stories without one show 'No CVE id in coverage' on a card or 'No CVE id in this
+item' on a row, and are listed by `--watchlist`, to re-check once an ID is assigned.
 
-Supply chain incidents mostly live outside CVE space, so the advisory ids carry the
+Supply chain incidents mostly live outside CVE space, so the advisory IDs carry the
 OSV-family namespaces. On an older supply-chain tracker of 34 entries, 21 had no
 identifier at all, and PYSEC, GHSA and RHSB carried most of the ones that did.
 
@@ -1865,7 +1865,7 @@ weekly page its stories sit in among the lane's cards and single items, each mar
 with a Supply chain chip beside the KEV chip (at the analyst's suggestion the same
 day: in a grid of cards a heading split the lane in two). The chip is a solid purple
 fill with bold text, like the KEV chip, since a tinted tag was too faint to pick out
-among the outlined id chips. The lanes step down from
+among the outlined ID chips. The lanes step down from
 attacks reported to none, and a supply chain attack is a reported attack that rarely
 exploits a flaw or gets a CVE. Until then it was a lane of its own after Attackers
 probing, which caused two errors. A supply chain attack whose outlet wrote 'hackers
@@ -1884,7 +1884,7 @@ names no flaw (`scope.supply_chain_flaw_words`, which leaves out attack verbs su
 not an attack, while 'Hackers exploited npm package to steal tokens' is one. The flaw
 check reads only the headline because summaries name the CVE a compromised package got,
 or the payload's 'remote code execution'. A place and an attack word never move a story
-that holds a CVE or advisory id: a post beside PHP2Shell saying its 'exploit dropped on
+that holds a CVE or advisory ID: a post beside PHP2Shell saying its 'exploit dropped on
 a GitHub repo, attackers stealing creds' would otherwise have filed that flaw's
 exploitation under Supply chain; a supply chain phrase still does. Before the supply
 chain words, four kinds of
@@ -1946,7 +1946,7 @@ discovery to exploitation', 'exploitation frameworks against Fortinet devices', 
 exploitation, breaching 30 Cisco devices') describe real attacks. The price: a comma
 counts as a clause end, so 'exploitation pipelines, hitting 400 Ivanti gateways' reads as
 abstract unless another word in the item reports the attack; no saved item is written
-that way. No CVE id is required for a report of attacks, since that would drop no-CVE
+that way. No CVE ID is required for a report of attacks, since that would drop no-CVE
 attacks such as the Optimizely supply chain incident. Over the 1,284 saved items of Nov 2
 to 19 the rule moves three (the two trend pieces and Project Zero's policy piece) and no
 real report. It does not cover a skill claim ('beats GPT-5.6 Cyber at exploitation') or a
@@ -2017,7 +2017,7 @@ write-up with no attack wording.
 
 **Cards.** A story with two or more items is a card: title, New story (a pale yellow
 tag of its own since 2026-11-02, never a lane color) or Updated, a
-KEV chip with its added date, CVE and advisory ids, item and source counts with the
+KEV chip with its added date, CVE and advisory IDs, item and source counts with the
 date span, other names, the AI summary when a key is set, the lane reasons, where each
 learned name came from, and every
 outlet's own headline with a grey note for product matches, loose matches and items
@@ -2027,25 +2027,25 @@ count line says how many there are.
 A story with one item is a row under Single items, and so is an in-scope item no
 story claimed, marked 'No CVE id in this item, not linked to a story'. Patch roll-ups
 are listed under New flaws instead of on the Left out page, and a Metasploit Wrap Up is
-one row under Research and exploit development with its CVE ids (its own Single items
-row on the weekly page too), never a story per id. An article naming several CVEs and
-no name still opens a one-item story per id (stories never merge), and an article that
+one row under Research and exploit development with its CVE IDs (its own Single items
+row on the weekly page too), never a story per ID. An article naming several CVEs and
+no name still opens a one-item story per ID (stories never merge), and an article that
 several saved stories claim sits in each of them, but since 2026-11-19 the page prints
 such an article as one row per lane: Rapid7's ONLYOFFICE post had
 taken five identical rows in one lane on Nov 17, and The Hacker News's CISA write-up
 on OpenSSH, GPUStack, FreeSWITCH and IBM three on Nov 11. The row lists every
-id in its meta line and says 'One row for N stories, one per CVE', or names the stories,
-each with its ids, when one is titled by a product rather than its id ('GPUStack
-(CVE-2026-102895)'). It makes one note of the ids read from the summary, or says 'Each
+ID in its meta line and says 'One row for N stories, one per CVE', or names the stories,
+each with its IDs, when one is titled by a product rather than its ID ('GPUStack
+(CVE-2026-102895)'). It makes one note of the IDs read from the summary, or says 'Each
 CVE id read from the summary' when that is all of them, and drops the 'Also in' notes
 that pointed at its own stories while keeping any that point outside the row. A note
 from one story's own reasons, such as 'Reported as exploited earlier by ...' or 'First
 posted on X by ...', opens with that story's name when not every story on the row has
-it, so it is never read as true of every id. 'KEV' and 'In coverage since' are said once
+it, so it is never read as true of every ID. 'KEV' and 'In coverage since' are said once
 only when every story shares them; otherwise each story's own meta is a line of its own,
-so a KEV listing is never read onto an id that has none. The weekly page keeps its own
-rule for its merged row and says KEV when any id is listed (see Weekly below).
-A CVE id in a note or meta line never breaks across two lines. Each story id stays a jump
+so a KEV listing is never read onto an ID that has none. The weekly page keeps its own
+rule for its merged row and says KEV when any ID is listed (see Weekly below).
+A CVE ID in a note or meta line never breaks across two lines. Each story ID stays a jump
 target on the row, so the weekly squares and the panels still land there. The lane head
 counts the stories and, when a row stands for several, the rows too ('6 stories in 2
 rows', '3 items in 2 rows'), so it agrees with the row's note and the footer's totals; the
@@ -2078,18 +2078,18 @@ anywhere but CISA, today or on an earlier day, a Metasploit Wrap Up naming it in
 listed only there, and so is one a wrap-up covers, whose CVE is on the wrap-up's
 Research row; an entry only a wrap-up covers reads 'in a Metasploit roll-up', since
 there is no card to link (the saved story also keeps the wrap-up's link under
-'modules', since 2026-11-17). Then social posts not on a card, the CVE ids in the issue to copy
+'modules', since 2026-11-17). Then social posts not on a card, the CVE IDs in the issue to copy
 into `cve-batch-triage` (the page says only 'for triage'; reader pages name no tool or
 file), those of the stories and of the wrap-ups, and each feed's state. Under the story
-ids, in a block of their own so copying one never takes the other, go the ids that only
+IDs, in a block of their own so copying one never takes the other, go the IDs that only
 the page's posts carry, in the Social posts panel or on a card (`triage_posts`, since
 2026-11-18, the analyst's pick): on Nov 18 Electrum's exploited CVE-2026-117601 reached
 the issue only through a Dark Web Informer post. An X post read through a Nitter
 instance adds none, since the instance could make the words up. The block also lists
-an id a post names in passing, such as the CVEs a fake proof-of-concept campaign
+an ID a post names in passing, such as the CVEs a fake proof-of-concept campaign
 impersonated. The block says 'Named only in social posts' and no more, since
 no post is tagged unverified (2026-11-02). A post still opens no story and counts as no
-coverage; `--triage-list` prints the story ids only. The footer
+coverage; `--triage-list` prints the story IDs only. The footer
 counts every new item once: in stories, KEV entries with no coverage, KEV entries
 covered by an exploit module roll-up, not linked to a story, patch roll-ups, exploit
 module roll-ups, and left
@@ -2133,7 +2133,7 @@ with one or two cards shares the row between them, and a lane's only card lays i
 squares beside the text, as the rows did (2026-11-02: a lone third-width card left the
 rest of the row empty). Each card has a yellow New tag in its top corner when the story's first issue is this week's (a story already
 in an earlier week's issue gets none, so in the first week of the run every story is
-New), the same KEV and id chips as its daily card, the latest headline under a line
+New), the same KEV and ID chips as its daily card, the latest headline under a line
 naming its outlet and date, and at its foot a Sunday-to-Saturday strip of the items
 new in each day's issue and the totals, with social posts counted apart. A lit square
 shows its count and opens the story in that day's issue (it replaced an 'Open in the
@@ -2143,8 +2143,8 @@ holds a faint weekday letter (S, M, T and so on), so a reader can tell the squar
 days, and hovering any square names the date. Stories with
 one item that week are rows under Single items, which carry KEV as text in their
 meta line, as single items do on the daily page. An article naming several CVEs opens
-a one-item story per id, and since 2026-11-18 the weekly page shows it as one row
-listing every id (KEV when any is listed): Rapid7's ONLYOFFICE post (Nov 16, five CVEs)
+a one-item story per ID, and since 2026-11-18 the weekly page shows it as one row
+listing every ID (KEV when any is listed): Rapid7's ONLYOFFICE post (Nov 16, five CVEs)
 filled Research and exploit development with five identical rows, since the weekly row
 shows none of the daily row's 'Also in' notes. The merge spans a lane and its Supply
 chain group. A single item's row keeps the second read's note, and no other. Supply chain has no heading here:
@@ -2162,7 +2162,7 @@ before Sunday are left off).
 
 ## The priority marker, in shadow mode
 
-Built 2026-10-31 from the priority plan, and not shown on any public page until 2026-11-17; since 2026-11-04 the private desk lists it for testing (its priority test section). Since 2026-11-17, after the second shadow review, the daily page opens its side column with an **Investigate today** panel: version 1's Investigate today stories and unlinked items, each with its reasons, under a line that says what reaches it (attacks or scanning reported, something new since the story was last in an issue, and CISA asking agencies to check for compromise or a match to the team profile, named). It says "Nothing today" on a day with none, and on a day the marker failed it says the check failed, under a dashed border so it does not read as a quiet day. Reasons that differ only in their CVE id print once with every id; a KEV listing with no card reads "no coverage", as in the KEV panel. The contents list and the lane pills link to the panel first, since below 1280 px the side column falls under the lanes. Watch for change, Read only and version 2 stay off the page. Only an issue whose saved marker has `shown` gets the panel, so a past page re-rendered by a later run keeps its published look. Since 2026-11-23 an afternoon update reads the marker again over the whole day: a row that reads Investigate today only since the update says "In this panel since 5:02 PM ET"; a row last shown that no longer reads it stays in the panel, below the rest under "No longer at Investigate today after the 5:02 PM ET update:" (and, with no row left at Investigate, "Nothing is at Investigate today after the 5:02 PM ET update." above them), saying what it reads now and why ("Reads Watch for change after the 5:02 PM ET update", with its reasons, or "Not read on its own after the 5:02 PM ET update" for a story whose items joined another); and when the check fails at the update, the panel keeps the rows last shown under its dashed border and says so ("The 5:02 PM ET check failed; these are the rows from 9:00 AM ET."). Every run reads
+Built 2026-10-31 from the priority plan, and not shown on any public page until 2026-11-17; since 2026-11-04 the private desk lists it for testing (its priority test section). Since 2026-11-17, after the second shadow review, the daily page opens its side column with an **Investigate today** panel: version 1's Investigate today stories and unlinked items, each with its reasons, under a line that says what reaches it (attacks or scanning reported, something new since the story was last in an issue, and CISA asking agencies to check for compromise or a match to the team profile, named). It says "Nothing today" on a day with none, and on a day the marker failed it says the check failed, under a dashed border so it does not read as a quiet day. Reasons that differ only in their CVE ID print once with every ID; a KEV listing with no card reads "no coverage", as in the KEV panel. The contents list and the lane pills link to the panel first, since below 1280 px the side column falls under the lanes. Watch for change, Read only and version 2 stay off the page. Only an issue whose saved marker has `shown` gets the panel, so a past page re-rendered by a later run keeps its published look. Since 2026-11-23 an afternoon update reads the marker again over the whole day: a row that reads Investigate today only since the update says "In this panel since 5:02 PM ET"; a row last shown that no longer reads it stays in the panel, below the rest under "No longer at Investigate today after the 5:02 PM ET update:" (and, with no row left at Investigate, "Nothing is at Investigate today after the 5:02 PM ET update." above them), saying what it reads now and why ("Reads Watch for change after the 5:02 PM ET update", with its reasons, or "Not read on its own after the 5:02 PM ET update" for a story whose items joined another); and when the check fails at the update, the panel keeps the rows last shown under its dashed border and says so ("The 5:02 PM ET check failed; these are the rows from 9:00 AM ET."). Every run reads
 each story and each unlinked item and gives it one of three outcomes, each defined by
 what the analyst does: **Investigate today** (go to the primary records, collect
 indicators, look for it in the estate, pass leads on), **Watch for change** (nothing
@@ -2174,22 +2174,22 @@ daily run, how often each outcome fires; until then no page shows a priority.
 reasons, `--priority 2026-11-01` a given day's.
 
 It is rules, not a score and not a model. Source count is never an input. It reads,
-per CVE or advisory id:
+per CVE or advisory ID:
 
-- **Exploitation**, on the shared ladder and provisional: `Reported*` when the id is in
-  CISA's KEV catalog, or when an item that prints the id itself reports exploitation or
-  a supply chain attack (until 2026-11-01 every id in a Supply chain story read
+- **Exploitation**, on the shared ladder and provisional: `Reported*` when the ID is in
+  CISA's KEV catalog, or when an item that prints the ID itself reports exploitation or
+  a supply chain attack (until 2026-11-01 every ID in a Supply chain story read
   `Reported*`); `Suspected*` when the only activity is
-  scanning or attempts; otherwise `No Known*`. Never `Confirmed*`. Per id, not per
+  scanning or attempts; otherwise `No Known*`. Never `Confirmed*`. Per ID, not per
   story: the Linux Kernel story held a KEV-listed CVE and a lab-only one that joined on
-  the product name, and only the first reads as exploited. A story with no id gets one
+  the product name, and only the first reads as exploited. A story with no ID gets one
   reading, from its lane.
 - **CISA's compromise check**: KEV's forensic triage flag, CISA asking agencies to check
   for compromise and not only to patch. Read from the whole catalog the run already
   downloads, so a CVE listed before the 7-day window still counts (BeyondTrust Remote
   Support, CVE-2026-102764, added Oct 16 and written up by Rapid7 on Oct 30).
-- **A public exploit module**: a Rapid7 Metasploit Wrap Up that names the id. The
-  wrap-up opens no story since 2026-11-02, so the run hands its CVE ids to the marker: a
+- **A public exploit module**: a Rapid7 Metasploit Wrap Up that names the ID. The
+  wrap-up opens no story since 2026-11-02, so the run hands its CVE IDs to the marker: a
   story with new items in the same run that holds one reads the module there, and the
   rest are read on the wrap-up's own row, one reading per CVE, matched against no
   profile because its headline names several products. A known gap: a CVE held only by
@@ -2227,11 +2227,11 @@ per CVE or advisory id:
   before, first means since the last run that touched the story: a SANS ISC diary of
   Nov 12 on exploit attempts read as first after a Nov 11 run with no such item, though
   its story opened on Nov 10 with CISA's KEV entry. Any agency or research
-  item, shared or not, still keeps an item with no id worth watching, and still feeds
+  item, shared or not, still keeps an item with no ID worth watching, and still feeds
   version 2, unless the AI second read moved it out of Reported exploitation (see the
   second read).
 - **An old flaw is not new** (the analyst, 2026-11-06): a new story is no change when
-  every id that reads as attacked or probed does so only from a KEV listing more than 90
+  every ID that reads as attacked or probed does so only from a KEV listing more than 90
   days old (`OLD_LISTING_DAYS`) and none of its items reports attacks. SANS ISC's Nov 5 diary on
   scans for Cisco IOS XE's CVE-2023-20198, listed Oct 16, 2023, was a new story and read
   Investigate in version 2; it reads Watch now, with a reason saying why. An item
@@ -2257,7 +2257,7 @@ match line, read as if they said what the flaw is in; they now say what the matc
 found. "No entry matched" also stays true where no match runs: a Metasploit wrap-up's
 own row, and a run with no profile. An attacked key
 drives a story's reasons ahead of a key watched for the profile alone. A story or
-item with no id needs an agency or research item, or a profile match, before it is
+item with no ID needs an agency or research item, or a profile match, before it is
 worth watching; an item the AI second read moved out of Reported exploitation gives
 neither.
 
@@ -2294,9 +2294,9 @@ saved in the issue's inputs, so a replay reads the same facts. `--no-lookups` tu
 them, and version 2, off.
 
 - **The CVE record**, `cveawg.mitre.org/api/cve/<id>`, for every CVE the run reads:
-  published, rejected (with the id that replaces it) or disputed; the
+  published, rejected (with the ID that replaces it) or disputed; the
   `unsupported-when-assigned` and `exclusively-hosted-service` tags; the CNA; the
-  description's incomplete-fix or bypass wording and the CVE ids it names; a reference
+  description's incomplete-fix or bypass wording and the CVE IDs it names; a reference
   tagged as an exploit; CISA's SSVC, shown and never read by the rules.
 - **The WordPress.org plugin page**, when the record points at a plugin (its Trac or
   directory links, or the plugin directory as its collection): closed, with date and
@@ -2308,7 +2308,7 @@ on one hard signal (the unsupported tag, or a closed plugin) and 'Likely abandon
 two or more soft ones (no update in two years, 'Tested up to' three or more majors
 behind, a forum with many threads and almost none resolved), one soft signal shown as a
 fact and never as abandoned; **Hosted service**; **Lineage**; **Old flaw, new record**
-(the id's year two or more years before publication); **EO 14028 critical software**,
+(the ID's year two or more years before publication); **EO 14028 critical software**,
 from `scripts/critical_software.json`, an example map of product names to NIST's 11
 categories, matched like the profile, the first matching category in file order winning
 (Network control sits above the operating systems since 2026-11-06, because Apple's
@@ -2335,20 +2335,20 @@ run and saved in its inputs, so a replay keeps each issue's saved history.
 
 What the rows change:
 
-- EO-critical counts as reach for a CVE, like a profile match. A story with no id
+- EO-critical counts as reach for a CVE, like a profile match. A story with no ID
   still needs an agency or research item or a profile match (the analyst, 2026-11-09):
-  Plex2Shell, a QNAP campaign with no id and news coverage only, reached Investigate
+  Plex2Shell, a QNAP campaign with no ID and news coverage only, reached Investigate
   on Nov 7 on 'QNAP' alone. The EO map never watches an unattacked flaw; only the
   profile does.
 - An attacked key whose product will get no fix counts as reach: the team, not a
   patch, is the defense. With no attacks reported it stays Read only.
 - An incomplete fix or bypass of a CVE that is in KEV or read as attacked counts as
   reach; lineage alone is a reason only.
-- A rejected id leaves the tree, and the reasons name the id to use.
+- A rejected ID leaves the tree, and the reasons name the ID to use.
 - Targeting history changes no outcome.
 
 The lookups are cached under `state/lookups/` for 7 days, at most 80 new calls a run,
-and only URLs built from a checked CVE id or plugin slug are fetched, never one found in
+and only URLs built from a checked CVE ID or plugin slug are fetched, never one found in
 a record. A lookup failure costs its row; a scorecard failure is recorded under
 `priority.scorecard.error` and leaves version 1 as it was. Unlinked items and wrap-up
 rows have no record read, so their version 2 outcome is their version 1 outcome.
@@ -2358,8 +2358,8 @@ First shadow check, replaying the saved Nov 2 and Nov 3 issues with live lookups
 enterprise example): Nov 2, no difference; Nov 3, two stories to Investigate today. One
 is CryptoPayment Gateway (CVE-2026-81648), reported attacked, closed by WordPress.org on
 Aug 28 for a security issue. The other is Synology DSM, a news-only exploitation
-headline with no id, lifted by the EO map's backup and storage category. For the review:
-whether an EO match should satisfy the rule that a story with no id needs an agency or
+headline with no ID, lifted by the EO map's backup and storage category. For the review:
+whether an EO match should satisfy the rule that a story with no ID needs an agency or
 research item or a profile match (version 1 kept Synology DSM Read only on that rule),
 and the targeting-history product match, which misses when KEV and the record name the
 product differently (KEV's product name against a shorter one in the record).
@@ -2400,7 +2400,7 @@ groups, and the summaries are still tried.
   tag).
 - **One source per sentence.** The model returns each sentence with the number of the
   one item it rests on.
-- **The check** (`summary.check`, no model): every CVE id, number, capitalized name,
+- **The check** (`summary.check`, no model): every CVE ID, number, capitalized name,
   weekday, month and date in a sentence must be in that item's headline, summary or
   outlet name. Case, a plural s, a possessive, digit grouping ('1,200') and spelled
   numbers up to twelve are allowed for, both ways: 'three' in the sentence passes on
@@ -2409,7 +2409,7 @@ groups, and the summaries are still tried.
   Oct 30 to Nov 17 were good sentences that did just that, SecurityWeek's 'within three
   days' and The Hacker News's 'three newest' releases); a date may also come from a weekday, 'today'
   or 'yesterday' in the item, resolved from its publish date. Numbers and names are
-  looked for outside CVE ids, so '2026' does not pass on a CVE id alone.
+  looked for outside CVE IDs, so '2026' does not pass on a CVE ID alone.
 - **Cut-off feed text** (since 2026-11-17, `summary.cut_tail` and `past_cut`): a
   sentence also fails when it repeats the last three words of an item's text that the
   feed cut off mid-sentence and then carries on with a word the item never has after
@@ -2421,7 +2421,7 @@ groups, and the summaries are still tried.
   drops five: those two, 'may also run' finished as 'run code', a Brotli CVE tied to its
   product past the cut, and 'GitLab Community Edition and Enterprise' finished as
   'Enterprise Edition'; it drops nothing else. The model still sees the whole text,
-  because the cut sentence often carries the CVE ids, CVSS scores and dates that good
+  because the cut sentence often carries the CVE IDs, CVSS scores and dates that good
   sentences rest on: cutting it from the prompt was tried first and hid them on 40 of
   135 items. Not cut: text that ends a sentence, text with no earlier sentence end (The
   Register's one-line standfirsts carry no full stop), a KEV entry (CISA's whole
@@ -2434,7 +2434,7 @@ groups, and the summaries are still tried.
   and printed when run by hand.
 - **What the check cannot catch:** a claim built only from the item's own words that
   the item does not make, such as a reversed 'Cisco denied exploitation'. It stops
-  invented names, figures, ids and dates, not every misreading, so the headlines stay
+  invented names, figures, IDs and dates, not every misreading, so the headlines stay
   on the card to read against. Measured on 2026-11-17: Opus read all 175 sentences kept
   Oct 30 to Nov 17 against their items, and at least 9 said something their item does
   not. Four finished a cut-off feed sentence, which the cut-off rule above now drops.
@@ -2567,7 +2567,7 @@ so a moved one stops counting.
 
 An item moved out of Reported exploitation never counts toward priority (the analyst,
 2026-12-01): it is not an agency or research item for the marker (not the first
-research item, not what keeps a story or item with no id worth watching, not version
+research item, not what keeps a story or item with no ID worth watching, not version
 2's input), and its headline is not matched against the team profile or the EO 14028
 map. On Dec 1 SANS ISC's diary on a cryptographic weakness, moved out, still read as
 the kernel story's first research item and sent CVE-2026-46300, in KEV since
@@ -2649,8 +2649,8 @@ being coverage of one flaw. These rules keep them out:
   "Microsoft fixes broken Excel copy and paste" through as a vulnerability story.
   Signals match as whole words, plurals allowed: as a plain substring, "rce" fired
   inside "source" and "commerce" and made a Microsoft strategy piece a story.
-- **Too many CVEs is a bulletin.** An item listing more than `max_cves_per_item` ids
-  goes to the Left out page instead of opening a story per id.
+- **Too many CVEs is a bulletin.** An item listing more than `max_cves_per_item` IDs
+  goes to the Left out page instead of opening a story per ID.
 - **Three vendors in the headline is a roundup.** A headline naming
   `max_vendors_per_item` vendors or more ('Adobe, Veeam, Juniper Networks Patch
   Critical Vulnerabilities') goes to Left out. The count reads the headline only since
@@ -2659,14 +2659,14 @@ being coverage of one flaw. These rules keep them out:
   reads as a roundup' because their summaries list Zoom, GitLab and Salesforce among
   the 178 sites hit. Over the items saved Nov 2 to 18 the change frees those two and
   nothing else.
-- **A roundup keeps no ids.** Since 2026-11-02 a roundup (a weekly recap, a wrap-up,
+- **A roundup keeps no IDs.** Since 2026-11-02 a roundup (a weekly recap, a wrap-up,
   a news digest) goes to the Left out page even when it names CVEs, and adds no item or
   source to a story that holds them. The analyst wants recaps off the page, and under
   the cap Rapid7's Oct 23 Metasploit Wrap Up opened seven one-item stories under New
-  flaws. A Metasploit Wrap Up has its own label, exploit module roll-up: no ids either,
-  but one row under Research listing its CVE ids rather than Left out, on the analyst's
+  flaws. A Metasploit Wrap Up has its own label, exploit module roll-up: no IDs either,
+  but one row under Research listing its CVE IDs rather than Left out, on the analyst's
   pick, since a public module is exploit development and the priority marker reads it.
-  Guides, sponsored pieces and patch roll-ups still keep their ids. Risky Business News
+  Guides, sponsored pieces and patch roll-ups still keep their IDs. Risky Business News
   bulletins stay: the run reads only their headline, which names the lead story.
   Because a roundup now loses its CVEs, two loose patterns were narrowed the same day
   after a code review: a wrap-up is one whose headline starts with 'Wrap-up', ends with
@@ -2688,7 +2688,7 @@ being coverage of one flaw. These rules keep them out:
   charges' (Nov 17) sat under Reported exploitation on 'exploited' in its summary and
   SecurityWeek's 'Microsoft Takes Perception Agentic Security Platform Out of Preview'
   (Nov 18) sat under New flaws. These
-  beat every signal except an exact id: "affiliate who exploited Fortinet flaws
+  beat every signal except an exact ID: "affiliate who exploited Fortinet flaws
   gets 70 months in prison" is court news. An item with a CVE still keys its story, but
   a sponsored item never contributes a name, and a roundup contributes nothing.
 
@@ -2739,7 +2739,7 @@ Critical Patch Update, a security bulletin, a monthly security update) or counts
 than nine fixed flaws is never rescued, whatever else it names (the analyst's call,
 2026-11-11). Before that, "Microsoft November 2026 Patch Tuesday fixes 1,235 flaws,
 Outlook zero-day" and The Register's "over 1,000 bugs but only one zero-day" piece were
-rescued on 'zero-day', carried no CVE id, and AI grouping made them a "November, Patch
+rescued on 'zero-day', carried no CVE ID, and AI grouping made them a "November, Patch
 Tuesday" card under Reported exploitation. A count with a decimal point is a CVSS
 score, not a count, so "Red Hat Patches 9.8-Rated Linux TCP RCE Flaw" is no roll-up.
 The rescue is scoped to the roll-up category, never to roundups, or "Weekly Recap:
@@ -2765,7 +2765,7 @@ issue's saved `ai_groups` record are where they show, and a group that recurs is
 sign a rule or key is missing.
 
 This exists because the BIND item looked like a filter problem and was not. It carries
-no CVE id anywhere in the feed and BIND was absent from the vendor list, so even
+no CVE ID anywhere in the feed and BIND was absent from the vendor list, so even
 unfiltered it would have been a row not linked to a story. A gap in the list is invisible unless
 the digest points at it.
 
@@ -2778,7 +2778,7 @@ the digest only shows the candidates.
 The README lists the main gaps in short. These are the cases behind them, and the
 smaller operational gaps it leaves to this page.
 
-- **CVE ids come mostly from one outlet's feed.** The 2026-10-31 run left 12 of its 23
+- **CVE IDs come mostly from one outlet's feed.** The 2026-10-31 run left 12 of its 23
   news items unlinked to a story. Three of its splits were fixed that day and the saved
   issue regrouped: Drupal Commerce had shown as three rows, only one with its CVE; a
   TeamViewer headline had sat beside its own story; and BleepingComputer's 'CISA says
@@ -2788,12 +2788,12 @@ smaller operational gaps it leaves to this page.
   piece into the Google Brotli story. Since 2026-11-11 a story grouped by vendor and
   product alone has its articles read for the CVE each names first, early and most
   often, after three outlets' pieces on a Chrome zero-day sat on a card reading 'No CVE
-  id in coverage' while every article named the id. Since 2026-11-12 an item no story
+  id in coverage' while every article named the ID. Since 2026-11-12 an item no story
   holds that reports attacks or probing is read the same way: SecurityWeek's 'Recently
-  Patched Barracuda Vulnerabilities Exploited in Attacks' had no id in its feed text, so
+  Patched Barracuda Vulnerabilities Exploited in Attacks' had no ID in its feed text, so
   it sat as a row under Reported exploitation while the Barracuda ESG story, listed in
   KEV, stayed under New flaws.
-- **Incidents with no id are grouped by a model, not a rule.** Four outlets' reports on
+- **Incidents with no ID are grouped by a model, not a rule.** Four outlets' reports on
   the trojanized Claude Code extension were four rows under Supply chain on 2026-10-31,
   because a key for them would have pulled them into an unrelated Anthropic story. The
   AI grouping added that day made them one card on the terms 'Claude Code' and
@@ -2820,9 +2820,9 @@ smaller operational gaps it leaves to this page.
 
 ## What the first runs taught
 
-**CVE ids come from one source.** 11 of 12 CVE-bearing items were The Hacker News,
-which puts ids in its summaries. Dark Reading, BleepingComputer, SecurityWeek and ISC
-mention ids in article bodies the feed does not carry. Closing that means fetching
+**CVE IDs come from one source.** 11 of 12 CVE-bearing items were The Hacker News,
+which puts IDs in its summaries. Dark Reading, BleepingComputer, SecurityWeek and ISC
+mention IDs in article bodies the feed does not carry. Closing that means fetching
 bodies for items that look vulnerability-shaped, which is not built.
 
 **Roll-ups that carry a real finding are collateral.** "BIND 9 Update Fixes 14 Flaws,
@@ -2830,7 +2830,7 @@ Including an Unauthenticated Crash Over DNS-over-HTTPS" is filtered as a roll-up
 because it matches `fixes \d+`, though the crash it names is worth seeing. It is
 listed on the issue page under Patch roll-ups, so the cost is a glance rather than a
 miss. The same holds for an exploited flaw that only roll-ups mention: on 2026-11-11
-the exploited Outlook zero-day had no CVE id in any item, so it showed only as Patch
+the exploited Outlook zero-day had no CVE ID in any item, so it showed only as Patch
 roll-up rows under New flaws, with no Reported exploitation card, until an item about
 it alone arrives.
 

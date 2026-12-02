@@ -5,7 +5,7 @@ day it collects vulnerability and exploitation coverage from 31 feeds (CISA's KE
 and CERT-EU, security news outlets, vendor research teams, and researchers on Bluesky,
 Mastodon and X), groups it into stories of one flaw or campaign each, and files each
 story by what the coverage reports, from reported exploitation down to research. It
-answers one question: which stories and CVE ids get my time today.
+answers one question: which stories and CVE IDs get my time today.
 
 **[Browse the snapshot](https://nguyenaax.github.io/bugatu/)** ·
 **[A daily issue (Nov 28)](https://nguyenaax.github.io/bugatu/2026-11-28.html)** ·
@@ -15,8 +15,8 @@ answers one question: which stories and CVE ids get my time today.
 **[How it works](docs/how-it-works.md)**
 
 > The pages are a static snapshot of 27 daily issues, Oct 31 to Nov 28, 2026, from a tool
-> that is still being built and that I still run every day. [Snapshot notes](#snapshot-notes)
-> at the end say how they were made.
+> I'm still building and run every day. [Snapshot notes](#snapshot-notes) at the end say
+> how they were made.
 
 ## What it does
 
@@ -25,13 +25,14 @@ answers one question: which stories and CVE ids get my time today.
    keeps off the page is listed on that day's Left out page with the reason.
 2. **Sorts by what is reported, not by how loud it is.** Stories go in four lanes:
    Reported exploitation (with supply chain attacks as a group inside it), Attackers
-   probing, New flaws, and Research and exploit development. A CISA KEV listing is a chip, not a lane, and a KEV
-   panel shows which recent listings the coverage missed. The daily issue never orders
-   stories by how much coverage they get.
+   probing, New flaws, and Research and exploit development. A CISA KEV listing is a
+   chip, not a lane, and a KEV panel shows which recent listings the coverage missed.
+   The daily issue never orders stories by how much coverage they get.
 3. **Uses AI for three bounded steps, each checked by code.** Gemini Flash groups the
    items that no rule has linked, rereads the items that put a story under Reported
-   exploitation (up to a set number a run), and drafts a cited summary. A summary sentence whose names, numbers, ids or dates are not
-   in its cited source is dropped, never reworded.
+   exploitation (up to a set number a run), and drafts a cited summary. A summary
+   sentence whose names, numbers, IDs or dates are not in its cited source is dropped,
+   never reworded.
 4. **Feeds my CVE research.** A story whose CVE has a published report links to it: the
    snapshot carries the 7 AI-drafted reports published from my research to
    [cve-reports](https://github.com/nguyenaax/cve-reports). On my own computer, a
@@ -87,19 +88,19 @@ incidents, while Wordfence, via Catalin Cimpanu, had found no hacked WordPress s
   under Attackers probing unless they name victims. *On the page:* the post rows and the
   lane lines that name posts and sensor networks.
 - **The AI text is cited condensation, checked by code.** Each summary sentence names
-  one source, and code checks that every name, number, id and date in it appears in
+  one source, and code checks that every name, number, ID and date in it appears in
   that source's text. The check cannot catch a false claim built only from the source's
   own words, so the headlines stay on the card to read against. A second AI read
   rechecks each item that put a story under Reported exploitation and can move it out,
   but only on a quote of the item's own words that a word check accepts. *On the page:*
   the AI-drafted block on cards, the week in brief, and the "AI second read" notes,
   listed in full at the top of the Left out page.
-- **Joins are exact or labeled.** An item joins a story on a CVE, an advisory id or a
+- **Joins are exact or labeled.** An item joins a story on a CVE, an advisory ID or a
   flaw name. A softer join, on a KEV product name or a vendor and product, is noted on
   the item, and an article that links a same-day research or agency report joins that
   report on one card. Items no rule links can be grouped by AI, but code keeps a group
   only on the terms found in every item's own text, and such a group never joins a
-  story with an id. *On the page:* the grey notes under "How this was sorted", the
+  story with an ID. *On the page:* the grey notes under "How this was sorted", the
   "Grouped by AI" chip with its shared terms, and the "Linked:" line on a link card.
 - **A tip sheet, not evidence.** A digest link can say a CVE is worth a look. Research
   cites the primary records, never the digest.
@@ -110,14 +111,13 @@ check must catch. I directed Claude Code, which wrote the code. Since mid-Novemb
 
 ## Known gaps
 
-- **CVE ids come mostly from one outlet's feed.** Most outlets' feeds carry a headline
-  and a short summary with no CVE id, so their pieces on a flaw can stay as separate
+- **CVE IDs come mostly from one outlet's feed.** Most outlets' feeds carry a headline
+  and a short summary with no CVE ID, so their pieces on a flaw can stay as separate
   rows. A story grouped by vendor and product alone, and an attack report no story
   holds, have their articles read for the CVE they name, marked 'from the article text'.
   A headline that names only a vendor with many products, and no CISA listing, still
-  stays apart, because
-  joining it would pull unrelated pieces into that vendor's story.
-- **Incidents with no id are grouped by a model, not a rule.** The AI grouping's check
+  stays apart, because joining it would pull unrelated pieces into that vendor's story.
+- **Incidents with no ID are grouped by a model, not a rule.** The AI grouping's check
   proves the items share the words, not that they share the incident. The terms are on
   the card so a thin basis shows.
 - **A softer join can bring in a second flaw.** A headline joined on a product name,
@@ -155,7 +155,7 @@ right. Select the image for the full page.*
    the X feeds try another instance.
 2. Keep vulnerability, exploitation and supply chain coverage. Everything else goes to
    the Left out page with its reason.
-3. Link items into stories by CVE, advisory id, flaw name, KEV product name, or vendor
+3. Link items into stories by CVE, advisory ID, flaw name, KEV product name, or vendor
    and product, and carry story state across days. Word rules give each item its lane
    from what it reports, today or on an earlier day.
 4. Optionally have Gemini Flash reread each Reported exploitation item, with its
@@ -197,11 +197,11 @@ How to run it, and every rule with the real case behind it:
 
 The pages at [nguyenaax.github.io/bugatu](https://nguyenaax.github.io/bugatu/) are a
 snapshot of the issues from Oct 31 to Nov 28, 2026: 27 daily issues, each with its Left
-out page, the week pages, and the AI-drafted CVE reports. The rules changed often over
-those weeks and are still changing; [How it works](docs/how-it-works.md) dates each
-change. Each issue shows the rules of the day it was made, or of the replay its footer
-names, drawn in the look of one render, so the snapshot shows the tool part way through
-its build, not finished. Nov 26 and Nov 27 have no issue: the computer was off for the
+out page, the week pages, and the AI-drafted CVE reports. Bugatu is still being built:
+the rules changed often over those weeks and are still changing, and
+[How it works](docs/how-it-works.md) dates each change. Each issue shows the rules of
+the day it was made, or of the replay its footer names, drawn in the look of one
+render, so the snapshot shows the tool part way through its build. Nov 26 and Nov 27 have no issue: the computer was off for the
 scheduled runs, and the make-up runs that started late that night were turned away
 after the date flip. The feed list grew from 25 to 31 over those weeks, and the 5 PM
 update started on Nov 23; before that there was one issue a day.

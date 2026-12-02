@@ -1,0 +1,7 @@
+# GitHub's language bar only. The snapshot pages in site/ (export only) are generated
+# output; the HTML test baselines are left out of the count without collapsing their
+# diffs in pull requests; the workflow page is documentation. That way the repo counts
+# as the Python it is. No line-ending, diff or merge setting here.
+site/** linguist-generated=true
+scripts/fixtures/**/*.html linguist-detectable=false
+docs/*.html linguist-documentation=true
