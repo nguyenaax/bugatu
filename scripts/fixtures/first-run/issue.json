@@ -535,7 +535,7 @@
      "error": ""
     },
     {
-     "name": "Dark Web Informer, Mastodon",
+     "name": "Dark Web Informer, website",
      "state": "empty feed",
      "error": ""
     },
@@ -563,14 +563,19 @@
      "name": "jonasLyk, X",
      "state": "quiet since Jan 1, via nitter.one.test, checked against nitter.two.test",
      "error": ""
+    },
+    {
+     "name": "watchTowr, X",
+     "state": "quiet since Jan 1, via nitter.one.test, checked against nitter.two.test",
+     "error": ""
     }
    ]
   }
  ],
  "failed": [],
  "counts": {
-  "feeds": 31,
-  "loaded": 31,
+  "feeds": 32,
+  "loaded": 32,
   "items": 22,
   "in_stories": 13,
   "stories": 8,
@@ -1163,7 +1168,7 @@
   "version": 1,
   "now": "2026-11-18T14:00:00+00:00",
   "days": 7,
-  "nfeeds": 31,
+  "nfeeds": 32,
   "items": [
    {
     "source_id": "cisa_kev",
@@ -1807,8 +1812,8 @@
     "gap": false
    },
    {
-    "id": "masto_darkwebinformer",
-    "name": "Dark Web Informer, Mastodon",
+    "id": "web_darkwebinformer",
+    "name": "Dark Web Informer, website",
     "kind": "social",
     "error": null,
     "items": 0,
@@ -1874,6 +1879,19 @@
    {
     "id": "x_jonaslyk",
     "name": "jonasLyk, X",
+    "kind": "social",
+    "error": null,
+    "items": 1,
+    "new": 0,
+    "newest": "2026-01-01T12:00:00+00:00",
+    "empty_since": null,
+    "lenient": false,
+    "via": "nitter.one.test, checked against nitter.two.test",
+    "gap": false
+   },
+   {
+    "id": "x_watchtowr",
+    "name": "watchTowr, X",
     "kind": "social",
     "error": null,
     "items": 1,

@@ -290,9 +290,13 @@ AFTERNOON_ROWS = {
     'Kevin Beaumont, Bluesky': [('Grafana CVE-2026-7008 exploited in the wild, attacks hitting my honeypots',
                                  'https://bsky.test/beaumont-grafana',
                                  'Grafana CVE-2026-7008 exploited in the wild, attacks hitting my honeypots', at(19, 45))],
-    'Dark Web Informer, Mastodon': [('Threat actor claims Microsoft Exchange CVE-2026-7011 access for sale',
-                                     'https://masto.test/dwi-exchange',
-                                     'Threat actor claims Microsoft Exchange CVE-2026-7011 access for sale', at(17, 10))],
+    # the relay feed, read from its website since its Mastodon account was parked (2026-12-02):
+    # an article whose headline and excerpt differ, as its Ghost feed serves them, so the
+    # flaw named only in the headline must still join the card ('titled', fold_title)
+    'Dark Web Informer, website': [('Threat actor claims Microsoft Exchange CVE-2026-7011 access for sale',
+                                    'https://dwi.test/exchange',
+                                    'A seller on a dark web forum is offering what it says is access to mail servers '
+                                    'at several companies.', at(17, 10))],
     'Will Dormann, Mastodon': [('Beta Plugin backdoor still exploited in attacks this week',
                                 'https://masto.test/dormann-beta',
                                 'Beta Plugin backdoor still exploited in attacks this week', at(18, 40))],

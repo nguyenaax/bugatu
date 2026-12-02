@@ -340,7 +340,7 @@ def _():
         H.update(sb, model=model)
         u = sb.issue()
         posts = [p['source'] for p in (H.card_with(u, 'https://dr.test/exchange')[1] or {}).get('social') or []]
-        need('Dark Web Informer, Mastodon' in posts and 'MSNightmare2000, X' in posts,
+        need('Dark Web Informer, website' in posts and 'MSNightmare2000, X' in posts,
              'a Dark Web Informer post and an X post join the Exchange card', posts)
         bposts = [p for p in (H.card_with(u, 'https://dr.test/beta-backdoor')[1] or {}).get('social') or []]
         need(any(p.get('ai_match') for p in bposts), 'an AI-matched post joins the Beta Plugin card', bposts)

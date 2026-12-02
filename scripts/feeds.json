@@ -1,15 +1,27 @@
 {
-  "_comment": "The first five feeds were verified live on 2026-09-21, the rest on 2026-10-28 and 2026-10-29 with this script's own fetch and parse. Re-probe before assuming a failure is transient: research runs disagreed on Talos and Huntress (403 to one client, 200 to another). 'kind' groups the sources section: agency, news, research (research and vendor teams), or social (Bluesky and Mastodon profile RSS, unverified: posts sit beside stories and never open or name one, but since 2026-11-01 a post's wording counts toward its story's lane, like an outlet's). 'telemetry' marks a sensor network (GreyNoise, Shadowserver): its exploitation wording reads as attackers probing, because its sensors are honeypots, the evidence the analyst ruled out for CISA KEV on 2026-11-01. X accounts that post on X alone are read through public Nitter instances' RSS ('platform': 'X', 'handle'; the instances are 'nitter_instances', tried in turn), since 2026-11-12: the paid X API was declined. An account that also posts on Mastodon or Bluesky is read there instead. 'researcher' marks a researcher's feed: a post linking a GitHub repository or naming a keys.json researcher signal is in scope, and an earlier post can be a story's 'First posted' line. 'relay' marks a feed that rewrites outlet and vendor news (Dark Web Informer): its posts show but never move a lane. 'left_out': 'count' counts the feed's left-out posts on the Left out page instead of printing them. 'showcase': false would keep a feed out of the public showcase render; no feed is marked so today, and the X feeds carry 'showcase': true, since their posts ship on the public snapshot pages. showcase.py is the guard the public render passes this file and the saved issues through. 'https_links' turns a feed's http:// item links into https:// so they key like the https links an earlier feed for the same outlet gave (The Hacker News's own Blogger feed, since 2026-11-17). 'format' is RSS or Atom unless it says kev-json. 'weight' is deliberately absent: source count is a field on a topic, never a score.",
-  "_nitter_instances_comment": "Public Nitter instances that served full, current RSS to this script's fetch on 2026-11-12, out of 23 probed. Each X feed tries up to 6, starting at a different one per feed: the first that answers is read and the next that answers checks it (only posts both served alike keep the researcher rule). The working set changes: nitter.net, xcancel.com and nitter.poast.org went within weeks of each other in Aug and Sep 2026. Re-probe and edit this list when the Sources panel shows X feeds failing.",
+  "_comment": "The first five feeds were verified live on 2026-09-21, the rest on 2026-10-28 and 2026-10-29 with this script's own fetch and parse. Re-probe before assuming a failure is transient: research runs disagreed on Talos and Huntress (403 to one client, 200 to another). 'kind' groups the sources section: agency, news, research (research and vendor teams), or social (Bluesky and Mastodon profile RSS, X through Nitter, and since 2026-12-02 one website's RSS, unverified: posts sit beside stories and never open or name one, but since 2026-11-01 a post's wording counts toward its story's lane, like an outlet's). 'telemetry' marks a sensor network (GreyNoise, Shadowserver): its exploitation wording reads as attackers probing, because its sensors are honeypots, the evidence the analyst ruled out for CISA KEV on 2026-11-01. X accounts that post on X alone are read through public Nitter instances' RSS ('platform': 'X', 'handle'; the instances are 'nitter_instances', tried in turn), since 2026-11-12: the paid X API was declined. An account that also posts on Mastodon or Bluesky is read there instead, unless that copy leaves posts out: watchTowr is read on both (since 2026-12-02, see its X feed). 'researcher' marks a researcher's feed: a post linking a GitHub repository or naming a keys.json researcher signal is in scope, and an earlier post can be a story's 'First posted' line. 'relay' marks a feed that rewrites outlet and vendor news (Dark Web Informer): its posts show but never move a lane. 'left_out': 'count' counts the feed's left-out posts on the Left out page instead of printing them. 'titled' marks a social feed whose items are articles with a headline and an excerpt (Dark Web Informer's website): the headline is joined to the front of the post's text at load (fold_title), since every social reader reads a post's text alone. 'showcase': false would keep a feed out of the public showcase render; no feed is marked so today, and the X feeds carry 'showcase': true, since their posts ship on the public snapshot pages. showcase.py is the guard the public render passes this file and the saved issues through. 'https_links' turns a feed's http:// item links into https:// so they key like the https links an earlier feed for the same outlet gave (The Hacker News's own Blogger feed, since 2026-11-17). 'format' is RSS or Atom unless it says kev-json. 'weight' is deliberately absent: source count is a field on a topic, never a score.",
+  "_nitter_instances_comment": "Public Nitter instances that served full, current RSS for every X feed to this script's own fetch (redirects refused) and parse_nitter on 2026-12-02. That probe checked 7: these 4 passed (nitter.mie.foundation timed out once on the TLS handshake and passed on a second try), and 3 were dropped: nitter.jaydenha.uk answered 403, nitter.mizuki.st answered 301 to ruf.st (its successor, listed here), and nitter.meowing.monster no longer resolves. The list before it came from a 2026-11-12 probe of 23. Each X feed tries up to 6, starting at a different one per feed: the first that answers is read and the next that answers checks it (only posts both served alike keep the researcher rule). The working set changes: nitter.net, xcancel.com and nitter.poast.org went within weeks of each other in Aug and Sep 2026. Re-probe and edit this list when the Sources panel shows X feeds failing.",
   "nitter_instances": [
     "nitter.netbub.com",
     "nitter.kareem.one",
-    "nitter.mizuki.st",
-    "nitter.meowing.monster",
-    "nitter.jaydenha.uk"
+    "ruf.st",
+    "nitter.mie.foundation"
   ],
-  "_retired_feeds_comment": "A feed that leaves the run moves here, never deleted, with its id, name and any 'showcase' mark (a private X feed also with its handle and platform): old saved issues still name it, and showcase.py reads this list so the public showcase build keeps filtering a private feed and keeps a showcase one, and refuses a feed named in neither list, except an 'Author, X' feed, which it removes while no showcase feed reads X. Only X feeds can be marked private today: showcase.py refuses any other. The daily run never reads it.",
-  "retired_feeds": [],
+  "_retired_feeds_comment": "A feed that leaves the run moves here, never deleted, with its id, name and any 'showcase' mark (a private X feed also with its handle and platform), and with its 'kind', 'telemetry' and 'trailer' if it had them: old saved issues still name it. showcase.py reads this list so the public showcase build keeps filtering a private feed and keeps a showcase one, and refuses a feed named in neither list, except an 'Author, X' feed, which it removes while no showcase feed reads X. Only X feeds can be marked private today: showcase.py refuses any other. The daily run never fetches a retired feed; it reads this list only so a replay of an earlier day still labels the feed's posts as posts, reads a sensor's posts as sightings and cuts its advertisement (digest.py known_feeds, research.py), since 2026-12-02. 'retired' is the day it left the run.",
+  "retired_feeds": [
+    {
+      "id": "masto_darkwebinformer",
+      "name": "Dark Web Informer, Mastodon",
+      "kind": "social",
+      "relay": true,
+      "left_out": "count",
+      "trailer": "\\s*(?:\ud83d\udca5\\s*No delays\\.\\s*No guessing\\..*|(?:Crypto friendly\\.\\s*)?(?:https?://)?darkwebinformer\\.com/pricing\\b\\s*(?:Need API access\\?.*)?)$",
+      "url": "https://infosec.exchange/@DarkWebInformer.rss",
+      "verified": "2026-11-12",
+      "retired": "2026-12-02",
+      "note": "Parked by its owner on 2026-11-22 (its profile: 'This account is in park. I am no longer posting on this platform.'); its last post is 2026-11-22 01:37 UTC and the run read nothing new for 10 days. Replaced by its website's RSS (web_darkwebinformer). It had carried the same posts as its X account, about 28 a day."
+    }
+  ],
   "feeds": [
     {
       "id": "cisa_kev",
@@ -230,16 +242,16 @@
       "items_seen": 30
     },
     {
-      "id": "masto_darkwebinformer",
-      "name": "Dark Web Informer, Mastodon",
+      "id": "web_darkwebinformer",
+      "name": "Dark Web Informer, website",
       "kind": "social",
       "relay": true,
       "left_out": "count",
-      "trailer": "\\s*(?:\ud83d\udca5\\s*No delays\\.\\s*No guessing\\..*|(?:Crypto friendly\\.\\s*)?(?:https?://)?darkwebinformer\\.com/pricing\\b\\s*(?:Need API access\\?.*)?)$",
-      "url": "https://infosec.exchange/@DarkWebInformer.rss",
-      "verified": "2026-11-12",
-      "items_seen": 20,
-      "note": "The same posts as its X account. About 28 posts a day and 20 a fetch, so two fetches a day (since 2026-11-23) catch most; mostly breach and leak claims, ads and news relays, so its left-out posts are counted, and as a relay it never moves a lane."
+      "titled": true,
+      "url": "https://darkwebinformer.com/rss/",
+      "verified": "2026-12-02",
+      "items_seen": 15,
+      "note": "Its own site's Ghost RSS, read since 2026-12-02, when its Mastodon account (retired_feeds) had been parked since 2026-11-22; its profile says it now posts only on this site, X and Telegram. 2 to 4 articles a day, the long versions of some of its X posts: rewritten breach, attack and vulnerability news (TeamCity, NFS2ROOT on 2026-12-02), plus a daily roundup. 'titled': each post reads as the headline, then the excerpt. No sales line in the 15 excerpts checked, so no 'trailer'. As a relay it never moves a lane, and its left-out posts are counted, as the Mastodon feed's were. Its X account posts far more (21 posts in about 2 hours on 2026-12-02), more than a twice-daily Nitter read keeps up with, so it is not read."
     },
     {
       "id": "masto_watchtowr",
@@ -248,7 +260,7 @@
       "url": "https://infosec.exchange/@watchTowr.rss",
       "verified": "2026-11-12",
       "items_seen": 20,
-      "note": "The same posts as its X account: exploitation attempts on its honeypots and zero-day reactions, earlier than the Labs blog. 10 of 20 X posts read as in scope on 2026-11-12."
+      "note": "A hand-picked part of its X account's posts: exploitation attempts on its honeypots and zero-day reactions, earlier than the Labs blog. 10 of 20 X posts read as in scope on 2026-11-12. Since 2026-12-02 its X account is read too (x_watchtowr), because the in-the-wild posts of Nov 19, 24 and 25 reached X only; a post on both shows twice, the analyst's choice over missing the X-only posts."
     },
     {
       "id": "masto_itm4n",
@@ -298,6 +310,18 @@
       "verified": "2026-11-12",
       "items_seen": 13,
       "note": "Windows exploitation research. Quiet since 2026-09-08."
+    },
+    {
+      "id": "x_watchtowr",
+      "name": "watchTowr, X",
+      "kind": "social",
+      "platform": "X",
+      "handle": "watchtowrcyber",
+      "left_out": "count",
+      "showcase": true,
+      "verified": "2026-12-02",
+      "items_seen": 17,
+      "note": "Read beside its Mastodon feed (masto_watchtowr) since 2026-12-02: watchTowr Intel's in-the-wild posts reach X only (CVE-2026-131914 on 2026-11-24, GeoServer on 2026-11-25, the PHP release on 2026-11-19), while the Mastodon account carries a hand-picked part. A post on both shows twice. As a Nitter read it never moves a lane or reaches the AI summary."
     }
   ]
 }

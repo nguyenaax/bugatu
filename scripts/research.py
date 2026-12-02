@@ -458,7 +458,10 @@ class Layer:
                     keys = json.load(f)
                 try:
                     with io.open(os.path.join(here, 'feeds.json'), encoding='utf-8') as f:
-                        sensors = {x['name'] for x in json.load(f)['feeds'] if x.get('telemetry')}
+                        fj = json.load(f)
+                        # live or retired: a retired sensor's saved posts still read as sightings
+                        sensors = {x['name'] for x in fj['feeds'] + (fj.get('retired_feeds') or [])
+                                   if isinstance(x, dict) and x.get('telemetry')}
                 except (OSError, ValueError, KeyError, TypeError):
                     sensors = set()
 
@@ -632,8 +635,11 @@ def _week(end):
 def feed_kinds(feeds_path):
     try:
         with io.open(feeds_path, encoding='utf-8') as f:
-            return {x['name']: x.get('kind', '') for x in json.load(f)['feeds']}
-    except (OSError, ValueError, KeyError):
+            fj = json.load(f)
+        # live or retired: a retired feed's saved items keep their kind
+        return {x['name']: x.get('kind', '') for x in fj['feeds'] + (fj.get('retired_feeds') or [])
+                if isinstance(x, dict)}
+    except (OSError, ValueError, KeyError, TypeError):
         return {}
 
 

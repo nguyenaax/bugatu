@@ -481,7 +481,7 @@ and the date it was last verified live.
 | Agency | CISA KEV (catalog JSON), CERT-EU advisories |
 | News | Dark Reading, BleepingComputer, The Hacker News, SecurityWeek, The Register (security), Cybersecurity Dive, Risky Business News, The Record |
 | Research and vendor teams | SANS ISC, watchTowr Labs, Google Threat Intelligence, Volexity, GreyNoise, Unit 42, Cisco Talos, Rapid7 |
-| Social | Bluesky: GreyNoise, Shadowserver, Kevin Beaumont, Catalin Cimpanu, Microsoft Threat Intelligence. Mastodon: Kevin Beaumont, Will Dormann, Dark Web Informer, watchTowr, Clément Labro. X (through Nitter): MSNightmare2000, 0xsha, jonasLyk |
+| Social | Bluesky: GreyNoise, Shadowserver, Kevin Beaumont, Catalin Cimpanu, Microsoft Threat Intelligence. Mastodon: Kevin Beaumont, Will Dormann, watchTowr, Clément Labro. Website RSS: Dark Web Informer. X (through Nitter): MSNightmare2000, 0xsha, jonasLyk, watchTowr |
 
 - **CISA KEV** is read from the catalog JSON. Entries added in the last 30 days become
   items that link to the entry on CISA's catalog page. A story or row whose CVE is
@@ -539,24 +539,47 @@ and the date it was last verified live.
   posts in one day on 2026-10-30. Teams with a blog (watchTowr, ZDI, Unit 42, Rapid7,
   SANS ISC) are read from the blog; watchTowr's Mastodon posts were added on
   2026-11-12 because they come earlier and say what its honeypots see.
+- **Dark Web Informer is read from its website** (since 2026-12-02). Its owner parked
+  the Mastodon account on 2026-11-22 and now posts only on the site, X and Telegram; the
+  run had read nothing new from Mastodon for 10 days, with no error, because the feed
+  still served its last 20 posts. The site's RSS (`darkwebinformer.com/rss/`) carries 2
+  to 4 rewritten news articles a day, and the feed keeps `relay` and `left_out:
+  "count"`. Its items are articles with a headline and an excerpt, where every profile
+  feed gives a post all its words in one field, so the feed is marked `titled`: the
+  headline is joined to the front of the post's text at load (`fold_title`), because
+  every social reader (the relay noise check, the page, the grouping prompt) reads that
+  text alone. Kept apart, a sentencing headline over a clean excerpt escaped the noise
+  check and a CVE id named only in the headline did not spare its post (the code review,
+  2026-12-02). Its X account posts more than a twice-daily
+  Nitter read keeps up with (21 posts in about 2 hours on 2026-12-02), so it is not read.
+  The Mastodon feed moved to `retired_feeds`, which keeps its kind and `trailer`, so a
+  replay of an earlier day still labels and cuts its posts as before (`known_feeds`).
 - **X through Nitter** (since 2026-11-12). The X API charges per post read, which the
-  analyst declined. An account that also posts on Mastodon or Bluesky is read there
-  (Dark Web Informer and watchTowr post the same things on infosec.exchange). The
-  accounts that post on X alone (`'platform': 'X'` and a `handle` in `feeds.json`) are
+  analyst declined. An account that also posts on Mastodon or Bluesky is read there,
+  unless that copy leaves posts out. watchTowr is read on both since 2026-12-02: its
+  Mastodon account carries a hand-picked part of its X posts and left out its in-the-wild
+  posts of Nov 19, 24 and 25 (checked with the Mastodon API, replies included). A post on
+  both shows twice, the analyst's choice over missing the X-only posts. The
+  accounts read on X (`'platform': 'X'` and a `handle` in `feeds.json`) are
   read from public Nitter instances' RSS, `https://<instance>/<handle>/rss`.
   `nitter_instances` lists the instances that served full, current feeds when probed
-  (5 of 23 on 2026-11-12); each X feed tries up to six (the whole list today), starting at a different one
+  (5 of 23 on 2026-11-12; 4 of 7 on 2026-12-02); each X feed tries up to six (the whole list today), starting at a different one
   per feed so no instance takes every request, 15 seconds a read and 30 in all, with
   no redirect followed (`load_x`). A response counts only if it is RSS whose channel
   names the account and holds posts; when none answers, the feed fails like any other
   and the run goes on. Since 2026-11-23 the X feeds are read at both daily runs, about
-  six more requests a day, so the check for missed posts (`gaps`, below) runs twice a
+  six more requests a day (eight with watchTowr's X feed, since 2026-12-02), so the check for missed posts (`gaps`, below) runs twice a
   day too. The instances are volunteer mirrors the project does not run,
   and a security review on 2026-11-12 found one could make up a post under a
   researcher's name, a GitHub link to malware say. So the feed is read from the first
   instance that answers and checked against the next one that does: a post both served
   with the same text and quote is 'agreed', and only an agreed post keeps the
-  `researcher` rule and can give a first-post line. With one instance answering, the
+  `researcher` rule and can give a first-post line. Since 2026-12-02 only an agreed post
+  shows the web addresses in its text as links; an unagreed one shows them as plain text,
+  so one rogue instance cannot put a clickable malware link under a trusted account's
+  name on the public page (the security review that day, when watchTowr's X feed was
+  added). A post row saved before then carries no 'agreed' and counts as unchecked. Its
+  'Open the post' link always goes to x.com. With one instance answering, the
   posts still load and none is agreed; a post first seen unagreed is not checked again
   on a later run, since the seen-state skips it. No X post moves a lane (the 'mirror'
   flag, read by `lane_detail`), since a lane a post sets is saved with the story, and
@@ -694,7 +717,8 @@ Three feed flags change how a feed's posts are read (2026-11-12, the analyst's c
   Social posts panel on Nov 18. Other feeds' posts are not, since one line of a
   newsletter post ('US arrests an AI deepfake gang', Catalin Cimpanu, Nov 9) would
   drop its other headlines.
-- **`trailer`** (Dark Web Informer, since 2026-11-18). A pattern for the advertisement
+- **`trailer`** (Dark Web Informer's Mastodon feed, since 2026-11-18, kept on its
+  retired entry; its website's excerpts carry no advertisement). A pattern for the advertisement
   a feed ends its posts with, cut before anything reads the post (`strip_trailers`, run
   on the saved inputs, so a replay cuts it too). About half of Dark Web Informer's posts
   end 'No delays. No guessing. No redactions. ... darkwebinformer.com/pricing ...', and
@@ -772,15 +796,24 @@ then. What it adds:
 - **Each published report has its own page in Bugatu (2026-11-04).** The first build
   that day linked the GitHub copies; the analyst then asked for the reports' own pages
   in Bugatu, since "my reports are supposed to support the cards that show up in the
-  daily/weekly digests" (the repo is private, so a GitHub link is a dead end for any
-  other reader). `scripts/reportpages.py` renders each published report from its copy
+  daily/weekly digests" (the repo was private then, so a GitHub link was a dead end for
+  any other reader; it has been public since 2026-11-29). `scripts/reportpages.py` renders each published report from its copy
   at `origin/main`, never the analysis folder's working copy, into
   `digests/reports/<CVE>.html`, with `digests/reports/index.html` listing them all,
   newest first. A report edited after publishing therefore shows as published until it
   is published again. The page uses the desk report page's renderer (`desk.report_parts`,
   the long tables folded, `desk.REPORT_CSS`) but carries nothing of the private layer:
   no LOCAL ONLY, no desk link, no research capture date, no items-since aside and no
-  GitHub link, so it is the same with the layer on or off. Its side column, On Bugatu,
+  GitHub link, so it is the same with the layer on or off. Its label, and the index's,
+  said "for working use and not reviewed" until 2026-12-02, when the analyst said they
+  had read all 7 published reports as published. The claim belongs to the text that was
+  read: `reportpages.REVIEWED` holds the sha256 of each report's published Markdown as
+  read that day (cve-reports `origin/main` 83bfe98), and a page says "reviewed by the
+  analyst" only while its published copy still matches. A report published later, or
+  republished after a rewrite, shows "for working use and not reviewed" again until the
+  analyst reads it and its new fingerprint is added; the index says reviewed only while
+  every listed report does. The desk's LOCAL ONLY pages keep "not reviewed", since the
+  desk also shows the frozen reports and the research. The report page's side column, On Bugatu,
   links the newest card or row of every story that carries the CVE, read from the saved
   issues whose pages are on disk (`load_issues` reads only those, so a checkout rebuilt
   from the saved state alone finds no stories until its pages are re-rendered). The run
@@ -2811,12 +2844,19 @@ smaller operational gaps it leaves to this page.
   items on 2026-11-01 carried one author line and no categories), so a partner piece
   reads as news unless its headline gives it away.
 - **X instances come and go.** Of 23 Nitter instances probed on 2026-11-12, five served
-  full feeds; the big ones (nitter.net, xcancel.com) shut down in Aug and Sep 2026.
+  full feeds; the big ones (nitter.net, xcancel.com) shut down in Aug and Sep 2026. By
+  2026-12-02 three of those five had gone (one refused, one redirected to ruf.st, one
+  no longer resolved), and the list is now four.
   When none answers, the Sources panel says so and the issue goes out without those
   posts. With one instance up, X posts still show but only for a CVE or flaw word.
 - **A busy account outruns its feed.** A profile feed holds about 20 posts. Dark Web
-  Informer posts about 28 a day, so a daily run misses some; the Sources panel marks a
-  feed that may have dropped posts since the last run.
+  Informer posted about 28 a day on Mastodon, so a daily run missed some; the Sources
+  panel marks a feed that may have dropped posts since the last run. Its X account is
+  busier still, which is why its website is read instead (since 2026-12-02).
+- **A parked account looks quiet, not broken.** Dark Web Informer's Mastodon feed went
+  on serving its last 20 posts after the account was parked on 2026-11-22, so the
+  Sources panel showed it as quiet for 10 days, never as failed or abandoned. Only its
+  profile said it had stopped.
 
 ## What the first runs taught
 

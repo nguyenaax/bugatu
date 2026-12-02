@@ -952,10 +952,21 @@ BRIEF_NOTE = 'The stories with the most sources this week: chosen by coverage, n
 
 # Each social platform's mark, shown beside a post's author in place of the platform
 # word. Path data from Simple Icons 16.36.0 (CC0); the marks belong to Bluesky,
-# Mastodon and X. Colors are each brand's, at least 3:1 against both page themes; X's
-# brand color is black, so its mark takes the text color and reads in both. Fixed
-# strings, never feed text.
+# Mastodon and X. Colors are each brand's; Mastodon's keeps at least 3:1 on every page
+# surface, while Bluesky's #1185FE measures 2.5 to 3:1 on the light theme's surfaces
+# (the UI review, 2026-12-02), left as it is since the author's name and the Sources
+# row also carry the platform. X's brand color is black, so its mark takes the text
+# color and reads in both. Fixed strings, never feed text. 'website' (a feed read from
+# its owner's own site, Dark Web Informer's since 2026-12-02) is no brand: a plain globe
+# drawn for this page in the text color, a ring, a meridian ring and an equator bar,
+# each ring's outer edge wound one way and its inner edge the other, so the default fill
+# rule draws rings and a bar. The bar is 2.5 units tall so it fills a whole pixel row at
+# the page's 14 px size on a standard-density screen (the UI review that day).
 PLATFORMS = {
+    'website': ('currentColor',
+                'M12 1a11 11 0 1 0 0 22a11 11 0 1 0 0-22zM12 3a9 9 0 1 1 0 18a9 9 0 1 1 0-18z'
+                'M12 1a5 11 0 1 0 0 22a5 11 0 1 0 0-22zM12 3a3 9 0 1 1 0 18a3 9 0 1 1 0-18z'
+                'M3 10.75v2.5h18v-2.5z'),
     'X': ('currentColor',
           'M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594'
           'l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z'),
@@ -997,7 +1008,7 @@ def source_html(source):
 URL_RE = re.compile(r'https?://(?:[^\s<>"\',]|,(?!\s|https?://))+')
 
 
-def post_text(text):
+def post_text(text, links=True):
     """A post's text, escaped, with each web address in it a link that shows only its
     site ('hunt.io/…'): bare addresses made some posts three times as tall as their words
     (2026-11-02). The link opens the full address, which is also its hover text. An
@@ -1006,7 +1017,12 @@ def post_text(text):
     The label is the host name alone, never the part before an '@': in
     'https://paypal.com@evil.example/' the site is evil.example. Trailing punctuation is
     the sentence's, except a closing bracket the address opened itself, as in a Wikipedia
-    'Foo_(bar)' link."""
+    'Foo_(bar)' link.
+
+    links=False leaves every address as plain text: an X post only one Nitter instance
+    served (see post), which that instance alone could have made up."""
+    if not links:
+        return e(text)
     out, at = [], 0
     for m in URL_RE.finditer(text):
         u = m.group(0)
@@ -1063,9 +1079,14 @@ def post(p):
     marks = row_marks(p)
     tail = ('<div class="ptail">%s%s%s%s</div>' % (marks, notes, on, open_link)
             if marks or notes or on or open_link else '')
+    # an X post read through a Nitter mirror keeps its addresses as links only when a
+    # second instance served the same post ('agreed'): one rogue instance could put a
+    # malware link under a trusted account's name (the security review, 2026-12-02). A
+    # row saved before 'agreed' was carried counts as unchecked.
+    links = not p.get('mirror') or bool(p.get('agreed'))
     return ('<li class="post"><div class="src"><strong>%s</strong><br>%s</div>'
             '<div class="head"><blockquote>%s</blockquote>%s</div></li>' % (
-                source_html(p['source']), e(p['date']), post_text(p['text']), tail))
+                source_html(p['source']), e(p['date']), post_text(p['text'], links), tail))
 
 
 def posts_block(ps, show):

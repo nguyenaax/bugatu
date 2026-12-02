@@ -703,6 +703,8 @@ def load_feed_via(feed, now=None, catalog=None, instances=(), index=0, release=N
                 i[flag] = True
         if feed.get('left_out') == 'count':
             i['count_only'] = True
+        if feed.get('titled'):
+            fold_title(i)
         if feed.get('https_links') and i['link'].lower().startswith('http://'):
             # a feed that serves http:// links to https pages (The Hacker News's own
             # Blogger feed): the https link keeps the seen key the old feed gave
@@ -714,6 +716,27 @@ def load_feed_via(feed, now=None, catalog=None, instances=(), index=0, release=N
             if not i.get('agreed'):
                 i.pop('researcher', None)
     return items, None, via
+
+
+def fold_title(i):
+    """A titled social feed's item (feeds.json 'titled': Dark Web Informer's website, an
+    article with a headline and an excerpt) in the shape of a profile post: the headline
+    joined to the front of the summary and the title left empty. Every social reader
+    (relay_noise, the page's post text, the grouping prompt, the second read) reads a
+    post's summary alone, so a headline kept apart was lost: a sentencing headline over a
+    clean excerpt escaped relay_noise, and a CVE id named only in the headline did not
+    spare its post (the code review, 2026-12-02). Done at load, so the saved inputs carry
+    the folded text and a replay reads it the same."""
+    head = (i.get('title') or '').strip()
+    if not head:
+        return
+    body = (i.get('summary') or '').strip()
+    if body and not body.startswith(head):
+        head += '' if head[-1] in '.!?…' else '.'
+        i['summary'] = shorten(head + ' ' + body)
+    else:
+        i['summary'] = body or head
+    i['title'] = ''
 
 
 def parse_date(s):
@@ -3343,7 +3366,8 @@ def note_feed(state, feed, items, error, now, via=''):
     dates = [i['published'] for i in items if i['published']]
     # A social feed holds only an account's newest posts (about 20). When it is full and
     # even its oldest post is newer than the last good fetch, posts likely fell off its
-    # end between runs: Dark Web Informer posts about 28 a day.
+    # end between runs: Dark Web Informer posted about 28 a day on Mastodon (read from its
+    # website since 2026-12-02, 2 to 4 articles a day).
     # A pinned post can be months old, so it is left out of the oldest; full counts the
     # feed's own size where a Nitter feed lost its reposts (parse_nitter's feed_size).
     last = parse_date(rec.get('last_ok') or '')
@@ -4701,15 +4725,24 @@ def and_list(xs):
     return xs[0] if len(xs) == 1 else '%s and %s' % (', '.join(xs[:-1]), xs[-1])
 
 
+def known_feeds(feeds_json):
+    """feeds.json's live feeds, then its retired ones: every feed a saved issue may name.
+    A feed taken out of the run keeps its kind and trailer in 'retired_feeds', so a replay
+    of an earlier day still labels its posts as posts and cuts its advertisement
+    (Dark Web Informer's Mastodon feed, retired 2026-12-02)."""
+    return [x for x in (feeds_json.get('feeds') or []) + (feeds_json.get('retired_feeds') or [])
+            if isinstance(x, dict)]
+
+
 _SOCIAL = None
 
 
 def social_sources():
-    """The names of the social feeds in feeds.json, read once."""
+    """The names of the social feeds in feeds.json, live or retired, read once."""
     global _SOCIAL
     if _SOCIAL is None:
         with io.open(os.path.join(HERE, 'feeds.json'), encoding='utf-8') as f:
-            _SOCIAL = {x['name'] for x in json.load(f)['feeds'] if x.get('kind') == 'social'}
+            _SOCIAL = {x['name'] for x in known_feeds(json.load(f)) if x.get('kind') == 'social'}
     return _SOCIAL
 
 
@@ -4717,13 +4750,13 @@ _TRAILERS = None
 
 
 def feed_trailers():
-    """{feed name: compiled pattern} for the feeds whose posts end in an advertisement
-    (feeds.json 'trailer'), read once."""
+    """{feed name: compiled pattern} for the feeds, live or retired, whose posts end in an
+    advertisement (feeds.json 'trailer'), read once."""
     global _TRAILERS
     if _TRAILERS is None:
         with io.open(os.path.join(HERE, 'feeds.json'), encoding='utf-8') as f:
             _TRAILERS = {x['name']: re.compile(x['trailer'], re.S | re.I)
-                         for x in json.load(f)['feeds'] if x.get('trailer')}
+                         for x in known_feeds(json.load(f)) if x.get('trailer')}
     return _TRAILERS
 
 
@@ -4902,8 +4935,12 @@ def post_row(p, on=(), notes=()):
         # weekly page never counts it (the analyst, 2026-11-12)
         row['relay'] = True
     if p.get('mirror'):
-        # an X post read through a Nitter instance: the AI summary never cites it
+        # an X post read through a Nitter instance: the AI summary never cites it, and the
+        # page links the addresses in its text only when a second instance served the
+        # same post (issue.post; the security review, 2026-12-02)
         row['mirror'] = True
+        if p.get('agreed'):
+            row['agreed'] = True
     if p.get('ai_match'):
         # matched by an AI grouping (the posts trial, 2026-11-17): the AI summary never
         # cites it and the weekly page never counts it

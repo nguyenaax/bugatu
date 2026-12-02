@@ -12,7 +12,7 @@ itself off.
 
     python test_research.py
 """
-import io, json, os, shutil, sys, tempfile
+import hashlib, io, json, os, shutil, sys, tempfile
 from datetime import datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -591,6 +591,34 @@ try:
           'Acme Gateway flaw' in rp and 'Show all 2 events' in rp and 'id="s-root-cause"' in rp
           and '<span class="gw g-confirmed">Confirmed</span>' in rp and '<span class="fk">Report</span> Oct 29' in rp and 'AI-drafted' in rp
           and 'Shown as published' in rp, rp[:1500])
+    # the reviewed label follows the copy the analyst read, by fingerprint (2026-12-02)
+    check('report page: a report the analyst has not read keeps "for working use and not reviewed"',
+          'research for working use and not reviewed. Shown as published' in rp
+          and 'reviewed by the analyst' not in rp, rp[:1500])
+    saved_reviewed = dict(reportpages.REVIEWED)
+    try:
+        reportpages.REVIEWED['CVE-2026-1001'] = hashlib.sha256(pub_md.encode('utf-8')).hexdigest()
+        read_rp = reportpages.page('CVE-2026-1001', pub['CVE-2026-1001'], pub_md, issues)
+        check('report page: the copy the analyst read says reviewed by the analyst, never "not reviewed"',
+              'research and reviewed by the analyst. Shown as published' in read_rp and 'not reviewed' not in read_rp
+              and 'working use' not in read_rp, read_rp[:1500])
+        one_byte = reportpages.page('CVE-2026-1001', pub['CVE-2026-1001'], pub_md + ' ', issues)
+        check('report page: a republished copy that differs by one byte falls back to "not reviewed"',
+              'for working use and not reviewed' in one_byte and 'reviewed by the analyst' not in one_byte)
+        check('report page: the fingerprint is per CVE, so the same text under another CVE is not reviewed',
+              not reportpages.reviewed('CVE-2026-1009', pub_md) and reportpages.reviewed('CVE-2026-1001', pub_md)
+              and not reportpages.reviewed('CVE-2026-1001', None) and not reportpages.reviewed('CVE-2026-1001', ''))
+    finally:
+        reportpages.REVIEWED.clear()
+        reportpages.REVIEWED.update(saved_reviewed)
+    check('report page: the 7 showcase reports carry a full sha256 fingerprint each',
+          len(reportpages.REVIEWED) == 7 and all(k.startswith('CVE-') and len(v) == 64
+                                                  and all(c in '0123456789abcdef' for c in v)
+                                                  for k, v in reportpages.REVIEWED.items()))
+    check('report page: the public labels are not the desk\'s, which keeps "not reviewed" for frozen reports',
+          'not reviewed' not in reportpages.LABEL and 'not reviewed' not in reportpages.INDEX_LABEL
+          and 'not reviewed' in reportpages.UNREVIEWED_LABEL and 'not reviewed' in reportpages.UNREVIEWED_INDEX_LABEL
+          and 'not reviewed' in desk.AI_NOTE)
     check('report page: public, so no LOCAL ONLY, no desk link, no research capture date and no GitHub link',
           'LOCAL ONLY' not in rp and 'desk-link' not in rp and 'Research captured' not in rp
           and 'github.com' not in rp and 'Since this research' not in rp)
@@ -1082,6 +1110,18 @@ try:
           and '<td><span class="gw g-confirmed">Confirmed</span></td><td><span class="zd">No</span></td>' in index_html
           and '<td><span class="gw g-no-known">No Known</span></td><td><span class="meta">not stated</span></td>'
           in index_html, index_html[-1500:])
+    check('reports index: reports the analyst has not read keep "not reviewed" on the index (2026-12-02)',
+          'research for working use and not reviewed. Each is shown as published.' in index_html
+          and 'reviewed by the analyst' not in index_html, index_html[:1500])
+    all_read = reportpages.index_page({'CVE-2026-1001': dict(pub['CVE-2026-1001'], reviewed=True),
+                                       'CVE-2026-1009': dict(pub['CVE-2026-1009'], reviewed=True)}, issues)
+    check('reports index: says reviewed by the analyst only when every listed report was read',
+          'research and reviewed by the analyst. Each is shown as published.' in all_read
+          and 'not reviewed' not in all_read and 'working use' not in all_read, all_read[:1500])
+    one_unread = reportpages.index_page({'CVE-2026-1001': dict(pub['CVE-2026-1001'], reviewed=True),
+                                         'CVE-2026-1009': dict(pub['CVE-2026-1009'], reviewed=False)}, issues)
+    check('reports index: one unread report puts the whole index back to "not reviewed"',
+          'for working use and not reviewed' in one_unread and 'reviewed by the analyst' not in one_unread)
     check('report: the Executive Summary shows its bullet markers, which the panel style hides on every other list '
           '(the analyst, 2026-11-10: "wasn\'t bulleted")',
           '#s-executive-summary ul,#s-sources ul.srcs{list-style:disc}' in desk.REPORT_CSS
@@ -1153,6 +1193,8 @@ try:
           'Acme Gateway CVE-2026-1001' in deskhtml and '&#x27;' not in deskhtml.split('data-text="')[1].split('"')[0][:5])
     check('desk: the issue.LOCAL hook is put back after writing', issue.LOCAL is None)
     rep = io.open(os.path.join(aa, 'desk', 'reports', 'CVE-2026-1001.html'), encoding='utf-8').read()
+    check('desk report page: keeps "for working use and not reviewed", unlike the public pages (2026-12-02)',
+          'research for working use and not reviewed.' in rep and 'reviewed by the analyst' not in rep, rep[:1500])
     check('report page: LOCAL ONLY, AI-drafted label, folded timeline and the items since the research',
           'LOCAL ONLY' in rep and 'AI-drafted' in rep and 'Show all 2 events' in rep and 'Attackers hit Acme gateways' in rep
           and '<body class="in-desk">' not in rep)

@@ -5788,6 +5788,85 @@ check('social: the sales line is cut from a Dark Web Informer post, and only fro
           'Check https://darkwebinformer.com/pricing for plans. Group X claims Acme, CVE-2026-2.'],
       [p['summary'] for p in tr_items])
 
+# a retired feed (Dark Web Informer's parked Mastodon account, 2026-12-02) keeps its label
+# and its sales-line cut, so a replay of an earlier day reads its posts as before
+check('feeds: known_feeds lists the live feeds, then the retired ones, and skips a non-dict entry',
+      [f['id'] for f in d.known_feeds({'feeds': [{'id': 'a'}, 'junk'], 'retired_feeds': [{'id': 'b'}, None]})]
+      == ['a', 'b'] and [f['id'] for f in d.known_feeds({'feeds': [{'id': 'a'}]})] == ['a']
+      and d.known_feeds({}) == [])
+with io.open(os.path.join(HERE, 'feeds.json'), encoding='utf-8') as _f:
+    FJ = json.load(_f)
+_live = {f['id'] for f in FJ['feeds']}
+check('feeds: the Dark Web Informer Mastodon feed is retired, keeping its kind and trailer, and its website is live',
+      [f['id'] for f in FJ['retired_feeds'] if f.get('kind') == 'social' and f.get('trailer')] == ['masto_darkwebinformer']
+      and 'masto_darkwebinformer' not in _live and 'web_darkwebinformer' in _live)
+check('feeds: no feed id is both live and retired, and no id repeats',
+      not (_live & {f['id'] for f in FJ['retired_feeds']})
+      and len({f['id'] for f in FJ['feeds'] + FJ['retired_feeds']}) == len(FJ['feeds']) + len(FJ['retired_feeds']))
+check('social: a retired social feed still reads as a post in a lane reason, beside the live feeds',
+      d.source_label('Dark Web Informer, Mastodon') == 'Dark Web Informer (Mastodon post)'
+      and d.source_label('Dark Web Informer, website') == 'Dark Web Informer (website post)'
+      and d.source_label('watchTowr, X') == 'watchTowr (X post)'
+      and d.source_label('The Register') == 'The Register')
+check('social: the trailer table holds the retired feed\'s pattern',
+      'Dark Web Informer, Mastodon' in d.feed_trailers())
+check('feeds: no feed name is both live and retired, so a retired trailer or kind never overrides a live one',
+      not ({f['name'] for f in FJ['feeds']} & {f['name'] for f in FJ['retired_feeds']}))
+
+# a titled social feed (Dark Web Informer's website): the headline joins the front of the
+# post's text at load, since every social reader reads the text alone (the code review,
+# 2026-12-02)
+WEB = 'Dark Web Informer, website'
+
+
+def web_post(title, excerpt):
+    p = dict(item(title, excerpt, source=WEB, published=D(28)), social=True, kind='social', relay=True)
+    d.fold_title(p)
+    return p
+
+
+ft = web_post('Critical TeamCity Flaw Allows Build Agent Impersonation',
+              'JetBrains has released emergency security updates for TeamCity On-Premises.')
+check('titled: the headline joins the front of the text and the title is emptied, as a profile post',
+      ft['summary'] == 'Critical TeamCity Flaw Allows Build Agent Impersonation. JetBrains has released emergency '
+                       'security updates for TeamCity On-Premises.' and ft['title'] == '', ft)
+check('titled: a headline ending in its own stop, an empty excerpt and an excerpt that repeats the headline',
+      web_post('Is this the end?', 'Maybe.')['summary'] == 'Is this the end? Maybe.'
+      and web_post('Headline only', '')['summary'] == 'Headline only'
+      and web_post('Same words', 'Same words and more.')['summary'] == 'Same words and more.'
+      and web_post('', 'Excerpt only')['summary'] == 'Excerpt only')
+check('titled: the joined text is cut like any summary',
+      len(web_post('H' * 20, 'word ' * 400)['summary']) <= d.SUMMARY_MAX + 2)
+check('titled: a sentencing headline over a clean excerpt is relay noise',
+      d.relay_noise(web_post('Former engineer sentenced to prison for exploiting a vulnerability',
+                             'The court heard how he accessed the systems.'), KEYS) == 'arrest, sentencing or takedown')
+check('titled: a CVE id named only in the headline spares the post, whatever its excerpt says',
+      d.relay_noise(web_post('Attackers exploit CVE-2026-8888 in Acme gateways',
+                             'Separately, a man was sentenced to prison for running a botnet.'), KEYS) is None)
+check('titled: the page and the grouping prompt both read the headline',
+      d.post_row(ft)['text'].startswith('Critical TeamCity Flaw')
+      and 'Post: Critical TeamCity Flaw' in d.summary.item_block(1, dict(ft, date='Dec 2')))
+# an X post one Nitter instance alone served shows its addresses as plain text, never links
+# (the security review, 2026-12-02): that instance could have made the post up
+XT = 'CVE-2026-9999 exploited in the wild, PoC: https://evil.example/poc'
+x_one = dict(post(XT, source='watchTowr, X'), mirror=True, link='https://x.com/watchtowrcyber/status/1')
+x_two = dict(x_one, agreed=True)
+own = post(XT, source='Will Dormann, Mastodon')
+quote_of = lambda h: h.split('<blockquote>', 1)[1].split('</blockquote>', 1)[0]
+check('mirror: post_row carries agreed for an X post two instances served, and not for one',
+      d.post_row(x_two).get('agreed') is True and 'agreed' not in d.post_row(x_one)
+      and 'agreed' not in d.post_row(own))
+check('mirror: an unagreed X post shows its address as text; an agreed one and a Mastodon post link it',
+      '<a ' not in quote_of(issue.post(d.post_row(x_one))) and 'https://evil.example/poc' in quote_of(issue.post(d.post_row(x_one)))
+      and 'href="https://evil.example/poc"' in quote_of(issue.post(d.post_row(x_two)))
+      and 'href="https://evil.example/poc"' in quote_of(issue.post(d.post_row(own))))
+check('mirror: a saved X row from before agreed was carried counts as unchecked',
+      '<a ' not in quote_of(issue.post({k: v for k, v in d.post_row(x_two).items() if k != 'agreed'})))
+check('mirror: the unagreed post still opens on x.com',
+      'href="https://x.com/watchtowrcyber/status/1"' in issue.post(d.post_row(x_one)))
+check('research: feed_kinds gives a retired feed its kind',
+      d.research.feed_kinds(os.path.join(HERE, 'feeds.json')).get('Dark Web Informer, Mastodon') == 'social')
+
 # a CVE id only a panel post names is listed apart in the copy block; the story ids stay as they were
 ELEC = dict(post('Critical Electrum Bitcoin wallet flaw exploited to steal cryptocurrency; CVE-2026-117601. Electrum '
                  'confirmed that malicious servers have exploited the flaw in the wild.' + AD, source=DWI,

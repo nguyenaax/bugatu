@@ -26,7 +26,7 @@ e = issue.e
 REPORT_CSS = """
 blockquote.bl{margin:8px 0 0;padding:8px 12px;border-left:3px solid var(--chip-line);background:var(--note);font-size:14px;border-radius:0 4px 4px 0}
 .crumbs{margin:0;font-size:12px;color:var(--muted);letter-spacing:.04em}.crumbs a{text-decoration:none}
-.rep-label{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.rep-label{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:4px;text-wrap:pretty}
 main.rep{gap:14px}
 .rep-body{padding:24px 28px;gap:14px}
 .rep-title{margin:0;font-family:Archivo,'Arial Narrow',sans-serif;font-stretch:88%;font-weight:800;font-size:30px;line-height:1.15;text-wrap:balance}

@@ -22,7 +22,7 @@ LOCAL ONLY report pages, rendered from the analysis folder's working copies. Rea
 and files only; fetches nothing. A report whose published copy cannot be read or
 rendered loses its page and its links, never the issue pages.
 """
-import io, os
+import hashlib, io, os
 
 import desk
 import issue
@@ -32,9 +32,36 @@ import research
 e = issue.e
 DIR = 'reports'
 INDEX = 'index.html'
-LABEL = 'Analyst report, AI-drafted from the analyst\'s research for working use and not reviewed.'
-INDEX_LABEL = ('Analyst reports, AI-drafted from the analyst\'s research for working use and not reviewed. Each is '
+# Until 2026-12-02 both labels said the reports were "for working use and not reviewed".
+# That day the analyst said they had read all 7 published reports as published, matching
+# the cve-reports README ("I read the reports"). The claim belongs to the text that was
+# read, so REVIEWED holds the sha256 of each report's published Markdown as read that day
+# (cve-reports origin/main 83bfe98), and a page says reviewed only while its copy still
+# has that fingerprint. A report published later, or republished after a rewrite, falls
+# back to UNREVIEWED_LABEL until the analyst reads it and its new fingerprint is added
+# here; the index says reviewed only while every listed report does. The desk's LOCAL
+# ONLY pages (desk.py) keep "not reviewed", since they also show the frozen reports and
+# the research.
+LABEL = 'Analyst report, AI-drafted from the analyst\'s research and reviewed by the analyst.'
+UNREVIEWED_LABEL = 'Analyst report, AI-drafted from the analyst\'s research for working use and not reviewed.'
+INDEX_LABEL = ('Analyst reports, AI-drafted from the analyst\'s research and reviewed by the analyst. Each is '
                'shown as published.')
+UNREVIEWED_INDEX_LABEL = ('Analyst reports, AI-drafted from the analyst\'s research for working use and not reviewed. '
+                          'Each is shown as published.')
+REVIEWED = {
+    'CVE-2026-111497': '8f64b197837347d0c8a69c5467a202b6816f84b164291f2d2b95ebd5197c9be3',  # Google Brotli
+    'CVE-2026-114938': '55719f6f5d322fb2ed5201c28efe6501c8e2d19cc2f029abb4e84a68f02b118d',  # Oracle Java SE
+    'CVE-2026-116606': '0e271cb48db25065a23cac36d4f1f6fc8770e9bf36d42c15e8f3eea955bbd09e',  # Barracuda ESG
+    'CVE-2026-123158': 'cef68a2a05edec2d5dff05b1b2ec0e757c016727dab05411b319941636e73322',  # OpenBSD OpenSSH
+    'CVE-2026-83844': '9ae5b0ca808155115c80f8c93dd04ad112e317e25105946c19663777a8952ed1',  # Microsoft Paint
+    'CVE-2026-88779': 'c28efe73fe257c5d3a83a18aa04d55d3edeac8ece0e00a8ff5aff2ccd6ebf2f6',  # Citrix NetScaler
+    'CVE-2026-90436': 'bdb2ea7a58955ded900591ac9610267bb45063283bf286bcc614d5ad8fe415d7',  # Apache Axis
+}
+
+
+def reviewed(cve, md):
+    """True when this report's published Markdown is the copy the analyst read."""
+    return REVIEWED.get(cve) == hashlib.sha256((md or '').encode('utf-8')).hexdigest()
 
 
 def story_cards(cve, issues):
@@ -93,7 +120,8 @@ def page(cve, rep, md, issues):
         '<p class="meta"><a href="%s">All published reports</a></p></nav>' % (toc, INDEX),
         '<main class="rep">',
         '<p class="crumbs mono">BUGATU / <a href="%s">REPORTS</a> / %s</p>' % (INDEX, e(cve)),
-        '<div class="rep-label">%s</div>' % e('%s %s' % (LABEL, desk.shown_as('published', cvss, body, md))),
+        '<div class="rep-label">%s</div>' % e('%s %s' % (LABEL if reviewed(cve, md) else UNREVIEWED_LABEL,
+                                                         desk.shown_as('published', cvss, body, md))),
         '<article class="panel rep-body"><h1 class="rep-title">%s</h1>' % desk.esc(title),
         desk.facts(status_of(rep, md), cvss, [('Report', issue.safe_day(rep.get('date')))], not desk.inline_status(md),
                    zero_day_of(rep, md), reasons=reasons),
@@ -117,7 +145,8 @@ def index_page(pubs, issues):
         '<div class="wrap">',
         '<main class="rep">',
         '<p class="crumbs mono">BUGATU / REPORTS</p>',
-        '<div class="rep-label">%s</div>' % e(INDEX_LABEL),
+        '<div class="rep-label">%s</div>' % e(INDEX_LABEL if rows and all(r.get('reviewed') for _, r in rows)
+                                               else UNREVIEWED_INDEX_LABEL),
         '<article class="panel rep-body"><div class="tw"><table><thead><tr><th>CVE</th><th>Report</th>'
         '<th>Exploitation Status</th><th>Zero-Day</th><th>Report date</th></tr></thead><tbody>%s</tbody></table></div></article>' % trs,
         '</main></div>']
@@ -146,7 +175,8 @@ def write(outdir, pubs, read, issues, log=print, pages_only=False):
                 # the report's own rating line, zero-day answer included, so the cards, the
                 # Recent reports panel and the index say what the report page and the desk
                 # say, not the README index's bare grade word (2026-11-12)
-                built[cve] = dict(rep, status=status_of(rep, md), zero_day=zero_day_of(rep, md))
+                built[cve] = dict(rep, status=status_of(rep, md), zero_day=zero_day_of(rep, md),
+                                  reviewed=reviewed(cve, md))
             except Exception as err:
                 log('report page %s: left off, %s: %s' % (cve, type(err).__name__, err))
         if built:

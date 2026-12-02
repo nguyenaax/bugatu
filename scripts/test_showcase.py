@@ -5,9 +5,13 @@ file through so no feed marked "showcase": false reaches it.
 The fixtures copy the shapes the real saved data had on 2026-11-17, when MSNightmare2000
 read through Nitter left a trace in eleven places of that day's issue, in stories.json
 and in seen.json. The last checks run over the saved issues themselves when a state
-folder is there (BUGATU_STATE, else ../state): each one is filtered, rendered as its
-page, its Left out page and its week's page, and the HTML is searched for the private
-feeds. CI has no state folder and says it skipped them.
+folder is there (BUGATU_STATE, else ../state). No feed is private since 2026-11-30, when
+the X feeds were marked showcase: true, so one check asserts the filter returns every
+saved issue unchanged; the rest run on a copy of feeds.json with the X feeds marked
+private again: each issue is filtered, rendered as its page, its Left out page and its
+week's page, and the HTML is searched for those feeds. The checks for the X feeds deleted
+from feeds.json without being recorded build their own filter and search for that copy's
+names, handles and hosts. CI has no state folder and says it skipped them.
 
     python test_showcase.py
 """
@@ -476,8 +480,34 @@ if not days:
     print('skip  the real saved issues: no state folder at %s (set BUGATU_STATE to run them)' % state)
 else:
     import issue  # noqa: E402
-    saved, problems, rendered = {}, [], 0
-    real = showcase.Filter(real_feeds)
+    # since 2026-11-30 no feed is private: the filter hands every saved issue back as it was,
+    # the same test public_render.py makes before it renders, so a failure here means the
+    # public render would refuse
+    shown, changed = showcase.Filter(real_feeds), []
+    for name in days:
+        with io.open(os.path.join(issues_dir, name), encoding='utf-8') as fh:
+            raw = json.load(fh)
+        try:
+            if shown.issue(raw) != raw:
+                changed.append(name)
+        except (showcase.ShowcaseLeak, showcase.ShowcaseConfigError) as err:
+            changed.append('%s raised: %s' % (name, err))
+    check('real issues: with feeds.json as it is, the filter returns every saved issue unchanged (%d issues)'
+          % len(days), not changed, changed[:3])
+    # the checks below run the guard as if the X feeds were still private (showcase: false),
+    # a what-if on a copy of feeds.json: the X days are the only real data that can show the
+    # guard still removes a private feed everywhere and keeps the counts true
+    # the X feeds may sit in 'feeds' or, once retired, in 'retired_feeds'
+    live_feeds = copy.deepcopy(real_feeds)
+    for x in live_feeds['feeds'] + (live_feeds.get('retired_feeds') or []):
+        if x.get('platform') == 'X':
+            x['showcase'] = False
+    saved, problems, rendered, removed = {}, [], 0, []
+    real = showcase.Filter(live_feeds)
+    # with nothing private in the copy, or nothing of it in the saved issues, every trace
+    # search below would pass without looking
+    check('real issues: the what-if copy has X feeds to hide, so the trace checks search for something',
+          bool(real.markers()), real.markers())
     for name in days:
         with io.open(os.path.join(issues_dir, name), encoding='utf-8') as fh:
             raw = json.load(fh)
@@ -485,8 +515,13 @@ else:
             saved[raw['date']] = real.issue(raw)
         except showcase.ShowcaseLeak as leak:
             problems.append('%s: %s' % (name, leak))
+            continue
+        if saved[raw['date']] != raw:
+            removed.append(name)
     check('real issues: every saved issue filters with no trace left (%d issues)' % len(days), not problems,
           problems[:3])
+    check('real issues: the what-if removes the X feeds from at least one saved issue (%d did)' % len(removed),
+          removed)
 
     def adds_up(x):
         c, s = x.get('counts') or {}, (x.get('counts') or {}).get('social') or {}
@@ -507,13 +542,16 @@ else:
             off.append(name)
     check('real issues: counts that added up before the filter still add up after it', not off, off)
     if '2026-11-13' in saved:
-        # the first day of the X feeds, counted by hand from the raw issue: 3 X feeds, 7 X posts
-        # (1 on a card, 6 left out), the SignDrop card's 3 posts down to 2
+        # the first day of the X feeds, counted by hand from the raw issue (31 sources, 68 social
+        # posts: 6 on cards, 11 in the panel, 51 left out): 3 X feeds, 7 X posts (1 on a card,
+        # 6 left out), the SignDrop card's 3 posts down to 2
         foot = issue.footer(saved['2026-11-13'])
         sd = [c for ln in saved['2026-11-13']['lanes'] for c in ln['cards'] if c.get('id') == 'signdrop']
         check('real 2026-11-13: the footer and the SignDrop card show the hand-counted numbers',
               '28 sources, 28 loaded' in foot and '61 social posts: 5 on cards, 11 in the social panel, 45 left out' in foot
               and sd and sd[0]['counts'].endswith(' · 2 social posts'), (foot[:400], sd and sd[0]['counts']))
+    else:
+        print('skip  real 2026-11-13: that issue is not in %s, so its hand count did not run' % issues_dir)
     hits = []
     for day, data in sorted(saved.items()):
         pages = [issue.render_daily(data), issue.render_left_out(data),
@@ -525,9 +563,12 @@ else:
                 hits.append((day, found))
     check('real issues: no rendered page, Left out page or week page names a private feed (%d pages)' % rendered,
           not hits, hits[:3])
-    # the X trial over and the X feeds deleted from feeds.json without moving to the retired list
+    # the X trial over and the X feeds deleted from feeds.json without moving to the retired list;
+    # every other retired feed stays recorded (Dark Web Informer's Mastodon account since 2026-12-02)
     forgot = showcase.Filter(dict(real_feeds, feeds=[x for x in real_feeds['feeds'] if x.get('platform') != 'X'],
-                                  nitter_instances=[], retired_feeds=[]))
+                                  nitter_instances=[],
+                                  retired_feeds=[x for x in real_feeds.get('retired_feeds') or []
+                                                 if x.get('platform') != 'X']))
     gaps = []
     for name in days:
         with io.open(os.path.join(issues_dir, name), encoding='utf-8') as fh:
