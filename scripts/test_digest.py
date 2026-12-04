@@ -2031,9 +2031,14 @@ check('social: every social feed is named "Author, Platform" with a platform tha
       SOCIAL_FEEDS)
 bsky, masto = issue.source_html('Catalin Cimpanu, Bluesky'), issue.source_html('Will Dormann, Mastodon')
 check('social: a post shows its platform mark in place of the platform word, named for screen readers',
-      bsky.startswith('<svg class="plat" viewBox="0 0 24 24" role="img" aria-label="Bluesky"')
+      bsky.startswith('<svg class="plat" viewBox="0 0 24 24" role="img" fill=')
       and '<title>Bluesky</title>' in bsky and bsky.endswith('</svg>Catalin Cimpanu')
-      and 'aria-label="Mastodon"' in masto and masto.endswith('</svg>Will Dormann'))
+      and '<title>Mastodon</title>' in masto and masto.endswith('</svg>Will Dormann'))
+# social feeds UI review, 2026-12-02: an aria-label beside a <title> of the same
+# word gave the mark that word as its name and its description, read twice
+check('social: the mark is named once, by its <title> alone, with no aria-label',
+      all('aria-label' not in issue.source_html('A, %s' % p) and issue.source_html('A, %s' % p).count(
+          '<title>%s</title>' % p) == 1 for p in issue.PLATFORMS), [issue.source_html('A, X')])
 check('social: news sources and unknown platforms stay plain text',
       issue.source_html('The Register') == 'The Register'
       and issue.source_html('Someone, Threads') == 'Someone, Threads' and issue.source_html('') == '')
@@ -3802,7 +3807,7 @@ check('left out: an issue saved before counted posts still renders',
       balanced(issue.render_left_out({k: v for k, v in cdata.items() if k != 'social_left_out_counts'})))
 
 # the X mark and a quoting post on the page
-check('x: an X feed shows the X mark in the text color', 'aria-label="X"' in issue.source_html('0xsha, X')
+check('x: an X feed shows the X mark in the text color', '<title>X</title>' in issue.source_html('0xsha, X')
       and 'fill="currentColor"' in issue.source_html('0xsha, X'))
 q_html = issue.post(d.post_row(xby['2120814573951602926']))
 check('x: a quoting post names the quoted account with an x.com link, not its words',
@@ -3951,6 +3956,10 @@ class FetchHandler(http.server.BaseHTTPRequestHandler):
             self.send_header('Location', '/ok')
             self.end_headers()
             return
+        if self.path == '/long-reason':
+            self.send_response(500, 'R' * 2000)
+            self.end_headers()
+            return
         if self.path == '/slow':
             self.send_response(200)
             self.end_headers()
@@ -3977,8 +3986,41 @@ f_srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), FetchHandler)
 threading.Thread(target=f_srv.serve_forever, daemon=True).start()
 f_base = 'http://127.0.0.1:%d' % f_srv.server_address[1]
 try:
-    check('fetch: a normal feed reads whole, and a redirect is followed by default',
-          d.fetch(f_base + '/ok') == b'<rss>ok</rss>' and d.fetch(f_base + '/moved') == b'<rss>ok</rss>')
+    check('fetch: a normal feed reads whole', d.fetch(f_base + '/ok') == b'<rss>ok</rss>')
+    # security review of the social feeds change, 2026-12-02, L1: a feed's redirect
+    # is followed only to a public web address, as a page's is (public_web)
+    try:
+        d.fetch(f_base + '/moved')
+        f_private = None
+    except Exception as e:
+        f_private = e
+    check('fetch: a feed redirect to this machine is refused',
+          getattr(f_private, 'code', None) == 302, repr(f_private))
+    f_items, f_err, _ = d.load_feed_via({'id': 'f', 'name': 'F', 'url': f_base + '/moved', 'kind': 'news'})
+    check('fetch: a feed whose redirect is refused loads nothing, and its error names only the status',
+          f_items == [] and f_err == 'HTTPError: HTTP Error 302: Found', f_err)
+    # L5: the reason phrase is the server's text, which the Sources panel shows on hover;
+    # cut as a page read's error is
+    f_long, f_err = d.load_feed_via({'id': 'f', 'name': 'F', 'url': f_base + '/long-reason', 'kind': 'news'})[:2]
+    check('fetch: a feed error the server words is cut to 120 characters after its type',
+          f_long == [] and f_err.startswith('HTTPError: HTTP Error 500: ') and len(f_err) == len('HTTPError: ') + 120,
+          f_err)
+    f_web = d.public_web
+    d.public_web = lambda u: u.startswith(f_base)
+    try:
+        check('fetch: a feed redirect to a public web address is followed',
+              d.fetch(f_base + '/moved') == b'<rss>ok</rss>')
+    finally:
+        d.public_web = f_web
+    # security review of this change, 2026-12-02, L4: urllib connects to a netloc's whole
+    # 'user@host', which public_web would have checked as 'host'
+    check('fetch: an address with a user name or a backslash in its host part is never public',
+          not d.public_web('http://x@8.8.8.8/') and not d.public_web('http://8.8.8.8\\@127.0.0.1/')
+          and d.public_web('https://8.8.8.8/path@x'))
+    check('fetch: a feed redirect to the home network or a non-web scheme is refused',
+          all(d.PublicRedirect().redirect_request(d.urllib.request.Request('https://8.8.8.8/rss'), None, 302,
+                                                  'Found', {}, to) is None
+              for to in ('http://192.168.1.1/admin', 'http://10.0.0.5/', 'ftp://8.8.8.8/rss', 'file:///etc/passwd')))
     try:
         d.fetch(f_base + '/moved', redirects=False)
         f_redirect = None

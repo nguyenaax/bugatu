@@ -1,9 +1,9 @@
 {
- "skills_commit": "ef02e44aeca6f9ac3f37e8ee7727b7d40c18e0f0",
- "gate_commit": "ef02e44aeca6f9ac3f37e8ee7727b7d40c18e0f0",
+ "skills_commit": "f0d45f927f535f374ba10c9c42959dc35581cd21",
+ "gate_commit": "f0d45f927f535f374ba10c9c42959dc35581cd21",
  "reports_repo": "https://github.com/nguyenaax/cve-reports",
  "reports_commit": "83bfe986bc9b00cd6763a04d6df68df185637472",
- "rendered": "2026-12-02",
+ "rendered": "2026-12-04",
  "from": "2026-10-31",
  "to": "2026-11-28",
  "issues": [

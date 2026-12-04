@@ -491,6 +491,16 @@ and the date it was last verified live.
   its hover text, and the KEV panel lists each entry with its date. A single item's
   row says 'KEV' in its meta line, also without the date. A listing never decides a
   lane (see Lanes).
+- **A feed's redirect** is followed only to a public web address, by the same check page
+  reads use (since 2026-12-02, from the social feeds change's security review): a
+  feed's server could otherwise point the scheduled run at this machine's own services
+  or the home network, and the Sources panel shows a failed feed's error text on hover.
+  An address with a user name or a backslash before its host is never public. A refused
+  redirect fails the feed like any other error, its hover text naming the status code
+  and the server's reason words ('HTTP Error 302: Found'), never the address it pointed
+  to. A feed's error text is cut to 120 characters after its type, as a page read's is.
+  The address in `feeds.json` itself is not checked, and X feeds refuse every redirect
+  (below).
 - **Feed text is cleaned** before keying: markup stripped and entities decoded on both
   sides of the unescape, because Dark Reading and ISC escape twice ('Risks &amp;amp;
   Rewards', '&#x5b;Guest Diary&#x5d;'). Emoji come out of headlines.

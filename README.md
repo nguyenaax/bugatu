@@ -206,14 +206,15 @@ scheduled runs, and the make-up runs that started late that night were turned aw
 after the date flip. The feed list grew from 25 to 31 over those weeks, and the 5 PM
 update started on Nov 23; before that there was one issue a day.
 
-The pages were rendered on December 2, 2026 from the commit
+The pages were rendered on December 4, 2026 from the commit
 named in `site/snapshot.json`, a commit of my private source repository, from which this
 code was exported. A page remade by a replay names, in its footer, the commit that remade it,
 also in that private repository. The snapshot is not live: my private daily run goes
 on, and publishing it live is a later step. `scripts/public_render.py` rendered the
 pages from copies of the saved issues with the private layer off, and
 `scripts/public_checks.py` checked them for private paths, names, keys and links before
-they shipped. Before the render, an AI review read every AI-drafted sentence and every
+they shipped, and `scripts/public_export.py` built this repo from those pages and the code
+of the same commit. Before the render, an AI review read every AI-drafted sentence and every
 printed post against its source; the sentences that failed, and one post I chose to
 remove, were taken off the pages: 11 of the 258 AI-drafted sentences and 1 of the 597 posts were removed.
 

@@ -32,6 +32,7 @@
     "scripts/profile.json",
     "scripts/profiles/",
     "scripts/public_checks.py",
+    "scripts/public_export.py",
     "scripts/public_manifest.json",
     "scripts/public_render.py",
     "scripts/published.py",

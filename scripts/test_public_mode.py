@@ -513,6 +513,26 @@ def export_review_fixes():
     name, _ = issue.keep_together('Kevin Beaumont, Bluesky', '3 new')
     check('sources: a person\'s name keeps its normal space after the comma, so it never splits between first and '
           'last name (UI recheck)', name == 'Kevin Beaumont, Bluesky', name)
+    # social feeds UI review, 2026-12-02: 'MSNightmare2000, X' and its long state
+    # ran past the panel's edge; a state too long to sit beside its name drops below it
+    check('sources: a row wraps, the name taking at least 8em, so a long state drops below its name',
+          '.feeds li{display:flex;flex-wrap:wrap;' in issue.CSS
+          and '.feeds li>span:first-child{flex:1 1 8em}' in issue.CSS
+          and '.feeds li>span:last-child{margin-left:auto}' in issue.CSS, issue.CSS[issue.CSS.find('.feeds li'):][:300])
+    # the UI review of that fix: a dropped state sat as close to the next name as to its
+    # own, and 'checked' split from 'against'
+    _, state = issue.keep_together('MSNightmare2000, X', '4 new, via nitter.netbub.com, checked against nitter.a.uk')
+    check('sources: "checked against" stays with its host', 'checked&nbsp;against&nbsp;nitter.a.uk' in state, state)
+    panel = issue.sources_section({'sources': [{'kind': 'Social', 'feeds': [
+        {'name': 'MSNightmare2000, X', 'state': '4 new, via nitter.netbub.com, checked against nitter.a.uk',
+         'error': None},
+        {'name': 'Kevin Beaumont, Bluesky', 'state': 'quiet since Nov 17', 'error': None}]}]})
+    check('sources: a state longer than the short first clause marks its row long; a short one does not',
+          panel.count('<li class="long">') == 1 and '<li class="long"><span>MSNightmare2000' in panel
+          and '<li><span>Kevin Beaumont' in panel, panel)
+    check('sources: a long row has room under it and its state is indented',
+          '.feeds li.long{padding-bottom:6px}' in issue.CSS
+          and '.feeds li.long>span:last-child{padding-left:1.5em}' in issue.CSS)
     name, state = issue.keep_together('A & B', 'did not load: a very long reason, Nov 3')
     check('sources: a long first clause is only escaped, with its dates joined',
           name == 'A &amp; B' and state == 'did not load: a very long reason, Nov&nbsp;3', (name, state))

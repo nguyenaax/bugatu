@@ -13,7 +13,9 @@ byte to fixtures/names/first-run-daily.html, which P0 captured from master on 20
 (recaptured 2026-12-01 for the Sources panel's no-break spaces, its only change; its
 light theme token block swapped the same day for the toned-down light theme, CSS only;
 recaptured 2026-12-02 with issue.json for the feed changes, Dark Web Informer read from
-its website and watchTowr's X feed added, its only change the Sources rows and counts),
+its website and watchTowr's X feed added, its only change the Sources rows and counts;
+recaptured again 2026-12-02 for the Sources rows' wrap rule and its review round: CSS,
+a 'long' class on the four X rows and 'checked against' joined to its host),
 and its saved issue to fixtures/first-run/issue.json less what P3 adds on purpose
 (inputs.names and register ids in the KEV catalog). fixtures/first-run/daily.html is not
 used: it is the page from before the afternoon build, which test_afternoon_pr3 diffs the

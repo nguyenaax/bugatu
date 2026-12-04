@@ -293,6 +293,101 @@ def research_rules():
     check('flat_blocks: script and style text is not read as prose',
           pc.flat_blocks('<p>a</p><style>.x{}</style><script>var b;</script><p>c</p>') == 'a\n\nc',
           repr(pc.flat_blocks('<p>a</p><style>.x{}</style><script>var b;</script><p>c</p>')))
+    # a docs page's parts no reader sees as prose still ship: comments in its style and
+    # script code, HTML comments, the code itself and the attributes of its tags (found
+    # in the workflow page light theme session, 2026-12-01)
+    hidden = {
+        'a comment in style code': '<style>.x{color:red}\n/* Acme2Shell is in the research file */\n</style>',
+        'a long comment in style code, the wording past 80 characters': (
+            '<style>\n/* Acme2Shell is the sample card the page shows first, with its lane and its chips, '
+            'and the colors here\n   follow it; the research file holds it too. */\n.x{color:red}</style>'),
+        'an HTML comment': '<!-- Acme2Shell, from the research file -->',
+        'an HTML comment holding a ">"': '<!-- the card -> Acme2Shell, from the research file -->',
+        'a line comment in script code': '<script>\n// Acme2Shell is in the research file\nvar a = 1;\n</script>',
+        'a block comment in script code': '<script>/* Acme2Shell: the research run */ var a = 1;</script>',
+        'a string in style code': '<style>.x::after{content:"Acme2Shell, from the research file"}</style>',
+        'a tag attribute': '<span title="Acme2Shell, from the research file">a card</span>',
+    }
+    for label, extra in hidden.items():
+        for where in (os.path.join('docs', 'flow.html'), os.path.join('site', pc.WORKFLOW_PAGE)):
+            folder = os.path.join(TMP, 'res-hidden-' + re.sub(r'\W+', '-', label) + '-' + where.split(os.sep)[0])
+            if where.startswith('site'):
+                write(os.path.join(folder, 'site', 'snapshot.json'), '{}')
+            write(os.path.join(folder, where), '<p>The flow of a run.</p>\n%s\n<p>The end.</p>\n' % extra)
+            found = pc.leak_check(folder, [PRIVATE_NAME], set(), {RESEARCH_CVE}, ['Acme2Shell'])
+            got = [f.rule for f in found]
+            check('research rule: %s on a docs page (%s) is a finding' % (label, where.split(os.sep)[0]),
+                  got.count('research-name') == 1, [tuple(f) for f in found])
+    folder = os.path.join(TMP, 'res-hidden-line')
+    write(os.path.join(folder, 'docs', 'flow.html'), '<p>a</p>\n<style>\n.x{}\n/* Acme2Shell, the research file */\n'
+                                                      '</style>\n')
+    found = [f for f in pc.leak_check(folder, [PRIVATE_NAME], set(), {RESEARCH_CVE}, ['Acme2Shell'])
+             if f.rule == 'research-name']
+    check('research rule: a hit in a docs page\'s style code names its line in the page',
+          [f.line for f in found] == [4], [tuple(f) for f in found])
+    write(os.path.join(TMP, 'res-hidden-cve', 'docs', 'flow.html'),
+          '<p>a</p><style>/* the report on %s */</style>\n' % RESEARCH_CVE)
+    got = [f.rule for f in pc.leak_check(os.path.join(TMP, 'res-hidden-cve'), [PRIVATE_NAME], set(), {RESEARCH_CVE},
+                                         ['Acme2Shell'])]
+    check('research rule: a research CVE in a docs page\'s style comment is a finding', 'research-cve' in got, got)
+    hidden_apart = {
+        'style code, name and wording far apart': (
+            '<style>/* Acme2Shell, the sample card */\n' + '.a{color:red}\n' * 40 +
+            '/* the research layer is off */</style>'),
+        'two HTML comments, one with the name, one with the wording': (
+            '<!-- Acme2Shell, the sample card --><p>The digest.</p><!-- the research layer is off -->'),
+        'a style comment naming the product beside a paragraph with the wording': (
+            '<style>/* Acme2Shell, the sample card */</style><p>The research layer is off.</p>'),
+    }
+    for label, extra in hidden_apart.items():
+        folder = os.path.join(TMP, 'res-hidden-apart-' + re.sub(r'\W+', '-', label))
+        write(os.path.join(folder, 'docs', 'flow.html'), '<p>The flow.</p>\n%s\n' % extra)
+        got = [f.rule for f in pc.leak_check(folder, [PRIVATE_NAME], set(), {RESEARCH_CVE}, ['Acme2Shell'])]
+        check('research rule: %s on a docs page passes' % label, got == [], got)
+    # the review round, 2026-12-02: code review F1, F2, F5 and security review M1, L1, L2, L3
+    review = {
+        'an attribute on a style start tag': '<style title="Acme2Shell, from the research file">.x{}</style>',
+        'an attribute on a script start tag': '<script data-note="Acme2Shell, the research file">var a=1;</script>',
+        'a ">" inside a quoted attribute': '<span title="Acme2Shell > the research file">x</span>',
+        'a name in a title beside research wording in the text':
+            '<p><abbr title="Acme2Shell">AS</abbr> is in the research file.</p>',
+        'a name in an image\'s alt beside a paragraph with the wording':
+            '<img alt="Acme2Shell dashboard"><p>Our research run.</p>',
+        'a name in an HTML comment beside a paragraph with the wording':
+            '<!-- Acme2Shell --><p>The research file below.</p>',
+        'a name split by an inline tag': '<p>Acme<wbr>2Shell is in the research file.</p>',
+        'a name split by a bold tag': '<p>Acme<b>2Sh</b>ell is in the research file.</p>',
+        'CDATA': '<svg><text><![CDATA[the research file on Acme2Shell]]></text></svg>',
+        'a bogus comment': '<!Acme2Shell, from the research file>',
+        'an attribute on a closing tag': '<p>a</p title="Acme2Shell, from the research file">',
+        'a script ended by "</script x>"': '<script>var a=1;</script x><p>Acme2Shell. %s The research file.</p>'
+                                         '<script>var b;</script>'
+                                         % ('A long sentence of plain prose about the digest. ' * 3),
+    }
+    for label, extra in review.items():
+        folder = os.path.join(TMP, 'res-review-' + re.sub(r'\W+', '-', label))
+        write(os.path.join(folder, 'docs', 'flow.html'), '<p>The flow of a run.</p>\n%s\n<p>The end.</p>\n' % extra)
+        found = pc.leak_check(folder, [PRIVATE_NAME], set(), {RESEARCH_CVE}, ['Acme2Shell'])
+        got = [f.rule for f in found]
+        check('research rule: %s on a docs page is a finding' % label, 'research-name' in got,
+              [tuple(f) for f in found])
+    # code review F3: the dedupe of hidden parts is a docs page's; an ordinary file keeps a
+    # finding per name matched, as before
+    folder = os.path.join(TMP, 'res-review-two-names')
+    write(os.path.join(folder, 'notes.md'), 'Acme2Shell, from the research file.\n')
+    got = [f.rule for f in pc.leak_check(folder, [PRIVATE_NAME], set(), {RESEARCH_CVE}, ['Acme2Shell', 'acme2shell'])]
+    check('research rule: two listed spellings matching one name in an ordinary file give two findings, as before',
+          got.count('research-name') == 2, got)
+    import time
+    t0 = time.monotonic()
+    pc.page_hidden('<a title="x' * 4000)
+    pc.page_hidden('<a=' * 4000)
+    took = time.monotonic() - t0
+    check('page_hidden: 12,000 characters of unclosed tags holding "=" read in well under a second (a first '
+          'tag pattern took 17 s)', took < 1.0, took)
+    check('flat_blocks: an HTML comment holding a ">" is not read as prose',
+          pc.flat_blocks('<p>a</p><!-- x -> y --><p>c</p>') == 'a\n\nc',
+          repr(pc.flat_blocks('<p>a</p><!-- x -> y --><p>c</p>')))
     # the rechecks of the fix round, 2026-12-01
     gap = 'the digest keeps its own record of every feed it reads and every story it lists'
     more = {

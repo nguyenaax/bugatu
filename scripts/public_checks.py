@@ -24,7 +24,11 @@ the pages and run the gates, with no uncommitted changes, and every issue it lis
 inside its range and listed once, must have its day, Left out and week pages.
 The page rules' strings sit in issue.py and desk.py as code, so code files are not held
 to them. Pages are also read unescaped and with their tags stripped, so a value or mark
-split by an entity, a tag or a run of spaces is still found. A file that is not valid
+split by an entity, a tag or a run of spaces is still found. A docs page's research
+rules read what a reader sees, also with inline tags closed up, and, each on its own,
+the parts that ship unseen: its style and script code and their comments, its HTML
+comments, CDATA and bogus comments, and every tag holding more than its name. A name in
+a tag or a comment is also read against the visible words beside it. A file that is not valid
 UTF-8 or holds a NUL is a finding of its own, and is still read with every rule, so one
 bad byte never blinds the check; only images, fonts and the like (and git's own
 compressed objects) are held to the key and private-value rules alone.
@@ -395,15 +399,83 @@ def snapshot_page(folder, rel):
     return any(os.path.isfile(os.path.join(folder, *parts[:n], 'snapshot.json')) for n in range(len(parts) + 1))
 
 
-SCRIPT_STYLE = re.compile(r'(?is)<(script|style)\b.*?</\1\s*>')
+# a browser also ends a script at '</script x>' or '</script/>' (security review, 2026-12-02)
+SCRIPT_STYLE = re.compile(r'(?is)<(script|style)\b[^>]*>(.*?)</\1\b[^>]*>')
+# a browser ends an HTML comment only at '-->', or at the end of the page when none follows
+HTML_COMMENT = re.compile(r'(?s)<!--(.*?)(?:-->|\Z)')
+# CDATA, which renders as text inside an svg, and the bogus comments '<!...>' and '<?...>'
+CDATA = re.compile(r'(?s)<!\[CDATA\[(.*?)(?:\]\]>|\Z)')
+BOGUS = re.compile(r'<(?:!|\?)[^>]*>')
+# a comment in style or script code: a block comment, or a script line comment, read
+# loosely (an address's '//' starts one too, which reads more as prose, where a false
+# match would block the gate: none on the workflow page, which has no script)
+CODE_COMMENT = re.compile(r'(?s)/\*(.*?)(?:\*/|\Z)')
+LINE_COMMENT = re.compile(r'//([^\n]*)')
+# a start or end tag, a quoted value read whole so a '>' inside it does not end the tag
+# (code review, 2026-12-02, F2); a lone quote, as a browser reads an unclosed one, still
+# ends at the next '>'. Possessive, so an unclosed tag is read in one pass: not
+# '<[A-Za-z][^>]*=[^>]*>', whose two runs backtracked over every '=' (17 s on 12,000
+# characters). page_hidden() keeps the tags that hold more than their name
+ANY_TAG = re.compile(r'''</?[A-Za-z](?:[^>"']++|"[^"]*+"|'[^']*+'|["'])*+>''')
+BARE_TAG = re.compile(r'</?[A-Za-z][\w:-]*\s*/?>')
 
 
-def flat_blocks(text):
+def _blank(text, pat):
+    """text with each match of pat turned to spaces, line breaks kept, so offsets and
+    line numbers still point into the page."""
+    return pat.sub(lambda m: re.sub(r'[^\n]', ' ', m.group(0)), text)
+
+
+def flat_blocks(text, gap=' '):
     """A docs page as a reader sees it (flat()), one paragraph per block element, blank
-    lines between, so paragraph() reads its paragraphs instead of one page-long line."""
-    text = SCRIPT_STYLE.sub(' ', text)   # their code is not prose
-    parts = (flat(p) for p in BLOCK_TAG.sub('\n\n', text).split('\n\n'))
+    lines between, so paragraph() reads its paragraphs instead of one page-long line.
+    Script and style code and HTML comments are left out here (page_hidden() reads them);
+    an HTML comment holding a '>' would otherwise leave its tail as text. gap is what an
+    inline tag leaves: '' closes up a name split by one (Acme<wbr>2Shell), as the value
+    rule reads a page too."""
+    text = HTML_COMMENT.sub(' ', SCRIPT_STYLE.sub(' ', text))
+    parts = (flat(p, gap) for p in BLOCK_TAG.sub('\n\n', text).split('\n\n'))
     return '\n\n'.join(p for p in parts if p)
+
+
+def page_visible(text):
+    """text with everything page_hidden() reads blanked out, offsets and line breaks kept:
+    what a reader sees, in place, to read the visible words around a hidden part."""
+    for pat in (SCRIPT_STYLE, HTML_COMMENT, CDATA, BOGUS):
+        text = _blank(text, pat)
+    return text
+
+
+def page_hidden(text):
+    """[(offset, text, prose, beside)]: the parts of a docs page that ship but that
+    flat_blocks() leaves out of the reader's view, each read on its own so a window never
+    runs from one into the next (2026-12-02: the workflow page light theme session found
+    a research name in a style comment would go unread). Comments, in style and script
+    code and in the HTML, and CDATA are prose (paragraph() reads them whole); the code
+    itself (a CSS content string renders), each tag holding more than its name (a title
+    shows on hover, a start tag of a script or style block included) and each bogus
+    comment are code, read in the 80-character window. beside: a part a reader meets in
+    the page's flow (a tag, an HTML comment, CDATA, a bogus comment), whose name is also
+    read against the visible words either side of it (security review, 2026-12-02, M1:
+    an image's alt text beside a caption). offset is where the part starts in the page."""
+    out = []
+    for m in SCRIPT_STYLE.finditer(text):
+        code, at = m.group(2), m.start(2)
+        out.append((m.start(), text[m.start():at], False, True))
+        out.append((at, code, False, False))
+        out += [(at + c.start(1), c.group(1), True, False) for c in CODE_COMMENT.finditer(code)]
+        if m.group(1).lower() == 'script':
+            out += [(at + c.start(1), c.group(1), True, False)
+                    for c in LINE_COMMENT.finditer(_blank(code, CODE_COMMENT))]
+    rest = _blank(text, SCRIPT_STYLE)
+    out += [(m.start(1), m.group(1), True, True) for m in HTML_COMMENT.finditer(rest)]
+    rest = _blank(rest, HTML_COMMENT)
+    out += [(m.start(1), m.group(1), True, True) for m in CDATA.finditer(rest)]
+    rest = _blank(rest, CDATA)
+    out += [(m.start(), m.group(0), False, True) for m in BOGUS.finditer(rest)]
+    rest = _blank(rest, BOGUS)
+    out += [(m.start(), m.group(0), False, True) for m in ANY_TAG.finditer(rest) if not BARE_TAG.fullmatch(m.group(0))]
+    return sorted(out)
 
 
 def json_decoded(text):
@@ -494,40 +566,68 @@ def leak_check(folder, private_values, published, research_cves=(), research_nam
         # 2026-12-01, LOW 4)
         docs_page = is_page and not snapshot_page(folder, rel)
         if (research or names) and (docs_page or not is_page) and not binary:
-            prose = prose or docs_page
-            base = flat_blocks(text) if docs_page else text
+            # (text, read as prose, where it starts in the file or None for the reader's
+            # view, which has no line numbers, read beside the visible words around it): a
+            # docs page's reader view, then each part of it that ships unseen
+            # (page_hidden); any other file whole
+            parts = ([(flat_blocks(text), True, None, False)] + [(t, p, at, b) for at, t, p, b in page_hidden(text)]
+                     if docs_page else [(text, prose, 0, False)])
+            visible = page_visible(text) if docs_page else None
+            seen_at, alt_seen = set(), set()
+            for base, as_prose, at, beside in parts:
 
-            def research_hits(form):
-                hits = [(m, 'research-cve', 'a listed research CVE', RESEARCH_WORDS) for m in CVE_LOOSE.finditer(form)
-                        if DASHES.sub('-', m.group(0)).upper() in research]
-                hits += [(m, 'research-name', 'a listed research product or name', NAME_WORDS) for p in names
-                         for m in p.finditer(form)]
-                breaks = paragraph_breaks(form) if prose and hits else None
+                def research_hits(form, placed=False):
+                    """placed: form is base itself, so a hit's place in the page is known
+                    and a part read beside its visible words can be."""
+                    hits = [(m, 'research-cve', 'a listed research CVE', RESEARCH_WORDS)
+                            for m in CVE_LOOSE.finditer(form) if DASHES.sub('-', m.group(0)).upper() in research]
+                    hits += [(m, 'research-name', 'a listed research product or name', NAME_WORDS) for p in names
+                             for m in p.finditer(form)]
+                    breaks = paragraph_breaks(form) if as_prose and hits else None
 
-                def near(m, words):
-                    return bool(words.search(form[max(0, m.start() - 80):m.end() + 80]) or (
-                        prose and words.search(' '.join(paragraph(form, m.start(), breaks).split()))))
-                return [(m, rule, what) for m, rule, what, words in hits if near(m, words)]
-            raw = research_hits(base)
-            for m, rule, what in raw:
-                # neither the id nor the name is printed: the lists are private
-                out.append(Finding(shown, line_of(base, m.start()) if base is text else 0, rule,
-                                   '%s named near research wording' % what))
-            # other spellings of the same text, as the value rule reads them (LOW 5): JSON
-            # escapes undone; HTML entities undone (a no-break space), NFKC-folded, with
-            # format characters (a soft hyphen, any Cf) and the combining grapheme joiner
-            # removed; line breaks kept for paragraph()
-            plain = ''.join(ch for ch in unicodedata.normalize('NFKC', html.unescape(base))
-                            if unicodedata.category(ch) != 'Cf' and ch != '\u034f')
-            for form, how in ((json_decoded(base), 'with JSON escapes'), (plain, 'with entities or look-alike '
-                                                                                  'characters')):
-                if form == base:
-                    continue
-                alt = research_hits(form)
-                for rule in sorted({r for _, r, _ in alt}):
-                    if sum(1 for _, r, _ in alt if r == rule) > sum(1 for _, r, _ in raw if r == rule):
-                        out.append(Finding(shown, 0, rule, 'a listed research CVE or name, written %s, near '
-                                                           'research wording' % how))
+                    def around(m, words):
+                        # the 80 visible characters either side of a part's hit, as a reader
+                        # sees them beside it (an image's alt text and its caption)
+                        start, end = at + m.start(), at + m.end()
+                        left = flat(visible[max(0, start - 600):start])[-80:]
+                        right = flat(visible[end:end + 600])[:80]
+                        return words.search('%s %s %s' % (left, m.group(0), right))
+
+                    def near(m, words):
+                        return bool(words.search(form[max(0, m.start() - 80):m.end() + 80]) or (
+                            as_prose and words.search(' '.join(paragraph(form, m.start(), breaks).split()))) or (
+                            placed and beside and around(m, words)))
+                    return [(m, rule, what) for m, rule, what, words in hits if near(m, words)]
+                raw = research_hits(base, placed=True)
+                for m, rule, what in raw:
+                    if docs_page and at is not None:
+                        # a hit in a comment is in its style or script block too: one finding
+                        if (rule, at + m.start()) in seen_at:
+                            continue
+                        seen_at.add((rule, at + m.start()))
+                    # neither the id nor the name is printed: the lists are private
+                    out.append(Finding(shown, 0 if at is None else line_of(text, at + m.start()), rule,
+                                       '%s named near research wording' % what))
+                # other spellings of the same text, as the value rule reads them (LOW 5): JSON
+                # escapes undone; HTML entities undone (a no-break space), NFKC-folded, with
+                # format characters (a soft hyphen, any Cf) and the combining grapheme joiner
+                # removed; line breaks kept for paragraph()
+                plain = ''.join(ch for ch in unicodedata.normalize('NFKC', html.unescape(base))
+                                if unicodedata.category(ch) != 'Cf' and ch != '\u034f')
+                forms = [(json_decoded(base), 'with JSON escapes'), (plain, 'with entities or look-alike characters')]
+                if docs_page and at is None:
+                    # a name split by an inline tag, closed up (security review, 2026-12-02, L1)
+                    forms.append((flat_blocks(text, ''), 'with a tag inside a word'))
+                for form, how in forms:
+                    if form == base:
+                        continue
+                    alt = research_hits(form)
+                    for rule in sorted({r for _, r, _ in alt}):
+                        if (sum(1 for _, r, _ in alt if r == rule) > sum(1 for _, r, _ in raw if r == rule)
+                                and (rule, how) not in alt_seen):
+                            alt_seen.add((rule, how))
+                            out.append(Finding(shown, 0, rule, 'a listed research CVE or name, written %s, near '
+                                                               'research wording' % how))
         if is_page:
             out.extend(page_findings(shown, text, published))
     if not scanned:

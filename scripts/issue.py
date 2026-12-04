@@ -227,7 +227,9 @@ flex-direction:column;gap:10px}
 .covered{color:var(--new)}.uncovered{color:var(--exploited);font-weight:600}
 .feeds h3{margin:0;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
 .feeds{display:flex;flex-direction:column;gap:4px;padding-top:8px;border-top:1px solid var(--rule)}
-.feeds li{display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.feeds li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;font-size:13px}
+.feeds li>span:first-child{flex:1 1 8em}.feeds li>span:last-child{margin-left:auto}
+.feeds li.long{padding-bottom:6px}.feeds li.long>span:last-child{padding-left:1.5em}
 .feeds li span:last-child{color:var(--muted);font-size:12px;text-align:right}
 pre.ids{margin:0;white-space:pre-wrap;font-size:12px;background:var(--note);padding:10px;border-radius:6px}
 pre.ids span{white-space:nowrap}
@@ -995,13 +997,16 @@ PLATFORMS = {
 def source_html(source):
     """A source's name for the page. A social feed is named 'Author, Platform' in
     feeds.json; its platform word becomes the platform's mark, which names the platform
-    to screen readers and on hover. Any other name is plain escaped text."""
+    to screen readers and on hover. Any other name is plain escaped text. The <title>
+    alone names the mark: an aria-label of the same word beside it made the word the
+    mark's description too, so a screen reader could say it twice (the social feeds UI
+    review, 2026-12-02)."""
     name, _, plat = (source or '').rpartition(', ')
     if not name or plat not in PLATFORMS:
         return e(source)
     color, d = PLATFORMS[plat]
-    return ('<svg class="plat" viewBox="0 0 24 24" role="img" aria-label="%s" fill="%s"><title>%s</title>'
-            '<path d="%s"/></svg>%s' % (plat, color, plat, d, e(name)))
+    return ('<svg class="plat" viewBox="0 0 24 24" role="img" fill="%s"><title>%s</title>'
+            '<path d="%s"/></svg>%s' % (color, plat, d, e(name)))
 
 
 # a comma ends an address when a space or another address follows it
@@ -1682,6 +1687,7 @@ def social_section(d):
 MONTH_DAY = re.compile(r'\b([A-Z][a-z]{2}) (\d{1,2})\b')
 ONE_WORD_HANDLE = re.compile(r'^(\S+), (\w+)$')
 HOST_WORD = re.compile(r'\b(via|against) (?=[\w.-]+\.\w)')
+CHECKED = re.compile(r'\bchecked (?=against&nbsp;)')
 FIRST_CLAUSE = 24   # the longest first clause of a feed's state kept on one line
 
 
@@ -1697,7 +1703,7 @@ def keep_together(name, state):
 
     def joined(text):
         # a date's month and day, and 'via' or 'checked against' with the host after it
-        return HOST_WORD.sub(r'\1&nbsp;', MONTH_DAY.sub(r'\1&nbsp;\2', e(text)))
+        return CHECKED.sub('checked&nbsp;', HOST_WORD.sub(r'\1&nbsp;', MONTH_DAY.sub(r'\1&nbsp;\2', e(text))))
     head, sep, rest = state.partition(', ')
     if len(head) <= FIRST_CLAUSE:
         state = '<span class="nw">%s</span>%s%s' % (e(head), sep, joined(rest))
@@ -1707,9 +1713,15 @@ def keep_together(name, state):
 
 
 def sources_section(d):
+    """The Sources panel. A row whose state runs past the short first clause is marked
+    long: in the narrow column its state drops below its name, so it gets room under it
+    and an indent, to read as its name's and not the next one's (the social feeds UI
+    review's recheck, 2026-12-02: no saved state of 21 characters or fewer dropped, every
+    one of 28 or more did)."""
     groups = []
     for g in d['sources']:
-        lis = ''.join('<li><span>%s</span><span class="mono"%s>%s</span></li>' % (
+        lis = ''.join('<li%s><span>%s</span><span class="mono"%s>%s</span></li>' % (
+            ' class="long"' if len(f['state']) > FIRST_CLAUSE else '',
             name, ' title="%s"' % e(f['error']) if f['error'] else '', state)
             for f in g['feeds'] for name, state in [keep_together(f['name'], f['state'])])
         groups.append('<div class="feeds"><h3>%s</h3><ul>%s</ul></div>' % (e(g['kind']), lis))

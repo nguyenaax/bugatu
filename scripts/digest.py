@@ -235,15 +235,19 @@ NO_REDIRECTS = urllib.request.build_opener(NoRedirect)
 def fetch(url, timeout=25, limit=FEED_LIMIT, deadline=FEED_DEADLINE, redirects=True):
     """A feed's bytes. Raises when the body runs past limit bytes or takes more than
     deadline seconds in all, so a slow or endless response fails like any other error
-    (an X feed then moves to its next instance). redirects=False refuses redirects.
-    What the deadline does not cover: a server that stalls inside its headers is held
-    only by the per-read timeout."""
+    (an X feed then moves to its next instance). redirects=False refuses redirects;
+    otherwise a redirect is followed only to a public web address, as a page's is
+    (PublicRedirect), and any other is refused as an HTTPError, so a feed's server
+    cannot point the scheduled run at this machine's own services or the home network
+    (the social feeds change's security review, 2026-12-02, L1). The feed's own address
+    is feeds.json's and is not checked. What the deadline does not cover: a server that
+    stalls inside its headers is held only by the per-read timeout."""
     req = urllib.request.Request(url, headers={
         'User-Agent': UA,
         'Accept': 'application/rss+xml, application/xml, text/xml, */*',
     })
     end = time.monotonic() + deadline
-    opened = urllib.request.urlopen if redirects else NO_REDIRECTS.open
+    opened = PAGE_OPENER.open if redirects else NO_REDIRECTS.open
     chunks, size = [], 0
     with opened(req, timeout=timeout) as r:
         while True:
@@ -691,7 +695,9 @@ def load_feed_via(feed, now=None, catalog=None, instances=(), index=0, release=N
             else:
                 items = parse_feed(body, feed['id'], feed['name'], inline=feed.get('kind') == 'social')
     except Exception as e:
-        return [], '%s: %s' % (type(e).__name__, e), ''
+        # the Sources panel shows this on hover, and an HTTP error's reason is the server's
+        # own text: cut as a page read's error is (security review, 2026-12-02, L5)
+        return [], '%s: %s' % (type(e).__name__, str(e)[:120]), ''
     for i in items:
         i['kind'] = feed.get('kind', 'news')
         if i['kind'] == 'social':
@@ -7853,6 +7859,10 @@ def public_web(url):
         return False
     if p.scheme.lower() not in ('http', 'https') or not host:
         return False
+    if '@' in p.netloc or '\\' in p.netloc:
+        # urllib connects to a netloc's whole 'user@host', where urlsplit reads only
+        # 'host' (security review, 2026-12-02, L4): an address with either is refused
+        return False
     try:
         addrs = {i[4][0] for i in socket.getaddrinfo(host, None)}
         return bool(addrs) and all(ipaddress.ip_address(a.split('%')[0]).is_global for a in addrs)
@@ -7861,8 +7871,8 @@ def public_web(url):
 
 
 class PublicRedirect(urllib.request.HTTPRedirectHandler):
-    """Follows a page's redirect only to a public web address (public_web); any other
-    is refused, which urllib then raises as an HTTPError."""
+    """Follows a page's or a feed's redirect only to a public web address (public_web);
+    any other is refused, which urllib then raises as an HTTPError."""
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         if not public_web(newurl):
             return None

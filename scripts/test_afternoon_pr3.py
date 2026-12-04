@@ -204,9 +204,11 @@ def _():
             h = re.sub(r'<footer>.*?</footer>', '<footer></footer>', h, flags=re.S)
             # the Sources panel's no-break spaces and no-wrap spans (export UI review,
             # 2026-12-01) are not in the baseline, which stays as it is; folded in that
-            # panel only, so a change elsewhere still shows
+            # panel only, so a change elsewhere still shows; so is a long row's class (the
+            # social feeds UI review's recheck, 2026-12-02)
             h = re.sub(r'<h2 class="display">Sources</h2>.*?</section>', lambda m: re.sub(
-                r'<span class="nw">([^<]*)</span>', r'\1', m.group(0)).replace('&nbsp;', ' '), h, flags=re.S)
+                r'<span class="nw">([^<]*)</span>', r'\1', m.group(0)).replace('&nbsp;', ' ').replace(
+                '<li class="long">', '<li>'), h, flags=re.S)
             if not edition:
                 # names P2 (2026-11-25): the KEV story for CVE-2026-109618 reads PHP2Shell,
                 # the listed name for that id (the rules page's bind and title rule). The

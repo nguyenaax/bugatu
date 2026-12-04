@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-"""Offline checks for the public showcase render and its two gates: public_render.py,
-public_checks.py and public_manifest.json. Spec: the Bugatu public showcase spec,
+"""Offline checks for the public showcase render, its two gates and the export:
+public_render.py, public_checks.py, public_export.py and public_manifest.json. Spec: the Bugatu public showcase spec,
 sections 3.1 to 3.3, 3.7 and 3.8; plan PR 2.
 
 public_render.build renders a chosen range of saved issues into a folder of pages
@@ -107,6 +107,9 @@ DROP_POST = 'https://bsky.app/profile/doublepulsar.com/post/removedpost1'
 KEEP_POST = 'https://bsky.app/profile/doublepulsar.com/post/keptpost1'
 DESK_TEXT = 'Your' + ' desk'
 LOCAL_TEXT = 'LOCAL' + ' ONLY'
+# the export's three README placeholders, the counts one wrapped as the real README wraps it
+FIXTURE_README = ('# Test README\n\nThe pages were rendered on (render date added at export) from the commit\n'
+                  'named in `snapshot.json`. Taken off the pages: (counts added at\nexport).\n')
 
 
 def base_issue():
@@ -159,12 +162,13 @@ REMOVALS = {FIRST: [
 def tracked_copy(dst):
     """threat-media-digest as this checkout has it, scripts and all, without the live
     state/, the pages or caches: the source tree the fake repo commits. In a clone of the
-    public repo this tree is the repo root, so its own .git, .gitignore, the snapshot under
-    site/ and the workflow folder stay out too: a nested .git would make the fake repo's
-    commit an embedded repo with nothing to commit, and a .gitignore could keep the planted
-    pages out of it. The source tree has none of these, so both layouts copy the same."""
+    public repo this tree is the repo root, so its own .git, .gitignore, LICENSE, the snapshot
+    under site/ and the workflow folder stay out too: a nested .git would make the fake repo's
+    commit an embedded repo with nothing to commit, a .gitignore could keep the planted
+    pages out of it, and the export writes LICENSE itself and refuses a commit tracking it on
+    no list. The source tree has none of these, so both layouts copy the same."""
     runtime = ('state', 'digests', '__pycache__', '.r5', '*.pyc')
-    public_root_only = ('.git', '.gitignore', 'site', '.github')
+    public_root_only = ('.git', '.gitignore', 'LICENSE', 'site', '.github')
     shutil.copytree(TMD, dst, ignore=shutil.ignore_patterns(*(runtime + public_root_only)))
 
 
@@ -188,6 +192,9 @@ def make_source_repo():
     tracked_copy(tmd)
     feeds_path = os.path.join(tmd, 'scripts', 'feeds.json')
     set_x_showcase(feeds_path, True)
+    # the export fills the README's placeholders; a clone of the public repo has them filled
+    # already, so the fake commit carries a README of its own that still has them
+    write(os.path.join(tmd, 'README.md'), FIXTURE_README)
     write(os.path.join(tmd, 'digests', '2026-09-21.md'), '# an old digest\n')
     write(os.path.join(tmd, 'digests', 'planted.html'), '<p>%s planted page</p>' % LOCAL_TEXT)
     write(os.path.join(tmd, 'digests', 'preview.html'), '<p>preview</p>')
@@ -411,6 +418,377 @@ def gates_pass_on_render():
           'href="%s.html"' % BEFORE not in read(os.path.join(out, '%s.html' % FIRST)), other)
     check('K2: the week arrow back past the snapshot has no link',
           'href="week-2026-11-08.html"' not in week)
+
+
+# --- the export (F1 to F3, D1, A4): the public repo's files from the render and its commit --
+
+def png(*extra_chunks):
+    """A whole 1x1 PNG, with any extra (type, data) chunks before its image data."""
+    import struct, zlib
+
+    def chunk(kind, data):
+        return struct.pack('>I', len(data)) + kind + data + struct.pack('>I', zlib.crc32(kind + data) & 0xffffffff)
+    body = chunk(b'IHDR', struct.pack('>IIBBBBB', 1, 1, 8, 0, 0, 0, 0))
+    body += b''.join(chunk(k, d) for k, d in extra_chunks)
+    return b'\x89PNG\r\n\x1a\n' + body + chunk(b'IDAT', zlib.compress(b'\x00\x00')) + chunk(b'IEND', b'')
+
+
+CARD_BYTES = png((b'pHYs', b'\x00' * 9))
+
+
+def export_inputs():
+    """The card and a counts file that matches the render's removed counts."""
+    card = os.path.join(TMP, 'card.png')
+    with open(card, 'wb') as f:
+        f.write(CARD_BYTES)
+    removed = RENDERED['summary']['removed']
+    counts = os.path.join(TMP, 'counts.json')
+    write(counts, json.dumps({'text': '%d of the 9 AI-drafted sentences and %d of the 4 posts were removed'
+                              % (removed['sentences'], removed['posts'])}))
+    return card, counts
+
+
+# the export's own base: commit 1 with its two planted digests/ pages put on the private
+# list (commit 1 leaves them on no list, which the export refuses), and a render naming it
+EXPORT = {}
+
+
+def run_export(out, **kw):
+    pe = mod('public_export')
+    card, counts = export_inputs()
+    args = dict(source=SOURCE, commit=EXPORT['commit'], render=EXPORT['render'], card=card, counts=counts,
+                out=out, log=lambda *a: None)
+    args.update(kw)
+    return pe.export(**args)
+
+
+def export_refused(name, out_name, why, **kw):
+    """export must raise ExportRefused for the reason why and write nothing, both into a
+    folder that does not exist (left absent) and into an empty one (left empty)."""
+    pe = mod('public_export')
+    for made in (False, True):
+        out = os.path.join(TMP, out_name + ('-made' if made else ''))
+        if made:
+            os.makedirs(out)
+        try:
+            run_export(out, **kw)
+            check('%s%s' % (name, ' (empty folder)' if made else ''), False, 'no refusal')
+        except pe.ExportRefused as err:
+            left = (os.path.isdir(out) and not os.listdir(out)) if made else not os.path.exists(out)
+            check('%s%s' % (name, ' (empty folder)' if made else ''), why in str(err) and left,
+                  '%s; left %s' % (err, sorted(listing(out)) if os.path.isdir(out) else 'nothing'))
+
+
+def variant(name, edit, stage=True):
+    """A commit off the export's base (COMMIT1 until the base exists) with edit(threat-media-
+    digest folder) applied, and a copy of the render whose snapshot.json names it. SOURCE
+    is back, clean, at COMMIT1 afterwards, as the render's refusal checks expect."""
+    tmd = os.path.join(SOURCE, 'threat-media-digest')
+    try:
+        git(SOURCE, 'checkout', '-q', EXPORT.get('commit', COMMIT1))
+        edit(tmd)
+        if stage:
+            git(SOURCE, 'add', '-A')
+        git(SOURCE, 'commit', '-qm', name)
+        sha = git(SOURCE, 'rev-parse', 'HEAD')
+    finally:
+        git(SOURCE, 'checkout', '-q', '-f', COMMIT1)
+        # on a folder that ignores case, leaving a commit with two case twins removes the
+        # one file both names share; the reset puts it back
+        git(SOURCE, 'reset', '-q', '--hard', COMMIT1)
+        git(SOURCE, 'clean', '-qfd', '--', 'threat-media-digest')
+    render = os.path.join(TMP, 'render-' + name)
+    shutil.copytree(EXPORT.get('render', RENDERED['out']), render)
+    snap = json.loads(read(os.path.join(render, 'snapshot.json')))
+    snap['skills_commit'] = sha
+    write(os.path.join(render, 'snapshot.json'), json.dumps(snap, indent=1))
+    return sha, render
+
+
+def ship_list_add(tmd, path):
+    p = os.path.join(tmd, 'scripts', 'public_manifest.json')
+    man = json.loads(read(p))
+    man['ship'].append(path)
+    write(p, json.dumps(man, indent=2) + '\n')
+
+
+def the_export():
+    pe = mod('public_export')
+
+    def plants_private(tmd):
+        p = os.path.join(tmd, 'scripts', 'public_manifest.json')
+        man = json.loads(read(p))
+        man['private'] += ['digests/planted.html', 'digests/preview.html']
+        write(p, json.dumps(man, indent=2) + '\n')
+    EXPORT['commit'], EXPORT['render'] = variant('base', plants_private)
+    base = EXPORT['commit']
+    out = os.path.join(TMP, 'export')
+    summary = run_export(out)
+    got = listing(out)
+    man = json.loads(git(SOURCE, 'show', '%s:threat-media-digest/scripts/public_manifest.json' % base))
+    tracked = [p[len('threat-media-digest/'):] for p in
+               git(SOURCE, 'ls-tree', '-r', '--name-only', base, '--', 'threat-media-digest/').split('\n') if p]
+    # matched here on its own, not with the export's own on(), so a bug there shows
+    def listed(p, entries):
+        return any((p + '/').startswith(e) if e.endswith('/') else p == e for e in entries)
+    ship = {p for p in tracked if listed(p, man['ship']) and not listed(p, man['private'])}
+    check('F2: the expected set is sane: it holds the README, digest.py and the export, not a private file',
+          {'README.md', 'scripts/digest.py', 'scripts/public_export.py'} <= ship
+          and 'digests/planted.html' not in ship and 'digests/2026-09-21.md' not in ship)
+    written = {'LICENSE', '.gitignore', '.github/workflows/pages.yml'}
+    outside_site = {p for p in got if not p.startswith('site/')}
+    check('F2: the export holds the ship files of the rendered commit, LICENSE, the Pages workflow and .gitignore, '
+          'nothing else outside site/', outside_site == ship | written, sorted(outside_site ^ (ship | written))[:10])
+    check('F2: no private or never-tracked file is exported', not any(
+        listed(p, man['private']) or p.startswith(('digests/', 'state/', 'triage/')) for p in outside_site),
+        sorted(p for p in outside_site if p.startswith(('digests/', 'state/', 'triage/'))))
+    check('the export ships itself', 'scripts/public_export.py' in got)
+    site = os.path.join(out, 'site')
+    check('site/ is the render folder, byte for byte', tree_hash(site) == tree_hash(EXPORT['render']))
+    blob = subprocess.run(['git', 'show', '%s:threat-media-digest/scripts/digest.py' % base], cwd=SOURCE,
+                          capture_output=True, check=True).stdout
+    with open(os.path.join(out, 'scripts', 'digest.py'), 'rb') as f:
+        check('a shipped file is the committed blob, byte for byte, line endings and all', f.read() == blob)
+    with open(os.path.join(out, *pe.CARD.split('/')), 'rb') as f:
+        check('the sample card is the one given, not the committed one', f.read() == CARD_BYTES)
+    readme = read(os.path.join(out, 'README.md'))
+    y, m, d = (int(x) for x in RENDERED['summary']['rendered'].split('-'))
+    check('D1: the README gives the render date in words', '%s %d, %d' % (pe.MONTHS[m - 1], d, y) in readme, readme)
+    check('D1: the README points at site/snapshot.json', 'named in `site/snapshot.json`' in readme, readme)
+    check('A4: the README gives the removal counts, the wrapped placeholder included',
+          'Taken off the pages: %d of the 9 AI-drafted sentences' % RENDERED['summary']['removed']['sentences']
+          in readme and 'added at' not in readme, readme)
+    flow = read(os.path.join(out, '.github', 'workflows', 'pages.yml'))
+    uses = re.findall(r'uses:\s*(\S+)', flow)
+    check('LICENSE is MIT and the workflow serves site/ with every action pinned to a full commit',
+          read(os.path.join(out, 'LICENSE')).startswith('MIT License') and 'path: site' in flow
+          and len(uses) == 4 and all(re.fullmatch(r'actions/[\w-]+@[0-9a-f]{40}', u) for u in uses), uses)
+    check('.gitignore keeps a clone run\'s state/ and digests/ and key files out',
+          all(x in read(os.path.join(out, '.gitignore')).split('\n') for x in ('state/', 'digests/', '.env')))
+    check('export returns the commit and its file list', summary['commit'] == base
+          and summary['files'] == sorted(outside_site), summary['commit'])
+    pc = mod('public_checks')
+    found = pc.leak_check(out, private_values=[PRIVATE_NAME], published={REPORTED})
+    check('L3: the leak check finds nothing in the export', found == [], [tuple(f) for f in found][:5])
+
+    # refusals: each writes nothing
+    full = os.path.join(TMP, 'x-full')
+    write(os.path.join(full, 'old.txt'), 'an older export')
+    try:
+        run_export(full)
+        check('an output folder that is not empty is refused', False, 'no refusal')
+    except pe.ExportRefused:
+        check('an output folder that is not empty is refused, and left as it was',
+              listing(full) == {'old.txt'} and read(os.path.join(full, 'old.txt')) == 'an older export')
+    export_refused('a render from another commit is refused', 'x-commit', 'the render came from', commit=COMMIT2)
+    norender = os.path.join(TMP, 'x-norender-in')
+    os.makedirs(norender)
+    export_refused('a render folder with no snapshot.json is refused', 'x-norender', 'snapshot.json',
+                   render=norender)
+    notpng = os.path.join(TMP, 'card.txt')
+    write(notpng, 'not an image')
+    export_refused('a card that is not a PNG is refused', 'x-card', 'not a PNG', card=notpng)
+    removed = RENDERED['summary']['removed']
+    wrong = os.path.join(TMP, 'counts-wrong.json')
+    write(wrong, json.dumps({'text': '%d of the 9 AI-drafted sentences and %d of the 4 posts were removed'
+                             % (removed['sentences'] + 1, removed['posts'])}))
+    export_refused('counts that disagree with snapshot.json are refused', 'x-counts', 'snapshot.json says',
+                   counts=wrong)
+    odd = os.path.join(TMP, 'counts-odd.json')
+    write(odd, json.dumps({'text': 'some sentences were removed'}))
+    export_refused('counts text in another form is refused', 'x-form', 'not in the form', counts=odd)
+    write(os.path.join(TMP, 'counts-none.json'), '[]')
+    export_refused('a counts file that is not an object is refused', 'x-none', 'counts file',
+                   counts=os.path.join(TMP, 'counts-none.json'))
+    big = os.path.join(TMP, 'counts-big.json')
+    write(big, json.dumps({'text': '12 of the 9 AI-drafted sentences and 1 of the 4 posts were removed'}))
+    export_refused('counts that remove more than there were are refused', 'x-big', 'more than there were',
+                   counts=big)
+    bom = os.path.join(TMP, 'counts-bom.json')
+    with open(bom, 'wb') as f:
+        f.write(b'\xef\xbb\xbf' + read(export_inputs()[1]).encode('utf-8'))
+    bom_out = os.path.join(TMP, 'x-bom')
+    run_export(bom_out, counts=bom)
+    check('a counts file saved with a byte-order mark, as PowerShell saves it, is read',
+          'scripts/public_export.py' in listing(bom_out))
+    texty = os.path.join(TMP, 'card-text.png')
+    with open(texty, 'wb') as f:
+        f.write(png((b'tEXt', b'Author\x00someone')))
+    export_refused('a card with a text chunk is refused', 'x-text', "'tEXt' chunk", card=texty)
+    cut = os.path.join(TMP, 'card-cut.png')
+    with open(cut, 'wb') as f:
+        f.write(CARD_BYTES[:-2])
+    export_refused('a card cut short is refused', 'x-cut', 'cut short', card=cut)
+    export_refused('a --commit that reads as an option is refused', 'x-opt', 'must name a commit',
+                   commit='--all')
+
+    # the render folder holds exactly what a render writes, and is copied file by file
+    before = tree_hash(EXPORT['render'])
+    try:
+        run_export(os.path.join(EXPORT['render'], 'export'))
+        check('an output folder inside the render folder is refused', False, 'no refusal')
+    except pe.ExportRefused as err:
+        check('an output folder inside the render folder is refused, and the render is left as it was',
+              'inside the render folder' in str(err) and tree_hash(EXPORT['render']) == before, str(err))
+    export_refused('commit 1, which leaves two committed digests/ pages on no list, is refused', 'x-plants',
+                   'digests/planted.html', commit=COMMIT1, render=RENDERED['out'])
+    try:
+        run_export(os.path.join(SOURCE, 'threat-media-digest', 'export-here'))
+        check('an output folder inside the source checkout is refused', False, 'no refusal')
+    except pe.ExportRefused as err:
+        check('an output folder inside the source checkout is refused', 'inside the source checkout' in str(err)
+              and not os.path.exists(os.path.join(SOURCE, 'threat-media-digest', 'export-here')), str(err))
+    stray = os.path.join(TMP, 'render-stray')
+    shutil.copytree(EXPORT['render'], stray)
+    write(os.path.join(stray, 'removals.json'), json.dumps(REMOVALS))
+    export_refused('a render folder holding a file a render does not write (a removals file) is refused',
+                   'x-stray', 'removals.json', render=stray)
+    short = os.path.join(TMP, 'render-short')
+    shutil.copytree(EXPORT['render'], short)
+    os.remove(os.path.join(short, 'index.html'))
+    export_refused('a render folder missing a page is refused', 'x-short', 'missing index.html', render=short)
+    linked = os.path.join(TMP, 'render-link')
+    shutil.copytree(EXPORT['render'], linked)
+    try:
+        os.symlink(os.path.join(TMP, 'removals.json'), os.path.join(linked, 'extra.html'))
+    except (OSError, NotImplementedError):
+        # Windows makes a symbolic link only with rights; a junction needs none
+        res = subprocess.run(['cmd', '/c', 'mklink', '/J', os.path.join(linked, 'reports', 'live'),
+                              os.path.join(TMP, 'live', 'digests')], capture_output=True) if os.name == 'nt' else None
+        if res is None or res.returncode:
+            print('skip  a render folder holding a link is refused: this machine cannot make a link')
+        else:
+            export_refused('a render folder holding a junction to the live pages is refused', 'x-junction', 'link',
+                           render=linked)
+    else:
+        export_refused('a render folder holding a link is refused', 'x-link', 'link', render=linked)
+
+    # a failure after writing starts leaves the output folder as it was found
+    real_copy = pe.shutil.copyfile
+
+    def failing_copy(src, dst, *a, **k):
+        raise OSError('disk full (test)')
+    for made in (False, True):
+        fail_out = os.path.join(TMP, 'x-fail' + ('-made' if made else ''))
+        if made:
+            os.makedirs(fail_out)
+        pe.shutil.copyfile = failing_copy
+        try:
+            run_export(fail_out)
+            check('a failure while copying the pages is raised', False, 'no error')
+        except OSError:
+            left = (os.path.isdir(fail_out) and not os.listdir(fail_out)) if made else not os.path.exists(fail_out)
+            check('a failure while copying the pages empties what was written%s' % (' (empty folder kept)' if made
+                                                                                    else ' (folder removed)'),
+                  left, sorted(listing(fail_out)) if os.path.isdir(fail_out) else '')
+        finally:
+            pe.shutil.copyfile = real_copy
+
+    # commits whose ship list or files the export must refuse
+    def unlisted(tmd):
+        write(os.path.join(tmd, 'scripts', 'unlisted.py'), '# on no list\n')
+    sha, render = variant('unlisted', unlisted)
+    export_refused('a commit with a tracked file on neither list is refused', 'x-unlisted', 'scripts/unlisted.py',
+                   commit=sha, render=render)
+
+    def clash(tmd):
+        write(os.path.join(tmd, 'LICENSE'), 'a license of its own\n')
+        ship_list_add(tmd, 'LICENSE')
+    sha, render = variant('clash', clash)
+    export_refused('a ship list that ships a file the export writes is refused', 'x-clash', 'writes itself',
+                   commit=sha, render=render)
+
+    def no_counts(tmd):
+        write(os.path.join(tmd, 'README.md'), FIXTURE_README.replace('(counts added at\nexport)', 'none'))
+    sha, render = variant('readme', no_counts)
+    export_refused('a commit whose README lacks a placeholder is refused', 'x-readme', 'README has no',
+                   commit=sha, render=render)
+
+    def link_entry(tmd):
+        target = os.path.join(tmd, 'scripts', 'profiles', 'target.txt')
+        write(target, 'a link target\n')
+        blob = git(SOURCE, 'hash-object', '-w', target)
+        os.remove(target)
+        git(SOURCE, 'update-index', '--add', '--cacheinfo', '120000,%s,threat-media-digest/scripts/profiles/link'
+            % blob)
+    sha, render = variant('link-entry', link_entry, stage=False)
+    export_refused('a commit with a link entry on the ship list is refused', 'x-linkentry', 'not a plain file',
+                   commit=sha, render=render)
+    unsafe = ('scripts/../x', 'scripts//x', 'scripts/a\\b', 'scripts/c:x', 'LICENSE.', 'scripts/x ', 'GITHUB~1/w.yml',
+              'scripts/CON', 'scripts/nul.txt', 'scripts/com1.json', 'scripts/a?b', 'scripts/a|b', 'scripts/a\x01b')
+    check('unsafe ship paths are caught: .., empty part, \\ : ? | and control characters, trailing dot or space, '
+          'short names, reserved device names', [p for p in unsafe if pe.safe_path(p)] == []
+          and pe.safe_path('scripts/profiles/a.json') and pe.safe_path('scripts/null.json'),
+          [p for p in unsafe if pe.safe_path(p)])
+    real_ship = [p for p in git(REPO, 'ls-files', '--', 'threat-media-digest').split('\n')
+                 if p] if os.path.exists(os.path.join(REPO, '.git')) else []
+    check('every path the source tracks is safe to write', [p for p in real_ship if not pe.safe_path(p)] == [],
+          [p for p in real_ship if not pe.safe_path(p)][:5])
+
+    def card_private(tmd):
+        p = os.path.join(tmd, 'scripts', 'public_manifest.json')
+        man = json.loads(read(p))
+        man['ship'].remove(pe.CARD)
+        man['private'].append(pe.CARD)
+        write(p, json.dumps(man, indent=2) + '\n')
+    sha, render = variant('no-card', card_private)
+    export_refused('a ship list that does not ship the sample card is refused', 'x-nocard',
+                   'does not ship %s' % pe.CARD, commit=sha, render=render)
+
+    def github_folder(tmd):
+        write(os.path.join(tmd, '.GitHub', 'workflows', 'extra.yml'), 'name: extra\n')
+        ship_list_add(tmd, '.GitHub/workflows/extra.yml')
+    sha, render = variant('github', github_folder)
+    export_refused('a ship list that ships a workflow under .GitHub/ (any case) is refused', 'x-github',
+                   'writes itself', commit=sha, render=render)
+
+    def case_twin(tmd):
+        ship_list_add(tmd, 'scripts/Digest.py')
+        git(SOURCE, 'add', '--', 'threat-media-digest/scripts/public_manifest.json')
+        blob = git(SOURCE, 'rev-parse', 'HEAD:threat-media-digest/scripts/digest.py')
+        git(SOURCE, 'update-index', '--add', '--cacheinfo', '100644,%s,threat-media-digest/scripts/Digest.py' % blob)
+    sha, render = variant('case-twin', case_twin, stage=False)
+    export_refused('a ship list with two paths that differ only in case is refused', 'x-case',
+                   'differ only in case', commit=sha, render=render)
+
+    # --source may be the threat-media-digest folder itself
+    sub_out = os.path.join(TMP, 'x-sub')
+    run_export(sub_out, source=os.path.join(SOURCE, 'threat-media-digest'))
+    check('an export with --source the threat-media-digest folder finds the same files',
+          listing(sub_out) == listing(out))
+
+    # the README fill on its own
+    try:
+        pe.fill_readme('no placeholders here', '2026-12-02', 'x')
+        check('a README missing a placeholder is refused', False, 'no refusal')
+    except pe.ExportRefused as err:
+        check('a README missing a placeholder is refused', 'render date' in str(err), str(err))
+    for bad in ('2026-13-02', '2026-00-05', '2026-02-30', '2026-1-2', ''):
+        try:
+            pe.fill_readme(FIXTURE_README, bad, 'x')
+            check('a render date that is not a date is refused: %r' % bad, False, 'no refusal')
+        except pe.ExportRefused as err:
+            check('a render date that is not a date is refused: %r' % bad, 'render date' in str(err), str(err))
+    one_line = FIXTURE_README.replace('(counts added at\nexport)', '(counts added at export)')
+    check('the counts placeholder on one line fills too', 'NNN' in pe.fill_readme(one_line, '2026-12-02', 'NNN'))
+
+    # the CLI: a refusal exits 2 and says why on stderr, and never writes
+    res = subprocess.run([sys.executable, os.path.join(HERE, 'public_export.py'), '--source', SOURCE,
+                          '--commit', COMMIT2, '--render', RENDERED['out'], '--card', export_inputs()[0],
+                          '--counts', export_inputs()[1], '--out', os.path.join(TMP, 'x-cli')],
+                         capture_output=True, text=True)
+    check('CLI: a refused export exits 2 with the reason and writes nothing',
+          res.returncode == 2 and 'refused: the render came from' in res.stderr
+          and not os.path.exists(os.path.join(TMP, 'x-cli')), (res.returncode, res.stderr[-300:]))
+
+    # the source README must keep its placeholders, or the next export refuses
+    if os.path.exists(os.path.join(REPO, '.git')):
+        text = read(os.path.join(TMD, 'README.md'))
+        check('the source README keeps the three export placeholders', pe.DATE_PLACE in text
+              and pe.SNAPSHOT_PLACE[0] in text and any(p in text for p in pe.COUNTS_PLACES))
+    else:
+        print('skip  the source README keeps the three export placeholders: not in the source checkout (the '
+              'public README has them filled)')
 
 
 # --- refusals: the render fails closed --------------------------------------------------
@@ -927,7 +1305,8 @@ def link_cases():
 MUST_BE_PRIVATE = ['digests/2026-09-21.md', 'triage/', 'scripts/test_change_check_live.py'] + [
     'scripts/names_p%d_checks.py' % n for n in range(5, 9)]  # P3's and P4's ship as test_names_pN.py
 MUST_SHIP = ['README.md', 'scripts/digest.py', 'scripts/issue.py', 'scripts/public_render.py',
-             'scripts/public_checks.py', 'scripts/public_manifest.json', 'scripts/test_public_render.py',
+             'scripts/public_checks.py', 'scripts/public_export.py', 'scripts/public_manifest.json',
+             'scripts/test_public_render.py',
              'scripts/names_harness.py', 'scripts/afternoon_harness.py']
 
 
@@ -987,10 +1366,11 @@ def self_scan():
     self-flagging), so they can ship."""
     pc = mod('public_checks')
     folder = os.path.join(TMP, 'self')
-    for name in ('public_render.py', 'public_checks.py', 'public_manifest.json', 'test_public_render.py'):
+    for name in ('public_render.py', 'public_checks.py', 'public_export.py', 'public_manifest.json',
+                 'test_public_render.py'):
         write(os.path.join(folder, name), read(os.path.join(HERE, name)))
     found = pc.leak_check(folder, private_values=[PRIVATE_NAME], published=set())
-    check('L3: the render, the gates, the ship list and these tests pass their own scan', found == [],
+    check('L3: the render, the gates, the export, the ship list and these tests pass their own scan', found == [],
           [tuple(f) for f in found][:8])
 
 
@@ -1002,6 +1382,7 @@ def main():
         attempt('render environment', render_env_unit)
         attempt('the render', the_render)
         attempt('the gates on the render', gates_pass_on_render)
+        attempt('the export', the_export)
         attempt('refusals', refusals)
         attempt('render CLI', cli)
         attempt('leak check: pages', leak_pages)
